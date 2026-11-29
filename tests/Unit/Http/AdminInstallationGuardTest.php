@@ -16,11 +16,9 @@ namespace Lemonade\Admin\Tests\Unit\Http;
 
 use Lemonade\Admin\Http\Middleware\AdminInstallationGuard;
 use Lemonade\Admin\Install\Http\Controller\InstallController;
-use Lemonade\Admin\Install\InstallationCompletion;
+use Lemonade\Admin\Install\InstallationStateInterface;
 use Lemonade\Admin\Routing\AdminRoutingConfiguration;
 use Lemonade\Cms\Routing\Locale\PublicLocaleRoutingMiddleware;
-use Lemonade\Framework\Core\Context\ApplicationContextFactory;
-use Lemonade\Framework\Filesystem\Manager\DirectoryManager;
 use Lemonade\Framework\Routing\ControllerAction;
 use Lemonade\Framework\Routing\Router;
 use Nyholm\Psr7\Factory\Psr17Factory;
@@ -35,20 +33,6 @@ use Psr\Http\Server\RequestHandlerInterface;
  */
 final class AdminInstallationGuardTest extends TestCase
 {
-    private string $root = '';
-
-    protected function setUp(): void
-    {
-        $this->root = sys_get_temp_dir() . '/installation-guard-' . bin2hex(random_bytes(8));
-    }
-
-    protected function tearDown(): void
-    {
-        if (is_dir($this->root)) {
-            (new DirectoryManager())->delete($this->root);
-        }
-    }
-
     public function testUninstalledPublicRequestRedirectsBeforeThePublicRuntime(): void
     {
         $handler = new CapturingInstallationRequestHandler();
@@ -60,7 +44,7 @@ final class AdminInstallationGuardTest extends TestCase
         self::assertNull($handler->request);
     }
 
-    public function testInstallerRequestBypassesThePublicLocaleRuntimeWithoutStateRead(): void
+    public function testInstallerRequestBypassesThePublicLocaleRuntime(): void
     {
         $handler = new CapturingInstallationRequestHandler();
 
@@ -81,28 +65,33 @@ final class AdminInstallationGuardTest extends TestCase
         self::assertNull($handler->request);
     }
 
-    public function testGuardSeesInstallationCompletedByAnotherInstance(): void
+    public function testInstalledPublicRequestContinues(): void
     {
-        $guard = $this->guard();
         $handler = new CapturingInstallationRequestHandler();
         $request = new ServerRequest('GET', '/');
 
-        self::assertSame(302, $guard->process($request, $handler)->getStatusCode());
-        $this->completion()->markInstalled();
-        $guard->process($request, $handler);
+        $response = $this->guard(installed: true)->process($request, $handler);
 
+        self::assertSame(200, $response->getStatusCode());
         self::assertSame($request, $handler->request);
     }
 
-    private function completion(): InstallationCompletion
+    public function testUninstalledPostRequiresInstallation(): void
     {
-        $context = (new ApplicationContextFactory())->create($this->root);
+        $handler = new CapturingInstallationRequestHandler();
+        $response = $this->guard()->process(new ServerRequest('POST', '/'), $handler);
 
-        return new InstallationCompletion($context, new DirectoryManager());
+        self::assertSame(503, $response->getStatusCode());
+        $body = json_decode((string) $response->getBody(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame('installation_required', $body['error']['code']);
+        self::assertSame('/admin/install', $body['installerUrl']);
+        self::assertNull($handler->request);
     }
 
-    private function guard(): AdminInstallationGuard
+    private function guard(bool $installed = false): AdminInstallationGuard
     {
+        $state = self::createStub(InstallationStateInterface::class);
+        $state->method('isInstalled')->willReturn($installed);
         $router = new Router();
         $router->getNamed(
             name: 'admin.install',
@@ -111,7 +100,7 @@ final class AdminInstallationGuardTest extends TestCase
         );
 
         return new AdminInstallationGuard(
-            installation: $this->completion(),
+            installation: $state,
             router: $router,
             responses: new Psr17Factory(),
             routing: new AdminRoutingConfiguration('/admin'),

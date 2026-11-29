@@ -64,7 +64,7 @@ final readonly class InstallController
      */
     public function index(ServerRequestInterface $request): ResponseInterface
     {
-        if (!$this->initialInstallAvailable()) {
+        if ($this->installation->isInstalled()) {
             return $this->notFound();
         }
 
@@ -88,7 +88,7 @@ final readonly class InstallController
      */
     public function run(ServerRequestInterface $request): ResponseInterface
     {
-        if (!$this->initialInstallAvailable()) {
+        if ($this->installation->isInstalled()) {
             return $this->notFound();
         }
 
@@ -501,14 +501,6 @@ final readonly class InstallController
                 ],
             ],
         ];
-    }
-
-    /**
-     * Keeps initial setup closed when a legacy installation still has an active root account
-     */
-    private function initialInstallAvailable(): bool
-    {
-        return !$this->installation->isInstalled() && !$this->installation->state()['rootAccount'];
     }
 
     /**

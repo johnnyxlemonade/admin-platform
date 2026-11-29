@@ -50,7 +50,9 @@ See [Admin assets](docs/admin-assets.md) for the build and publishing contract.
 
 The initial installer writes `storage/writable/installation/completed` after migrations, permission sync and creation of an active root account succeed. The HTTP guard checks for this file before passing ordinary public and Admin requests downstream. The installer still probes the database to report connectivity, user table availability and active root status. Preserve the installation's storage across releases, share it across web and CLI processes, and back it up and restore it with the matching database. Give a fresh installation its own storage. A database outage or loss of an administrator keeps the installation marked complete.
 
-When upgrading an existing installation that predates the file, run the following command once from the host root before directing traffic to the new release. It checks the configured database for an active user with the canonical root role and writes the marker under the installer lock. Repeating the command after completion leaves the marker in place. The same command can finalize a setup whose root transaction succeeded but whose marker write failed, after storage access has been restored.
+With the marker present, the guard runs zero installation queries. If the marker is missing, the first request checks for an active root under the installer lock. An existing root lets that request atomically restore the marker and continue. This also upgrades installations that predate the marker without CLI or SSH. If storage prevents recovery, the request returns HTTP 503. Once storage is writable, the next request retries automatically. Without an active root, the initial installer remains available.
+
+A signed-in root administrator can then run migrations and permission sync from the Admin upgrade page. Operators who want to restore the marker before the first request can run the optional adoption command.
 
 ```sh
 php vendor/bin/lemonade admin:installation adopt

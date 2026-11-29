@@ -14,9 +14,10 @@ declare(strict_types=1);
 
 namespace Lemonade\Admin\Http\Middleware;
 
-use Lemonade\Admin\Install\InstallationCompletion;
+use Lemonade\Admin\Install\InstallationStateInterface;
 use Lemonade\Admin\Routing\AdminRoutingConfiguration;
 use Lemonade\Cms\Routing\Locale\PublicLocaleRoutingMiddleware;
+use Lemonade\Framework\Filesystem\Exception\FilesystemException;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use Lemonade\Framework\Routing\Router;
 use Nyholm\Psr7\Factory\Psr17Factory;
@@ -31,7 +32,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 final readonly class AdminInstallationGuard implements MiddlewareInterface
 {
     public function __construct(
-        private InstallationCompletion $installation,
+        private InstallationStateInterface $installation,
         private Router $router,
         private Psr17Factory $responses,
         private AdminRoutingConfiguration $routing,
@@ -42,11 +43,17 @@ final readonly class AdminInstallationGuard implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
+        try {
+            $installed = $this->installation->isInstalled();
+        } catch (FilesystemException) {
+            return $this->recoveryFailedResponse($request);
+        }
+
         $path = $request->getUri()->getPath();
         if ($this->isInstallerPath($path)) {
             return $handler->handle($request->withAttribute(PublicLocaleRoutingMiddleware::BYPASS_ATTRIBUTE, true));
         }
-        if ($this->installation->isInstalled()) {
+        if ($installed) {
             return $handler->handle($request);
         }
 
@@ -56,6 +63,22 @@ final readonly class AdminInstallationGuard implements MiddlewareInterface
         }
 
         return $this->responses->createResponse(302)->withHeader('Location', $installerUrl);
+    }
+
+    private function recoveryFailedResponse(ServerRequestInterface $request): ResponseInterface
+    {
+        $message = 'Unable to restore the installation marker. Check writable storage.';
+        $response = $this->responses->createResponse(HttpStatusCode::SERVICE_UNAVAILABLE->value);
+        if ($this->isStructuredRequest($request)) {
+            return $response->withHeader('Content-Type', 'application/json; charset=utf-8')
+                ->withBody($this->responses->createStream(json_encode([
+                    'success' => false,
+                    'error' => ['code' => 'installation_recovery_failed', 'message' => $message],
+                ], JSON_THROW_ON_ERROR)));
+        }
+
+        return $response->withHeader('Content-Type', 'text/plain; charset=utf-8')
+            ->withBody($this->responses->createStream($message));
     }
 
     /**

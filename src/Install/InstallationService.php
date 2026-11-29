@@ -53,25 +53,34 @@ final readonly class InstallationService implements InstallationStateInterface
         private InstallationCompletion $completion,
     ) {}
 
+    /**
+     * Restores a missing completion marker when the configured database already has an active root
+     */
     public function isInstalled(): bool
     {
-        return $this->completion->isInstalled();
+        if ($this->completion->isInstalled()) {
+            return true;
+        }
+
+        return $this->locked(function (): bool {
+            if ($this->completion->isInstalled()) {
+                return true;
+            }
+            if (!$this->databaseConfiguration->isValid($this->databaseConfig) || $this->probeActiveRoot() !== true) {
+                return false;
+            }
+
+            $this->completion->markInstalled();
+
+            return true;
+        });
     }
 
-    /**
-     * Marks an existing installation complete after verifying its active root account
-     */
     public function adoptExistingInstallation(): void
     {
-        $this->locked(function (): void {
-            if ($this->isInstalled()) {
-                return;
-            }
-            if (!$this->hasActiveRoot()) {
-                throw new \RuntimeException('An active root account is required to adopt an existing installation.');
-            }
-            $this->completion->markInstalled();
-        });
+        if (!$this->isInstalled()) {
+            throw new \RuntimeException('An active root account is required to adopt an existing installation.');
+        }
     }
 
     /**
@@ -80,7 +89,7 @@ final readonly class InstallationService implements InstallationStateInterface
     public function recoverRoot(string $email, string $password): void
     {
         $this->locked(function () use ($email, $password): void {
-            if (!$this->isInstalled() || $this->hasActiveRoot()) {
+            if (!$this->completion->isInstalled() || $this->hasActiveRoot()) {
                 throw new \RuntimeException('Recovery requires a completed installation without an active root account.');
             }
             $this->createActiveRoot($email, $password);
@@ -109,10 +118,9 @@ final readonly class InstallationService implements InstallationStateInterface
             return ['databaseConnected' => false, 'databaseSchema' => false, 'rootAccount' => false];
         }
 
-        try {
-            return ['databaseConnected' => true, 'databaseSchema' => true, 'rootAccount' => $this->hasActiveRoot()];
-        } catch (Throwable) {
-            // A partial schema may contain the user table before both role tables exist
+        $activeRoot = $this->probeActiveRoot();
+        if ($activeRoot !== null) {
+            return ['databaseConnected' => true, 'databaseSchema' => true, 'rootAccount' => $activeRoot];
         }
 
         try {
@@ -129,6 +137,18 @@ final readonly class InstallationService implements InstallationStateInterface
             return ['databaseConnected' => true, 'databaseSchema' => false, 'rootAccount' => false];
         } catch (Throwable) {
             return ['databaseConnected' => false, 'databaseSchema' => false, 'rootAccount' => false];
+        }
+    }
+
+    /**
+     * Returns null when the connection or schema cannot serve the root lookup yet
+     */
+    private function probeActiveRoot(): ?bool
+    {
+        try {
+            return $this->hasActiveRoot();
+        } catch (Throwable) {
+            return null;
         }
     }
 
@@ -272,7 +292,7 @@ final readonly class InstallationService implements InstallationStateInterface
 
         try {
             return $this->locked(function () use ($step, $initialInstall, $email, $password): array {
-                if ($initialInstall && $this->isInstalled()) {
+                if ($initialInstall && $this->completion->isInstalled()) {
                     return $this->result($step, InstallStepStatus::Error, 'install.installErrors.already_installed');
                 }
                 if ($step !== InstallStep::Root && $this->isCompleted($step)) {
@@ -522,7 +542,9 @@ final readonly class InstallationService implements InstallationStateInterface
     /**
      * Serializes installation, adoption and root recovery against the same storage lock
      *
-     * @param Closure(): mixed $action
+     * @template T
+     * @param Closure(): T $action
+     * @return T
      */
     private function locked(Closure $action): mixed
     {

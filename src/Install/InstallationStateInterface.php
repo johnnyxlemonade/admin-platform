@@ -20,6 +20,11 @@ namespace Lemonade\Admin\Install;
 interface InstallationStateInterface
 {
     /**
+     * Checks completion and repairs the marker when a legacy root exists
+     */
+    public function isInstalled(): bool;
+
+    /**
      * Determines the database status, schema, and root account
      *
      * @return array{databaseConnected:bool,databaseSchema:bool,rootAccount:bool}
