@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Presentation;
 
 /**
- * Nese z upload profilu odvozene udaje pro shared Admin upload UI
+ * Retrieves data derived from the upload profile for the shared Admin upload UI
  */
 final readonly class AdminFileUploadProfilePresentation
 {
     /**
-     * Nastavuje browser accept, zobrazene pripony a limit velikosti souboru
+     * Sets the browser's `Accept` header, displayed file extensions, and file size limit
      *
      * @param list<string> $allowedExtensions
      */
@@ -32,7 +32,7 @@ final readonly class AdminFileUploadProfilePresentation
     ) {}
 
     /**
-     * Vraci browserovy accept atribut sestaveny z authoritativniho profilu
+     * Returns the browser's `Accept` attribute, constructed from the authoritative profile
      */
     public function accept(): string
     {
@@ -40,7 +40,7 @@ final readonly class AdminFileUploadProfilePresentation
     }
 
     /**
-     * Vraci pripony urcene k zobrazeni jako upload chipy
+     * Returns the file extensions that are allowed to be displayed as upload chips
      *
      * @return list<string>
      */
@@ -50,7 +50,7 @@ final readonly class AdminFileUploadProfilePresentation
     }
 
     /**
-     * Vraci limit velikosti v bytech pro pripadne klienty kontraktu
+     * Returns the maximum file size in bytes for the contract client
      */
     public function maxBytes(): int
     {
@@ -58,7 +58,7 @@ final readonly class AdminFileUploadProfilePresentation
     }
 
     /**
-     * Vraci lokalne nezavisly citelny limit velikosti
+     * Returns a locally independent, readable size limit
      */
     public function maxSizeLabel(): string
     {

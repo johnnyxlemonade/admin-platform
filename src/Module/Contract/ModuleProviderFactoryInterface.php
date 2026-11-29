@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Module\Contract;
 
 /**
- * Materializuje sdileny provider pro konkretni databazove definovany modul
+ * Creates a shared provider for a specific database-defined module
  */
 interface ModuleProviderFactoryInterface
 {
     /**
-     * Vrati provider pozadovane capability v aktualnim request scope
+     * Returns the required provider within the current request scope
      *
      * @param class-string $contract
      */

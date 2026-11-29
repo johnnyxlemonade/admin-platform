@@ -94,7 +94,7 @@ final class OidcLocalUserSessionTest extends TestCase
     }
 
     /**
-     * Vylouci soft-delete uzivatele a po obnoveni jej v novem request scope znovu nacte
+     * Excludes soft-deleted users and reloads them in a new request scope upon restoration
      */
     public function testSoftDeletedUserIsExcludedUntilRestored(): void
     {

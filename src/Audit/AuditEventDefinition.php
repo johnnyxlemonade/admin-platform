@@ -18,12 +18,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Deklaruje auditni prezentaci udalosti vlastnene administracnim modulem
+ * Declares an audit event presentation owned by the administrative module
  */
 final readonly class AuditEventDefinition
 {
     /**
-     * Vytvori definici udalosti s lokalizovanym popiskem a volitelnou ikonou
+     * Creates an event definition with a localized label and an optional icon
      */
     public function __construct(
         public string $suffix,

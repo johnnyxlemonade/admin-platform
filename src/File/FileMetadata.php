@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\File;
 
 /**
- * Poskytuje typovana metadata jednoho souboru ze sdileneho katalogu
+ * Provides typed metadata for a file from a shared directory
  */
 final readonly class FileMetadata
 {
     /**
-     * Nastavuje identitu, uloziste a presentation metadata souboru
+     * Sets the file's identity, storage, and presentation metadata
      */
     public function __construct(
         private int $id,
@@ -46,7 +46,7 @@ final readonly class FileMetadata
     ) {}
 
     /**
-     * Vrati stabilni identitu souboru
+     * Returns the stable file identifier
      */
     public function id(): int
     {
@@ -54,7 +54,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati kod vlastniciho modulu
+     * Returns the code of the owning module
      */
     public function moduleCode(): string
     {
@@ -62,7 +62,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati identitu vlastnici entity
+     * Returns the entity owner's identifier
      */
     public function entityId(): int
     {
@@ -70,7 +70,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati zpusob pouziti souboru u vlastnika
+     * Returns the file usage method for the owner
      */
     public function usage(): string
     {
@@ -78,7 +78,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati ulozeny druh souboru
+     * Returns the saved file type
      */
     public function kind(): string
     {
@@ -86,7 +86,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati kategorii media odvozenou z MIME typu
+     * Returns the media category derived from the MIME type
      */
     public function mediaCategory(): string
     {
@@ -94,7 +94,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati identitu image assetu
+     * Returns the asset ID
      */
     public function assetId(): ?string
     {
@@ -102,7 +102,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati immutable verzi image zdroje
+     * Returns an immutable copy of the image source
      */
     public function sourceVersion(): ?string
     {
@@ -110,7 +110,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati relativni cestu generic souboru v upload ulozisti
+     * Returns the relative path of the generic file in the upload storage
      */
     public function storagePath(): ?string
     {
@@ -118,7 +118,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati puvodni nazev souboru
+     * Returns the original filename
      */
     public function originalFilename(): string
     {
@@ -126,7 +126,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati volitelny presentation nazev
+     * Returns an optional presentation name
      */
     public function displayName(): ?string
     {
@@ -134,7 +134,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati volitelny popisek souboru
+     * Returns an optional file caption
      */
     public function caption(): ?string
     {
@@ -142,7 +142,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati priponu souboru
+     * Returns the file extension
      */
     public function extension(): string
     {
@@ -150,7 +150,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati overeny MIME typ souboru
+     * Returns the verified MIME type of the file
      */
     public function mimeType(): string
     {
@@ -158,7 +158,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati velikost souboru v bajtech
+     * Returns the file size in bytes
      */
     public function fileSize(): int
     {
@@ -166,7 +166,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati sirku obrazku v pixelech
+     * Returns the image width in pixels
      */
     public function width(): ?int
     {
@@ -174,7 +174,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati vysku obrazku v pixelech
+     * Returns the image height in pixels
      */
     public function height(): ?int
     {
@@ -182,7 +182,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati poradi souboru v ramci usage
+     * Returns the file's sort order within the usage
      */
     public function sortOrder(): int
     {
@@ -190,7 +190,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati cas vytvoreni databazoveho zaznamu
+     * Returns the creation timestamp of database records
      */
     public function createdAt(): ?string
     {
@@ -198,7 +198,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati cas posledni zmeny databazoveho zaznamu
+     * Returns the timestamp of the last database record update
      */
     public function updatedAt(): ?string
     {
@@ -206,7 +206,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Vrati legacy pole pro zachovani kontraktu AdminFileModelu
+     * Returns a legacy array to maintain compatibility with the AdminFileModel contract
      *
      * @return array{
      *     id:int,

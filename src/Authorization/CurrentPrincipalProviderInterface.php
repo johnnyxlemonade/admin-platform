@@ -18,17 +18,17 @@ use Lemonade\Admin\Auth\AdminPrincipalInterface;
 use Lemonade\Admin\Auth\AuthenticatedUser;
 
 /**
- * Definuje zdroj aktualni prihlasene identity pro autorizaci
+ * Defines the source of the currently logged-in identity for authorization
  */
 interface CurrentPrincipalProviderInterface
 {
     /**
-     * Vrati aktualni prihlasenou identitu pro autorizaci
+     * Returns the currently logged-in identity for authorization
      */
     public function currentPrincipal(): ?AdminPrincipalInterface;
 
     /**
-     * Vrati aktualniho prihlaseneho uzivatele
+     * Returns the currently logged-in user
      */
     public function currentUser(): ?AuthenticatedUser;
 }

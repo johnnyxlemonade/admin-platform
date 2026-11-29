@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Dashboard;
 use InvalidArgumentException;
 
 /**
- * Nastavuje vychozi rozlozeni dashboardoveho widgetu
+ * Sets the default layout for dashboard widgets
  */
 final readonly class DashboardWidgetLayout
 {
     /**
-     * Vytvori rozlozeni s vychozi velikosti a podporovanymi velikostmi
+     * Creates a layout with default and supported sizes
      *
      * @param list<DashboardWidgetSize> $supportedSizes
      */
@@ -46,7 +46,7 @@ final readonly class DashboardWidgetLayout
     }
 
     /**
-     * Vrati vychozi poradi widgetu
+     * Returns the default widget order
      */
     public function defaultOrder(): int
     {
@@ -54,7 +54,7 @@ final readonly class DashboardWidgetLayout
     }
 
     /**
-     * Vrati vychozi velikost widgetu
+     * Returns the default size for widgets
      */
     public function defaultSize(): DashboardWidgetSize
     {
@@ -62,7 +62,7 @@ final readonly class DashboardWidgetLayout
     }
 
     /**
-     * Vrati velikosti podporovane widgetem
+     * Returns the supported widget sizes
      *
      * @return list<DashboardWidgetSize>
      */

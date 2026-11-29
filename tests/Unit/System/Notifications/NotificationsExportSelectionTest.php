@@ -18,12 +18,12 @@ use Lemonade\Admin\System\Notifications\NotificationsExportSelection;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje formularovy vyber pro export oznameni
+ * Verifies the form selection for notification export
  */
 final class NotificationsExportSelectionTest extends TestCase
 {
     /**
-     * Overi prijeti unikatnich kladnych ID
+     * Verifies the acceptance of unique positive IDs
      */
     public function testItAcceptsUniquePositiveIds(): void
     {
@@ -31,7 +31,7 @@ final class NotificationsExportSelectionTest extends TestCase
     }
 
     /**
-     * Overi zamitnuti prazdneho nebo neplatneho vyberu
+     * Verifies the rejection of a null or invalid selection
      */
     public function testItRejectsInvalidSelections(): void
     {

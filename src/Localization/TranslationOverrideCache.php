@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Localization;
 use Lemonade\Framework\Cache\CacheManager;
 
 /**
- * Sdili persistentni cache explicitnich override skupin a jejich revizi
+ * Shares a persistent cache of explicit override groups and their revisions
  */
 final class TranslationOverrideCache
 {
@@ -25,12 +25,12 @@ final class TranslationOverrideCache
     private array $requestForgetters = [];
 
     /**
-     * Nastavuje frameworkovou cache pro lokalizacni runtime
+     * Configures the framework cache for the localization runtime
      */
     public function __construct(private readonly CacheManager $cache) {}
 
     /**
-     * Nacte skupinu overrides a ulozi i prazdny vysledek bez expirace
+     * Loads the group of overrides and stores the empty result without expiration
      *
      * @param callable():array<string,string> $load
      * @return array<string,string>
@@ -47,7 +47,7 @@ final class TranslationOverrideCache
     }
 
     /**
-     * Nacte revizi overrides a ulozi nulu bez expirace
+     * Loads revision overrides and stores them with no expiration
      *
      * @param callable():int $load
      */
@@ -63,7 +63,7 @@ final class TranslationOverrideCache
     }
 
     /**
-     * Odstrani pouze hodnoty ovlivnene jednou zmenenou skupinou
+     * Removes only values affected by a single modified group
      */
     public function forget(string $locale, string $group): void
     {
@@ -76,7 +76,7 @@ final class TranslationOverrideCache
     }
 
     /**
-     * Registruje L1 invalidaci sluzby, ktera cte stejnou override identitu
+     * Registers an L1 invalidation service that reads the same override identity
      *
      * @param callable(string,string):void $forget
      */
@@ -86,7 +86,7 @@ final class TranslationOverrideCache
     }
 
     /**
-     * Vytvari bezpecny a stabilni key pro override skupinu
+     * Creates a secure and stable key for the override group
      */
     private function groupKey(string $locale, string $group): string
     {
@@ -94,7 +94,7 @@ final class TranslationOverrideCache
     }
 
     /**
-     * Vytvari bezpecny a stabilni key pro revision skupiny
+     * Creates a secure and stable key for revision groups
      */
     private function revisionKey(string $locale, string $group): string
     {
@@ -102,7 +102,7 @@ final class TranslationOverrideCache
     }
 
     /**
-     * Oddeluje libovolne locale a group bez nepovoleneho znaku cache key
+     * Removes any locale and group without unauthorized characters from the cache key
      */
     private function identityHash(string $locale, string $group): string
     {

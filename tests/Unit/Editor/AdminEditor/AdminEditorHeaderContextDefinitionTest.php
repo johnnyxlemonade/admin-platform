@@ -19,12 +19,12 @@ use Lemonade\Admin\Editor\AdminEditor\Header\AdminEditorHeaderContextItem;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje metadata jazykovych mutaci sdileneho kontextu editoru
+ * Verifies the metadata of language variations in the shared editor context
  */
 final class AdminEditorHeaderContextDefinitionTest extends TestCase
 {
     /**
-     * Odvozuje souhrn pouze ze spolehlive zname existence mutaci
+     * Derives the summary solely from the reliably known existence of mutations
      */
     public function testItCountsExistingTranslations(): void
     {
@@ -38,7 +38,7 @@ final class AdminEditorHeaderContextDefinitionTest extends TestCase
     }
 
     /**
-     * Nezobrazuje zavadejici souhrn pri chybejicich metadatech
+     * Does not display misleading summary when translation metadata is incomplete
      */
     public function testItOmitsCountsWithoutCompleteTranslationMetadata(): void
     {

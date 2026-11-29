@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Translations;
 use Lemonade\Admin\Modules\Manifest\ModuleManifestDefinition;
 
 /**
- * Deklaruje systemovy modul prekladov pro module discovery
+ * Declares a system module for translations for module discovery
  */
 final class ModuleManifest extends ModuleManifestDefinition
 {
     /**
-     * Nastavuje identitu a provider systemoveho modulu prekladu
+     * Sets the identity and system module translation provider
      */
     public function __construct()
     {

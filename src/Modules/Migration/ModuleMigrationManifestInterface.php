@@ -18,12 +18,12 @@ use Lemonade\Admin\Modules\Manifest\ModuleManifestInterface;
 use Lemonade\Framework\Database\Migration\MigrationInterface;
 
 /**
- * Popisuje migrace modulu
+ * Describes module migration
  */
 interface ModuleMigrationManifestInterface extends ModuleManifestInterface
 {
     /**
-     * Vrati migrace modulu
+     * Returns the module migrations
      *
      * @return list<class-string<MigrationInterface>>
      */

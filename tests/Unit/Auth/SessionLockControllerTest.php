@@ -49,12 +49,12 @@ use ReflectionClass;
 use ReflectionObject;
 
 /**
- * Overuje serverovy kontrakt omezeni odemykani uzamcene Admin relace
+ * Verifies the server-side contract for unlocking a locked admin session
  */
 final class SessionLockControllerTest extends TestCase
 {
     /**
-     * Overuje 429 odpoved s cekaci dobou v hlavicce i JSON payloadu
+     * Verifies the presence of a 429 response with a retry delay in both the header and the JSON payload
      */
     public function testUnlockReturnsRetryDelayWhenLimiterIsActive(): void
     {
@@ -70,7 +70,7 @@ final class SessionLockControllerTest extends TestCase
     }
 
     /**
-     * Overuje read-only zobrazeni limiteru v zamcenem session statusu
+     * Verifies the read-only limiter behavior in a locked session status
      */
     public function testStatusExposesRetryDelayWithoutHittingLimiter(): void
     {
@@ -90,7 +90,7 @@ final class SessionLockControllerTest extends TestCase
     }
 
     /**
-     * Overuje predani aktualni cekaci doby do stranky vykreslene po obnoveni
+     * Verifies that the current waiting time is passed to the page rendered after a refresh
      */
     public function testScreenReceivesRetryDelayForInitialRender(): void
     {
@@ -128,7 +128,7 @@ final class SessionLockControllerTest extends TestCase
     }
 
     /**
-     * Vytvori controller s limiterem vracejicim zadany stav
+     * Creates a controller with a limiter that returns the specified state
      */
     private function controller(RateLimitResult $result): SessionLockController
     {
@@ -139,7 +139,7 @@ final class SessionLockControllerTest extends TestCase
     }
 
     /**
-     * Vytvori controller s uzamcenou lokalni relaci a zadanym limiterem
+     * Creates a controller with a locked local session and the specified limiter
      */
     private function controllerWithLimiter(RateLimiterInterface $limiter): SessionLockController
     {
@@ -175,7 +175,7 @@ final class SessionLockControllerTest extends TestCase
     }
 
     /**
-     * Vytvori mock relace s identitou a casem v idle lock stavu
+     * Creates a mock database connection with an identity and idle lock status
      */
     private function session(): SessionInterface
     {
@@ -191,7 +191,7 @@ final class SessionLockControllerTest extends TestCase
     }
 
     /**
-     * Nastavi neinicializovanou zavislost testovaneho readonly objektu
+     * Sets the uninitialized dependency of the tested readonly object
      */
     private function set(object $object, string $property, mixed $value): void
     {

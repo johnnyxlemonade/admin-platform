@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari vazby externich identit na lokalni uzivatele
+ * Creates links between external identities and local users
  */
 final readonly class CreateCoreUserIdentities implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateCoreUserIdentities implements MigrationInterface
     }
 
     /**
-     * Vytvari tabulku canonical externich identit
+     * Creates the canonical external identities table
      */
     public function up(Schema $schema): void
     {

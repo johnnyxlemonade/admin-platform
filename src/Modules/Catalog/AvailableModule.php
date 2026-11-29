@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Modules\Catalog;
 use Lemonade\Admin\Modules\Manifest\ModuleManifestInterface;
 
 /**
- * Popisuje Composer balicek a manifest modulu dostupneho aplikaci
+ * Describes the Composer package and the module manifest for an available application module
  */
 final readonly class AvailableModule
 {
     /**
-     * Nastavuje manifest a zobrazitelna Composer metadata modulu
+     * Sets the manifest and Composer metadata for the module
      */
     public function __construct(
         private ModuleManifestInterface $manifest,
@@ -32,7 +32,7 @@ final readonly class AvailableModule
     ) {}
 
     /**
-     * Vraci runtime manifest modulu
+     * Returns the module's manifest at runtime
      */
     public function manifest(): ModuleManifestInterface
     {
@@ -40,7 +40,7 @@ final readonly class AvailableModule
     }
 
     /**
-     * Vraci stabilni kod modulu
+     * Returns a stable module code
      */
     public function code(): string
     {
@@ -48,7 +48,7 @@ final readonly class AvailableModule
     }
 
     /**
-     * Vraci Composer nazev vlastniciho balicku
+     * Returns the Composer name of the owning package
      */
     public function packageName(): string
     {
@@ -56,7 +56,7 @@ final readonly class AvailableModule
     }
 
     /**
-     * Vraci verzi vlastniciho Composer balicku
+     * Returns the version of the Composer package owned by the current user
      */
     public function version(): string
     {
@@ -64,7 +64,7 @@ final readonly class AvailableModule
     }
 
     /**
-     * Vraci popis vlastniciho Composer balicku
+     * Returns the description of the owning Composer package
      */
     public function description(): string
     {

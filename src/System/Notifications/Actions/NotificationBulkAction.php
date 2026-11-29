@@ -24,19 +24,19 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Adaptuje overeny vyber management zaznamu na hromadnou lifecycle operaci
+ * Adapts a validated selection of management records for a bulk lifecycle operation
  */
 abstract class NotificationBulkAction implements ModuleActionHandlerInterface
 {
     private const int MAXIMUM_BATCH_SIZE = 100;
 
     /**
-     * Nastavuje canonical lifecycle service pro hromadne mutace
+     * Sets the canonical lifecycle service for bulk updates
      */
     public function __construct(private readonly NotificationLifecycleService $notifications) {}
 
     /**
-     * Overuje vyber a deleguje hromadnou mutaci lifecycle service
+     * Verifies the selection and delegates to the lifecycle service for bulk updates
      *
      * @param array<string, mixed> $payload
      */
@@ -57,14 +57,14 @@ abstract class NotificationBulkAction implements ModuleActionHandlerInterface
     }
 
     /**
-     * Provadi konkretni lifecycle operaci nad overenym vyberem
+     * Performs a specific lifecycle operation on the validated selection
      *
      * @param list<int> $ids
      */
     abstract protected function perform(array $ids): void;
 
     /**
-     * Sklada standardni uspechovou odpoved action transportu
+     * Constructs a standard success response for the action transport
      */
     protected function result(): ModuleActionResult
     {
@@ -72,12 +72,12 @@ abstract class NotificationBulkAction implements ModuleActionHandlerInterface
     }
 
     /**
-     * Urci lokalizovany vysledek konkretni action
+     * Determines the localized result of a specific action
      */
     abstract protected function messageKey(): string;
 
     /**
-     * Zpristupnuje canonical lifecycle service potomkum
+     * Exposes the canonical lifecycle service to descendants
      */
     protected function lifecycle(): NotificationLifecycleService
     {
@@ -85,7 +85,7 @@ abstract class NotificationBulkAction implements ModuleActionHandlerInterface
     }
 
     /**
-     * Normalizuje validni celoiselna ID vyberu z action payloadu
+     * Normalizes the valid integer ID selected from the action payload
      *
      * @param array<string, mixed> $payload
      * @return list<int>

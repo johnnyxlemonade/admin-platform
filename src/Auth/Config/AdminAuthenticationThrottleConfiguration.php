@@ -18,7 +18,7 @@ use Lemonade\Framework\RateLimit\RateLimitPolicy;
 use LogicException;
 
 /**
- * Poskytuje canonical fixed-window policy pro local login a MFA challenge
+ * Provides a fixed-window authentication policy for local login and MFA challenge
  */
 final readonly class AdminAuthenticationThrottleConfiguration
 {
@@ -29,7 +29,7 @@ final readonly class AdminAuthenticationThrottleConfiguration
     private const int WINDOW_SECONDS = 900;
 
     /**
-     * Nastavuje canonical Admin policy nebo explicitne vypnuty throttling
+     * Configures the canonical Admin policy or explicitly disables throttling
      */
     private function __construct(
         private bool $enabled,
@@ -72,7 +72,7 @@ final readonly class AdminAuthenticationThrottleConfiguration
     }
 
     /**
-     * Urci, zda se ma pro login a MFA pouzit rate limiter
+     * Determines whether a rate limiter should be used for login and MFA
      */
     public function enabled(): bool
     {
@@ -105,7 +105,7 @@ final readonly class AdminAuthenticationThrottleConfiguration
     }
 
     /**
-     * Vraci policy pro IP bucket lokalniho loginu
+     * Returns the policy for the local login IP bucket
      */
     public function loginIp(): RateLimitPolicy
     {
@@ -113,7 +113,7 @@ final readonly class AdminAuthenticationThrottleConfiguration
     }
 
     /**
-     * Vraci policy pro identity bucket lokalniho loginu
+     * Returns the policy for the local login identity bucket
      */
     public function loginIdentity(): RateLimitPolicy
     {
@@ -121,7 +121,7 @@ final readonly class AdminAuthenticationThrottleConfiguration
     }
 
     /**
-     * Vraci policy pro IP bucket MFA challenge
+     * Returns the MFA challenge policy for IP addresses
      */
     public function mfaIp(): RateLimitPolicy
     {
@@ -129,7 +129,7 @@ final readonly class AdminAuthenticationThrottleConfiguration
     }
 
     /**
-     * Vraci policy pro user bucket MFA challenge
+     * Returns the policy for the user MFA challenge
      */
     public function mfaIdentity(): RateLimitPolicy
     {
@@ -137,7 +137,7 @@ final readonly class AdminAuthenticationThrottleConfiguration
     }
 
     /**
-     * Vrati policy dostupnou pouze pri zapnutem throttlingu
+     * Returns the policy that is only available when throttling is enabled
      */
     private function policy(?RateLimitPolicy $policy): RateLimitPolicy
     {

@@ -27,17 +27,17 @@ use Lemonade\Admin\Icon\AdminIcon;
 use Lemonade\Admin\System\Users\Models\UserModel;
 
 /**
- * Poskytuje dashboard widget s poctem aktivnich uzivatelu
+ * Provides a dashboard widget displaying the number of active users
  */
 final readonly class UsersDashboardWidgetProvider implements DashboardWidgetProviderInterface
 {
     /**
-     * Nastavi persistence zdroj poctu aktivnich uzivatelu
+     * Sets the persistence source for the active user count
      */
     public function __construct(private readonly UserModel $users) {}
 
     /**
-     * Deklaruje dostupnost a vzhled widgetu aktivnich uzivatelu
+     * Declares the availability and appearance of active user widgets
      *
      * @return iterable<DashboardWidgetDefinition>
      */
@@ -64,7 +64,7 @@ final readonly class UsersDashboardWidgetProvider implements DashboardWidgetProv
     }
 
     /**
-     * Nacte aktualni pocet aktivnich uzivatelu pro dashboard response
+     * Loads the current number of active users for the dashboard response
      */
     public function load(
         DashboardWidgetContext $context,

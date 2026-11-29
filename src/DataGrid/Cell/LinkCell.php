@@ -17,12 +17,12 @@ namespace Lemonade\Admin\DataGrid\Cell;
 use InvalidArgumentException;
 
 /**
- * Zobrazuje odkaz v bunce tabulky
+ * Displays a link in the table cell
  */
 final readonly class LinkCell implements DataGridCell
 {
     /**
-     * Vytvori odkazovou bunku s volitelnym modalem
+     * Creates a link cell with an optional modal
      */
     public function __construct(
         private string $value,
@@ -36,7 +36,7 @@ final readonly class LinkCell implements DataGridCell
     }
 
     /**
-     * Vrati text odkazu
+     * Returns the link text
      */
     public function value(): string
     {
@@ -44,7 +44,7 @@ final readonly class LinkCell implements DataGridCell
     }
 
     /**
-     * Vrati cilovou adresu odkazu
+     * Returns the target URL of the link
      */
     public function url(): string
     {
@@ -52,7 +52,7 @@ final readonly class LinkCell implements DataGridCell
     }
 
     /**
-     * Vrati volitelnou adresu modalu
+     * Returns an optional modal URL
      */
     public function modalUrl(): ?string
     {
@@ -60,7 +60,7 @@ final readonly class LinkCell implements DataGridCell
     }
 
     /**
-     * Vrati volitelnou velikost modalu
+     * Returns the optional modal size
      */
     public function modalSize(): ?string
     {

@@ -25,7 +25,7 @@ use Lemonade\Framework\Localization\TranslationSourceCatalogInterface;
 use RuntimeException;
 
 /**
- * Ridi auditovane mutace explicitnich translation overrides nad package source
+ * Manages audited changes to explicit translation overrides within the package source
  */
 final readonly class TranslationOverrideService
 {
@@ -38,7 +38,7 @@ final readonly class TranslationOverrideService
     ) {}
 
     /**
-     * Uklada override jen pro podporovany locale a existujici canonical source key
+     * Stores the override only for supported locales and existing canonical source keys
      */
     public function set(string $locale, string $group, string $key, string $value): void
     {
@@ -80,7 +80,7 @@ final readonly class TranslationOverrideService
     }
 
     /**
-     * Odstrani override a po commitu vrati resolve na aktualni package source
+     * Removes the override and, after committing, returns the resolved package source to the current source
      */
     public function remove(string $locale, string $group, string $key): void
     {
@@ -88,7 +88,7 @@ final readonly class TranslationOverrideService
     }
 
     /**
-     * Odstrani existujici overrides v jedne auditovane transakci
+     * Removes existing overrides within a single, audited transaction
      *
      * @param list<array{locale:string,group:string,key:string}> $identities
      */
@@ -174,7 +174,7 @@ final readonly class TranslationOverrideService
     }
 
     /**
-     * Overuje canonical key napric fyzickymi source resources bez locale fallbacku
+     * Verifies the canonical key across physical source resources without locale fallback
      */
     private function sourceExists(string $group, string $key): bool
     {
@@ -188,7 +188,7 @@ final readonly class TranslationOverrideService
     }
 
     /**
-     * Nacita fyzickou source hodnotu pro vybrany locale bez runtime fallbacku
+     * Loads the physical source value for the selected locale without runtime fallback
      */
     private function sourceValue(string $locale, string $group, string $key): ?string
     {
@@ -198,7 +198,7 @@ final readonly class TranslationOverrideService
     }
 
     /**
-     * Vytvari stabilni auditni identitu bez ukladani prelozeneho textu
+     * Creates a stable audit identity without storing the translated text
      */
     private function entityKey(string $locale, string $group, string $key): string
     {
@@ -206,7 +206,7 @@ final readonly class TranslationOverrideService
     }
 
     /**
-     * Vyzaduje lokalniho aktora pro auditovanou zmenu hodnoty
+     * Requires a local actor for auditing value changes
      */
     private function actor(): AuthenticatedUser
     {

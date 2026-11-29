@@ -30,12 +30,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Vytvari autorizovany CSV export vybranych management oznameni
+ * Creates an authorized CSV export of selected management notifications
  */
 final readonly class NotificationsExportController
 {
     /**
-     * Nastavuje authorization, management projekci a CSV presentation
+     * Configures authorization, project management projection, and CSV presentation
      */
     public function __construct(
         private AuthorizationService $authorization,
@@ -48,7 +48,7 @@ final readonly class NotificationsExportController
     ) {}
 
     /**
-     * Overuje vyber existujicich zaznamu a odesila jejich proudovany CSV export
+     * Verifies the selection of existing records and sends the data as a CSV file
      */
     public function export(ServerRequestInterface $request): ResponseInterface
     {
@@ -79,7 +79,7 @@ final readonly class NotificationsExportController
     }
 
     /**
-     * Sklada lokalizovanou hlavicku management reportu
+     * Creates the localized header for the management report
      *
      * @return list<string>
      */
@@ -97,7 +97,7 @@ final readonly class NotificationsExportController
     }
 
     /**
-     * Prevadi exportni projekci na CSV radky bez message obsahu
+     * Converts the export projection into CSV rows without including message content
      *
      * @param list<int> $ids
      * @return Generator<int, array{0:int,1:string,2:string,3:string,4:string,5:string,6:string}>
@@ -118,7 +118,7 @@ final readonly class NotificationsExportController
     }
 
     /**
-     * Lokalizuje effective lifecycle stav z active a soft-delete hodnot
+     * Localizes the effective lifecycle state derived from the active and soft-delete flags
      *
      * @param array{active:int,deleted_at:string|null,...} $notification
      */
@@ -132,7 +132,7 @@ final readonly class NotificationsExportController
     }
 
     /**
-     * Lokalizuje ulozene shrnuti publika pro export
+     * Localizes the stored audience summary for export
      */
     private function audience(string $audience): string
     {
@@ -145,7 +145,7 @@ final readonly class NotificationsExportController
     }
 
     /**
-     * Vytvari casove rozlisitelny nazev CSV souboru
+     * Creates a time-stamped CSV file name
      */
     private function filename(): string
     {

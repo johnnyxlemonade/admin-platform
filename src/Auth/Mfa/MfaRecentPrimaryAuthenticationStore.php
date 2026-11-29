@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Auth\Mfa;
 use Lemonade\Framework\Session\Contract\SessionInterface;
 
 /**
- * Doklada kratke cerstve overeni hesla jen pro self-service MFA mutace
+ * Verifies a short, fresh password check only for self-service MFA scenarios
  */
 final readonly class MfaRecentPrimaryAuthenticationStore
 {
@@ -27,7 +27,7 @@ final readonly class MfaRecentPrimaryAuthenticationStore
     public function __construct(private readonly SessionInterface $session) {}
 
     /**
-     * Zapamatuje cas uspesneho lokalniho overeni hesla
+     * Remember the time of a successful local password authentication
      */
     public function remember(int $userId): void
     {
@@ -35,7 +35,7 @@ final readonly class MfaRecentPrimaryAuthenticationStore
     }
 
     /**
-     * Overi vazbu na aktualniho uzivatele a petiminutovou platnost
+     * Verifies the association with the current user and the 5-minute validity
      */
     public function isRecentFor(int $userId): bool
     {
@@ -47,7 +47,7 @@ final readonly class MfaRecentPrimaryAuthenticationStore
     }
 
     /**
-     * Odstrani cerstve overeni pri odhlaseni nebo zmene identity
+     * Removes recent primary authentication data upon logout or identity change
      */
     public function clear(): void
     {

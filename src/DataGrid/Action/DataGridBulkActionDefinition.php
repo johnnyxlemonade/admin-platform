@@ -19,12 +19,12 @@ use Lemonade\Admin\Action\Presentation\ConfirmationDefinition;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Nastavuje jednu akci pro hromadnou praci s vybranymi zaznamy
+ * Defines a single action for bulk processing of selected records
  */
 final readonly class DataGridBulkActionDefinition
 {
     /**
-     * Vytvori nastaveni hromadne akce a overi povinne hodnoty
+     * Creates the configuration for a bulk action and validates required values
      *
      * @param list<string> $allowedViews
      */
@@ -48,7 +48,7 @@ final readonly class DataGridBulkActionDefinition
     }
 
     /**
-     * Vrati text zobrazeny uzivateli
+     * Returns the text displayed to the user
      */
     public function label(): string
     {
@@ -56,7 +56,7 @@ final readonly class DataGridBulkActionDefinition
     }
 
     /**
-     * Vrati ikonu akce
+     * Returns the icon for the action
      */
     public function icon(): AdminIcon
     {
@@ -64,7 +64,7 @@ final readonly class DataGridBulkActionDefinition
     }
 
     /**
-     * Vrati adresu pro odeslani akce
+     * Returns the address to which the action should be sent
      */
     public function endpoint(): string
     {
@@ -72,7 +72,7 @@ final readonly class DataGridBulkActionDefinition
     }
 
     /**
-     * Vrati nazev akce odesilany na server
+     * Returns the name of the action sent to the server
      */
     public function action(): string
     {
@@ -80,7 +80,7 @@ final readonly class DataGridBulkActionDefinition
     }
 
     /**
-     * Vrati pohledy ve kterych je akce dostupna
+     * Returns the views in which the action is available
      *
      * @return list<string>
      */
@@ -90,7 +90,7 @@ final readonly class DataGridBulkActionDefinition
     }
 
     /**
-     * Vrati potvrzeni zobrazene pred spustenim akce
+     * Returns the confirmation message displayed before the action is executed
      */
     public function confirmation(): ?ConfirmationDefinition
     {
@@ -98,7 +98,7 @@ final readonly class DataGridBulkActionDefinition
     }
 
     /**
-     * Vrati uroven rizika akce
+     * Returns the risk level of the action
      */
     public function risk(): DataGridRowActionRisk
     {
@@ -106,7 +106,7 @@ final readonly class DataGridBulkActionDefinition
     }
 
     /**
-     * Urci, zda akce odesila standardni formular pro download souboru
+     * Determines whether the action submits the standard form for downloading a file
      */
     public function download(): bool
     {

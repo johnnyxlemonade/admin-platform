@@ -24,12 +24,12 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * Presmeruje prihlaseneho uzivatele z anonymnich auth rout
+ * Redirects a logged-in user from anonymous authentication routes
  */
 final readonly class AdminAnonymousMiddleware implements MiddlewareInterface
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private CurrentPrincipalProviderInterface $currentPrincipal,
@@ -39,7 +39,7 @@ final readonly class AdminAnonymousMiddleware implements MiddlewareInterface
     ) {}
 
     /**
-     * Zpracovava anonymni auth routu podle aktualni identity
+     * Handles the anonymous authentication route based on the current identity
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {

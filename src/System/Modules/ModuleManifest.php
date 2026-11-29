@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Modules;
 use Lemonade\Admin\Modules\Manifest\ModuleManifestDefinition;
 
 /**
- * Deklaruje systemovy management modul pro module discovery
+ * Declares a system management module for module discovery
  */
 final class ModuleManifest extends ModuleManifestDefinition
 {
     /**
-     * Nastavuje identitu, provider a lokalizovany nazev management modulu
+     * Sets the module's identity, provider, and localized name
      */
     public function __construct()
     {

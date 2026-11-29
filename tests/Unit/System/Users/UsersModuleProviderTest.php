@@ -54,7 +54,7 @@ use ReflectionClass;
 use ReflectionProperty;
 
 /**
- * Overuje Users provider proti builder lifecycle a zachovani runtime contributions
+ * Verifies the Users provider against the builder lifecycle and runtime contributions
  */
 final class UsersModuleProviderTest extends TestCase
 {
@@ -126,7 +126,7 @@ final class UsersModuleProviderTest extends TestCase
     }
 
     /**
-     * Vytvori katalog s Users manifestem bez zavislosti na Composer discovery
+     * Creates a catalog with a Users manifest without relying on Composer discovery
      */
     private function catalog(ModuleManifest ...$manifests): ModuleCatalog
     {
@@ -147,7 +147,7 @@ final class UsersModuleProviderTest extends TestCase
     }
 
     /**
-     * Pripravi skutecne registry, do kterych Users provider zapisuje pri bootu
+     * Prepares the actual registries that the Users provider writes to during boot
      *
      * @return array{
      *     translations: TranslationResourceRegistry,

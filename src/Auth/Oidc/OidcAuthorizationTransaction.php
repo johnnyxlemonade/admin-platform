@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Auth\Oidc;
 
 /**
- * Nese stav rozpracovaneho OIDC prihlaseni
+ * Represents the state of an ongoing OIDC authentication
  */
 final readonly class OidcAuthorizationTransaction
 {
@@ -61,7 +61,9 @@ final readonly class OidcAuthorizationTransaction
         return $this->intendedPath;
     }
 
-    /** Vraci true pouze pro popup session unlock transakci */
+    /**
+     * Returns `true` only for `popup session unlock` transactions
+     */
     public function isSessionUnlock(): bool
     {
         return $this->unlockUserId !== null;

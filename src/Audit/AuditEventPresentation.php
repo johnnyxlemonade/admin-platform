@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Audit;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Nastavuje zobrazeni auditni udalosti v administraci
+ * Configures the display of an audit event in the administration interface
  */
 final readonly class AuditEventPresentation
 {
     /**
-     * Vytvori zobrazeni udalosti s volitelnou ikonou a resolverem obsahu
+     * Creates an event display with an optional icon and content resolver
      */
     public function __construct(
         private string $eventCode,
@@ -32,7 +32,7 @@ final readonly class AuditEventPresentation
     ) {}
 
     /**
-     * Vrati kod auditni udalosti
+     * Returns the audit event code
      */
     public function eventCode(): string
     {
@@ -40,7 +40,7 @@ final readonly class AuditEventPresentation
     }
 
     /**
-     * Vrati vychozi prekladovy klic udalosti
+     * Returns the default event translation key
      */
     public function translationKey(): string
     {
@@ -48,7 +48,7 @@ final readonly class AuditEventPresentation
     }
 
     /**
-     * Vrati volitelnou ikonu udalosti
+     * Returns an optional event icon
      */
     public function icon(): AdminIcon|null
     {
@@ -56,7 +56,7 @@ final readonly class AuditEventPresentation
     }
 
     /**
-     * Vrati prekladovy klic upraveny podle obsahu udalosti
+     * Returns the translated key modified according to the event content
      *
      * @param array<string, mixed> $payload
      */
@@ -66,7 +66,7 @@ final readonly class AuditEventPresentation
     }
 
     /**
-     * Vrati parametry prekladu upravene podle obsahu udalosti
+     * Returns the translated parameters adjusted according to the event content
      *
      * @param array<string, mixed> $payload
      * @return array<string, string>|null
@@ -77,7 +77,7 @@ final readonly class AuditEventPresentation
     }
 
     /**
-     * Vrati popisek entity upraveny podle obsahu udalosti
+     * Returns the entity label modified according to the event content
      *
      * @param array<string, mixed> $payload
      */

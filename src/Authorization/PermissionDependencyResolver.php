@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Authorization;
 use RuntimeException;
 
 /**
- * Doplnuje povinne zavislosti opravneni
+ * Adds mandatory permission dependencies
  */
 final readonly class PermissionDependencyResolver
 {

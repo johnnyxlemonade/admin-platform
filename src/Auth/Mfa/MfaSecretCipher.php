@@ -18,19 +18,19 @@ use LogicException;
 use RuntimeException;
 
 /**
- * Sifruje TOTP secrety hostem dodanym AES-GCM klicem
+ * Encrypts TOTP secrets using the AES-GCM key provided by the host application
  */
 final readonly class MfaSecretCipher
 {
     private const string CIPHER = 'aes-256-gcm';
 
     /**
-     * Ulozi binary klic nebo explicitni disabled stav cipheru
+     * Saves the binary key or the explicit disabled state of the cipher
      */
     private function __construct(private ?string $key) {}
 
     /**
-     * Vytvori cipher, ktery odmita kazdou kryptografickou operaci
+     * Creates a cipher that rejects all cryptographic operations
      */
     public static function disabled(): self
     {
@@ -38,7 +38,7 @@ final readonly class MfaSecretCipher
     }
 
     /**
-     * Vytvori cipher z hostem dodaneho 256bitoveho binary klice
+     * Creates a cipher from the 256-bit binary key provided by the host application
      */
     public static function fromKey(string $key): self
     {
@@ -50,7 +50,7 @@ final readonly class MfaSecretCipher
     }
 
     /**
-     * Sifruje hodnotu vazanou na konkretniho uzivatele
+     * Encrypts the value associated with a specific user
      */
     public function encrypt(string $value, int $userId): string
     {
@@ -66,7 +66,7 @@ final readonly class MfaSecretCipher
     }
 
     /**
-     * Desifruje hodnotu pouze pro puvodniho uzivatele
+     * Decrypts the value only for the original user
      */
     public function decrypt(string $envelope, int $userId): string
     {
@@ -90,7 +90,7 @@ final readonly class MfaSecretCipher
     }
 
     /**
-     * Vytvari dodatecne overena data vazana na uzivatele
+     * Creates user-bound, additionally verified data
      */
     private function aad(int $userId): string
     {
@@ -98,7 +98,7 @@ final readonly class MfaSecretCipher
     }
 
     /**
-     * Vrati aktivni sifrovaci klic nebo odmitne disabled MFA flow
+     * Returns the active encryption key or rejects a disabled MFA flow
      */
     private function encryptionKey(): string
     {

@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid\Action;
 
 /**
- * Určuje způsob provedení řádkové akce DataGridu.
+ * Specifies how a DataGrid row action is executed
  */
 enum DataGridRowActionKind: string
 {

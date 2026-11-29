@@ -20,7 +20,7 @@ use Lemonade\Framework\Database\Model;
 use Lemonade\Framework\Database\QueryBuilder;
 
 /**
- * Zprostredkuje persistenci roli, permission setu a soft-delete projekci
+ * Mediates the persistence of a role, a permission set, and a soft-delete projection
  */
 final class RoleModel extends Model
 {
@@ -29,7 +29,7 @@ final class RoleModel extends Model
     protected bool $useSoftDeletes = true;
 
     /**
-     * Mapuje DataGrid filtr a razeni na role s poctem prirazeni uzivatelu
+     * Maps the DataGrid filter and sorting to roles, along with the number of users assigned to each role
      *
      * @return QueryPage<array{id:int,code:string,name:string,description:string|null,is_system:int,is_super_admin:int,deleted_at:string|null,user_count:int}>
      */
@@ -55,7 +55,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Nacita aktivni roli pro detail nebo editaci
+     * Loads the active role for viewing details or editing
      *
      * @return array{id:int,code:string,name:string,description:string|null,is_system:int,is_super_admin:int}|null
      */
@@ -70,7 +70,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Nacita aktivni roli pod zamkem pro soubezne autorizovane ulozeni
+     * Loads the active role under a lock for concurrent authorization saving
      *
      * @return array{id:int,code:string,name:string,description:string|null,is_system:int,is_super_admin:int}|null
      */
@@ -85,7 +85,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Nacita roli vcetne soft-deleted zaznamu pro obnoveni
+     * Loads the role, including soft-deleted records, for restoration
      *
      * @return array{id:int,code:string,name:string,description:string|null,is_system:int,is_super_admin:int,deleted_at:string|null}|null
      */
@@ -100,7 +100,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Overuje jedinecnost business kodu i mezi smazanymi rolemi
+     * Verifies the uniqueness of business code, even for deleted roles
      */
     public function codeExists(string $code): bool
     {
@@ -108,7 +108,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Overuje jedinecnost nazvu mimo aktualne upravovanou roli
+     * Verifies uniqueness of the name outside of the currently being edited role
      */
     public function nameExists(string $name, ?int $exceptId = null): bool
     {
@@ -121,7 +121,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Vytvari vlastni roli bez systemoveho nebo root priznaku
+     * Creates a custom role without system or root attributes
      */
     public function createRole(string $code, string $name, ?string $description): int
     {
@@ -129,7 +129,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Uklada pouze editovatelna metadata role
+     * Stores only editable role metadata
      */
     public function updateRole(int $id, string $name, ?string $description): void
     {
@@ -137,7 +137,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Nahrazuje cely permission set canonicalnimi kody v ramci service transakce
+     * Replaces the entire set of permissions with canonical codes within a service transaction
      *
      * @param list<string> $permissionCodes
      */
@@ -153,7 +153,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Provadi soft delete role
+     * Softly deletes a role
      */
     public function softDelete(int $id): bool
     {
@@ -161,7 +161,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Obnovuje drive soft-deleteovanou roli
+     * Restores a role that was previously soft-deleted
      */
     public function restoreRole(int $id): bool
     {
@@ -169,7 +169,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Pripravi zaklad dotazu pro aktivni nebo smazane role
+     * Prepares the base query for active or deleted roles
      */
     private function filteredRoles(string $search, ?string $status): QueryBuilder
     {
@@ -185,7 +185,7 @@ final class RoleModel extends Model
     }
 
     /**
-     * Pripravi dotaz nad prirazeni opravneni roli
+     * Prepares a query for assigning permissions to a role
      */
     private function rolePermissionQuery(): QueryBuilder
     {

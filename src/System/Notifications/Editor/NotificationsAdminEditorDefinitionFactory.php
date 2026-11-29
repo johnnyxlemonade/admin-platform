@@ -25,17 +25,17 @@ use Lemonade\Admin\Notification\NotificationType;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada modalni AdminEditor pro management obsahu a publika oznameni
+ * Creates a modal AdminEditor for managing content and publication of announcements
  */
 final readonly class NotificationsAdminEditorDefinitionFactory
 {
     /**
-     * Nastavuje generator URL shared modalniho transportu
+     * Sets the URL generator for the shared modal transport
      */
     public function __construct(private readonly UrlGenerator $urls) {}
 
     /**
-     * Sklada create nebo edit formular s obsahem a explicitnim publikem
+     * Creates or edits a form with content and a specified target audience
      *
      * @param array<string, mixed> $notification
      * @param list<array{id:int,code:string,name:string,is_super_admin:int}> $roles
@@ -93,7 +93,7 @@ final readonly class NotificationsAdminEditorDefinitionFactory
     }
 
     /**
-     * Sklada volby typu z canonical enumu
+     * Composes type options from the canonical enum
      *
      * @return array<string, string>
      */
@@ -108,7 +108,7 @@ final readonly class NotificationsAdminEditorDefinitionFactory
     }
 
     /**
-     * Prirazuje typum jejich lokalizacni klice
+     * Assigns localization keys to types
      *
      * @return array<string, string>
      */

@@ -17,6 +17,6 @@ namespace Lemonade\Admin\Editor\Lock;
 use RuntimeException;
 
 /**
- * Oznamuje chybu pri editorlock
+ * Indicates an error when an editor lock is encountered
  */
 final class EditorLockException extends RuntimeException {}

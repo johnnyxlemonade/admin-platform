@@ -28,12 +28,12 @@ use Lemonade\Framework\Core\ServiceProviderInterface;
 use Lemonade\Framework\Database\Migration\MigrationRegistry;
 
 /**
- * Registruje dashboardovou capability a jeji tagged widget composition
+ * Registers the dashboard capability and its associated widget composition
  */
 final readonly class AdminDashboardServiceProvider implements ServiceProviderInterface, DependentServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Urcuje sdilenou infrastrukturu potrebnou pro dashboard
+     * Defines the shared infrastructure required for the dashboard
      *
      * @return list<class-string>
      */
@@ -43,7 +43,7 @@ final readonly class AdminDashboardServiceProvider implements ServiceProviderInt
     }
 
     /**
-     * Zapisuje dashboardove sluzby, controllery a route registrar
+     * Registers dashboard services, controllers, and the route registrar
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -56,7 +56,7 @@ final readonly class AdminDashboardServiceProvider implements ServiceProviderInt
     }
 
     /**
-     * Registruje dashboardovou routu a schema migraci po container freeze
+     * Registers the dashboard route and the migration schema after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

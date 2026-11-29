@@ -20,12 +20,12 @@ use Lemonade\Framework\Upload\Config\UploadConfig;
 use Lemonade\Image\ImageUrlGenerator;
 
 /**
- * Vytvari shared editorovou presentation uploadu podle modulove image identity
+ * Creates a shared editor presentation upload based on the module's image identity
  */
 final readonly class AdminFileUploadComponent
 {
     /**
-     * Nastavuje source lookup, thumbnail presentation a named route generator
+     * Configures source lookup, thumbnail presentation, and a named route generator
      */
     public function __construct(
         private AdminFileModel $files,
@@ -37,7 +37,7 @@ final readonly class AdminFileUploadComponent
     ) {}
 
     /**
-     * Vytvori collection contract nad registrovanou shared usage bez moduloveho transportu
+     * Creates a collection contract over a registered shared usage without module transport
      */
     public function collection(
         string $module,
@@ -78,7 +78,7 @@ final readonly class AdminFileUploadComponent
     }
 
     /**
-     * Vytvori explicitni image target pro shared rich-text upload komponentu
+     * Creates an explicit image target for shared rich-text upload components
      */
     public function richTextImageTarget(string $module, int $entityId): AdminRichTextImageUploadTarget
     {
@@ -105,7 +105,7 @@ final readonly class AdminFileUploadComponent
     }
 
     /**
-     * Vytvori explicitni file target pro shared rich-text upload komponentu
+     * Creates an explicit file target for shared rich-text upload components
      */
     public function richTextFileTarget(string $module, int $entityId): AdminRichTextFileUploadTarget
     {
@@ -133,7 +133,7 @@ final readonly class AdminFileUploadComponent
     }
 
     /**
-     * Vraci aktualni shared kolekci po samostatne AJAX mutaci.
+     * Returns the current shared collection after individual AJAX mutations
      *
      * @return list<array<string,mixed>>
      */
@@ -160,7 +160,7 @@ final readonly class AdminFileUploadComponent
     }
 
     /**
-     * Pridava immutable source version k canonical image URL pro okamzite nacteni replacementu
+     * Adds an immutable source version to the canonical image URL for immediate replacement loading
      */
     private function versionedUrl(string $url, string $sourceVersion): string
     {
@@ -168,7 +168,7 @@ final readonly class AdminFileUploadComponent
     }
 
     /**
-     * Prevadi authoritativni framework profil na metadata sdileneho Admin uploadu
+     * Transforms the authoritative framework profile into metadata for shared Admin upload
      */
     public function profile(AdminFileUsageDefinition $definition): AdminFileUploadProfilePresentation
     {
@@ -188,7 +188,7 @@ final readonly class AdminFileUploadComponent
     }
 
     /**
-     * Sestavuje metadata uz ulozeneho shared souboru pro upload collection view.
+     * Assembles metadata for a shared file collection view that has already been uploaded
      *
      * @param array<string,mixed> $file
      */

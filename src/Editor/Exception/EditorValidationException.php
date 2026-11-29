@@ -18,12 +18,12 @@ use RuntimeException;
 use Throwable;
 
 /**
- * Vraci obecnou chybu nebo lokalizovane chyby konkretnich poli editoru
+ * Returns a generic error or localized errors for specific editor fields
  */
 final class EditorValidationException extends RuntimeException
 {
     /**
-     * Nastavuje obecny prekladovy klic a volitelne hotove zpravy pod jmeny poli
+     * Sets the general translation key and optional pre-defined messages under field names
      *
      * @param array<string,string> $errors
      */
@@ -36,7 +36,7 @@ final class EditorValidationException extends RuntimeException
     }
 
     /**
-     * Zpracovava hodnotu messagekey v konfiguraci editoru
+     * Handles the messageKey value in the editor configuration
      */
     public function messageKey(): string
     {
@@ -44,7 +44,7 @@ final class EditorValidationException extends RuntimeException
     }
 
     /**
-     * Vraci lokalizovane chyby jednotlivych poli
+     * Returns localized errors for individual fields
      *
      * @return array<string,string>
      */

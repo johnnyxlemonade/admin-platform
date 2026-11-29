@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Authorization;
 use Lemonade\Admin\Auth\AuthenticatedUser;
 
 /**
- * Overuje, ktera opravneni lze predat dal
+ * Verifies which permissions can be delegated
  */
 final readonly class AuthorizationDelegationPolicy
 {

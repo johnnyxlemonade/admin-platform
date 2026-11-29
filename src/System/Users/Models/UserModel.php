@@ -22,7 +22,7 @@ use Lemonade\Framework\Database\QueryBuilder;
 use RuntimeException;
 
 /**
- * Zprostredkuje persistenci uzivatelu, jejich lifecycle a DataGrid projekci
+ * Mediates user persistence, their lifecycle, and DataGrid projection
  */
 final class UserModel extends Model
 {
@@ -48,7 +48,7 @@ final class UserModel extends Model
     ];
 
     /**
-     * Mapuje DataGrid filtr a razeni na uzivatele se stavem a aktivnimi rolemi
+     * Maps the data grid filter and sorting to users with a status and active roles
      *
      * @return QueryPage<array<string,mixed>>
      */
@@ -89,7 +89,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Nacita aktivniho uzivatele s hodnotami potrebnymi pro editor
+     * Loads the active user with the values required for the editor
      *
      * @return array<string,mixed>|null
      */
@@ -113,7 +113,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Nacita uzivatele vcetne soft-deleted stavu pro obnoveni
+     * Loads the user, including the soft-deleted status, for restoration
      *
      * @return array<string,mixed>|null
      */
@@ -126,7 +126,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Overuje unikatnost e-mailu i mezi soft-deleted uzivateli
+     * Verifies the uniqueness of the email address, including among users who have been soft-deleted
      */
     public function emailAvailable(string $email, ?int $exceptId = null): bool
     {
@@ -139,7 +139,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Vyhledava uzivatele podle e-mailu vcetne smazanych zaznamu pro installer
+     * Retrieves users by email, including deleted records, for the installer
      *
      * @return array{id:int,deleted_at:string|null}|null
      */
@@ -158,7 +158,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Pocita aktivni uzivatele pro dashboard widget
+     * Counts active users for the dashboard widget
      */
     public function activeDashboardCount(): int
     {
@@ -168,7 +168,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Vytvari lokalniho uzivatele s pocatecnim stavem a credentialem
+     * Creates a local user with an initial state and credentials
      */
     public function createUser(
         string $firstName,
@@ -195,7 +195,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Uklada editorova data jen pri shode optimistic-lock verze zaznamu
+     * Saves editor data only when the optimistic lock version of the record matches
      */
     public function updateEditorVersioned(int $id, int $expectedVersion, UserEditorInput $input): bool
     {
@@ -220,7 +220,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Uklada hash lokalniho hesla uzivatele
+     * Stores the hash of the user's local password
      */
     public function updatePasswordHash(int $id, string $passwordHash): void
     {
@@ -234,7 +234,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Meni aktivitu uzivatele a posouva jeho optimistic-lock verzi
+     * Updates the user's active status and applies the optimistic lock version
      */
     public function updateActive(int $id, bool $active): void
     {
@@ -245,7 +245,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Provadi canonical soft delete uzivatele
+     * Performs a soft delete on the user
      */
     public function softDelete(int $id): bool
     {
@@ -253,7 +253,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Obnovuje uzivatele z canonical soft-deleted lifecycle stavu
+     * Restores a user from the canonical soft-deleted lifecycle state
      */
     public function restoreUser(int $id): bool
     {
@@ -261,7 +261,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Overuje existenci jineho aktivniho uzivatele se superadmin roli
+     * Verifies the existence of another active user with a superadmin role
      */
     public function anotherActiveSuperAdminExists(int $excludedUserId): bool
     {
@@ -278,7 +278,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Pocita aktivni uzivatele se superadmin roli pro grid presentation
+     * Counts active users with a superadmin role for grid presentation
      */
     public function activeSuperAdminCount(): int
     {
@@ -294,7 +294,7 @@ final class UserModel extends Model
     }
 
     /**
-     * Sestavuje query omezeny hledanim, roli a viditelnym lifecycle stavem
+     * Constructs a query limited by role, visibility status, and lifecycle state
      */
     private function filteredUsers(string $search, string $role, ?string $status): QueryBuilder
     {

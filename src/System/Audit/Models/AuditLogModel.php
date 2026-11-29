@@ -22,14 +22,14 @@ use Lemonade\Framework\Database\Model;
 use Lemonade\Framework\Database\QueryBuilder;
 
 /**
- * Cte nemennou historii auditnich udalosti pro prehled a dashboardy
+ * Reads the immutable history of audit events for overviews and dashboards
  */
 final class AuditLogModel extends Model implements PersonalLoginAuditReaderInterface
 {
     protected string $table = 'system_audit_log';
 
     /**
-     * Nacita auditni udalosti podle validovaneho DataGrid dotazu
+     * Retrieves audit events based on a validated DataGrid query
      *
      * @return QueryPage<array{actor_email:string|null,actor_first_name:string|null,actor_last_name:string|null,actor_user_id:int|null,actor_key:string,actor_type:string,created_at:string,entity_key:string,entity_type:string,event_code:string,id:int,module_code:string,payload:array<string,mixed>}>
      */
@@ -69,7 +69,7 @@ final class AuditLogModel extends Model implements PersonalLoginAuditReaderInter
     }
 
     /**
-     * Zjistuje moduly, ktere maji alespon jednu auditni udalost
+     * Determines the modules that have at least one audit event
      *
      * @return list<string>
      */
@@ -86,7 +86,7 @@ final class AuditLogModel extends Model implements PersonalLoginAuditReaderInter
     }
 
     /**
-     * Nacita posledni udalosti prihlaseni pro zadanou identitu
+     * Retrieves the most recent login events for the specified identity
      *
      * @return list<array{created_at:string,payload:array<string,mixed>}>
      */
@@ -113,7 +113,7 @@ final class AuditLogModel extends Model implements PersonalLoginAuditReaderInter
     }
 
     /**
-     * Nacita nejnovejsi udalosti pro dashboardovy auditni widget
+     * Retrieves the most recent audit events for the dashboard widget
      *
      * @return list<array{actor_email:string|null,actor_first_name:string|null,actor_last_name:string|null,actor_user_id:int|null,actor_key:string,actor_type:string,created_at:string,entity_key:string,entity_type:string,event_code:string,id:int,module_code:string,payload:array<string,mixed>}>
      */
@@ -148,7 +148,7 @@ final class AuditLogModel extends Model implements PersonalLoginAuditReaderInter
     }
 
     /**
-     * Vytvori zaklad dotazu se jmennymi udaji aktera a filtrem modulu
+     * Creates a base query with actor name information and a module filter
      */
     private function filtered(DataGridQuery $query): QueryBuilder
     {
@@ -164,7 +164,7 @@ final class AuditLogModel extends Model implements PersonalLoginAuditReaderInter
     }
 
     /**
-     * Normalizuje databazovy radek na kontrakt pouzivany prezentaci auditu
+     * Normalizes the database row to match the contract used by the audit presentation
      *
      * @param array<string, mixed> $row
      * @return array{actor_email:string|null,actor_first_name:string|null,actor_last_name:string|null,actor_user_id:int|null,actor_key:string,actor_type:string,created_at:string,entity_key:string,entity_type:string,event_code:string,id:int,module_code:string,payload:array<string,mixed>}
@@ -189,7 +189,7 @@ final class AuditLogModel extends Model implements PersonalLoginAuditReaderInter
     }
 
     /**
-     * Dekoduje payload udalosti a pri neplatnem JSON vraci prazdny payload
+     * Decodes the event payload and returns an empty payload if the JSON is invalid
      *
      * @return array<string, mixed>
      */

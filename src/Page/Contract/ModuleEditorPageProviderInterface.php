@@ -18,12 +18,12 @@ use Lemonade\Admin\Editor\EditorLoaded;
 use Lemonade\Admin\Page\ModulePage;
 
 /**
- * Urcuje full-page create a edit stranky poskytovane admin modulem
+ * Defines the full-page create and edit pages provided by the admin module
  */
 interface ModuleEditorPageProviderInterface
 {
     /**
-     * Vytvari create stranku z pripravenych editorovych dat
+     * Creates the page from the prepared editor data
      *
      * @param array<string, string> $errors
      * @param array<string, mixed> $input
@@ -32,7 +32,7 @@ interface ModuleEditorPageProviderInterface
     public function create(EditorLoaded $editor, array $errors, array $input, string $locale, array $query = []): ModulePage;
 
     /**
-     * Vytvari edit stranku z nacteneho zaznamu editoru
+     * Creates an editor page from the loaded editor records
      *
      * @param array<string, string> $errors
      * @param array<string, mixed> $input

@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Dashboard;
 
 /**
- * Poskytuje stav a data obsahu dashboardoveho widgetu
+ * Provides the state and data for dashboard widget content
  */
 final readonly class DashboardWidgetContent
 {
     /**
-     * Vytvori obsah s daty, stavem a volitelnou akci v zapati
+     * Creates content with data, status, and an optional action, displayed in the footer
      *
      * @param array<string, mixed> $viewData
      */
@@ -31,7 +31,7 @@ final readonly class DashboardWidgetContent
     ) {}
 
     /**
-     * Vytvori pripraveny obsah widgetu
+     * Creates the ready content for widgets
      *
      * @param array<string, mixed> $viewData
      */
@@ -41,7 +41,7 @@ final readonly class DashboardWidgetContent
     }
 
     /**
-     * Vytvori prazdny obsah widgetu
+     * Creates empty widget content
      */
     public static function empty(DashboardWidgetFooterAction|null $footerAction = null): self
     {
@@ -49,7 +49,7 @@ final readonly class DashboardWidgetContent
     }
 
     /**
-     * Vrati stav obsahu widgetu
+     * Returns the state of the dashboard widgets
      */
     public function state(): DashboardWidgetContentState
     {
@@ -57,7 +57,7 @@ final readonly class DashboardWidgetContent
     }
 
     /**
-     * Vrati data predavana sablone widgetu
+     * Returns the data passed to the widget template
      *
      * @return array<string, mixed>
      */
@@ -67,7 +67,7 @@ final readonly class DashboardWidgetContent
     }
 
     /**
-     * Vrati volitelnou akci v zapati widgetu
+     * Returns an optional action for the widget footer
      */
     public function footerAction(): DashboardWidgetFooterAction|null
     {

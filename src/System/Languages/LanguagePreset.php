@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Languages;
 use InvalidArgumentException;
 
 /**
- * Popisuje jeden canonical preset systemoveho jazyka
+ * Describes a canonical system language preset
  */
 final readonly class LanguagePreset
 {
     /**
-     * Nastavuje staticka metadata jednoho jazyka
+     * Sets the static metadata for a language
      */
     public function __construct(
         private string $code,
@@ -40,7 +40,7 @@ final readonly class LanguagePreset
     }
 
     /**
-     * Vraci ISO 639-1 kod jazyka
+     * Returns the ISO 639-1 language code
      */
     public function code(): string
     {
@@ -48,7 +48,7 @@ final readonly class LanguagePreset
     }
 
     /**
-     * Vraci anglicky zobrazovany nazev jazyka
+     * Returns the language name as displayed in English
      */
     public function displayName(): string
     {
@@ -56,7 +56,7 @@ final readonly class LanguagePreset
     }
 
     /**
-     * Vraci nazev jazyka v jeho vlastnim zapisu
+     * Returns the language name in its native format
      */
     public function nativeName(): string
     {

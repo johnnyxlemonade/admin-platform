@@ -15,19 +15,19 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Audit;
 
 /**
- * Upravuje zobrazeni auditni udalosti podle jejiho obsahu
+ * Modifies the display of the audit event based on its content
  */
 interface AuditEventPresentationPayloadResolverInterface
 {
     /**
-     * Vrati prekladovy klic pro konkretni auditni udalost
+     * Returns the translation key for a specific audit event
      *
      * @param array<string, mixed> $payload
      */
     public function translationKey(string $defaultTranslationKey, array $payload): string;
 
     /**
-     * Vrati parametry pro preklad auditni udalosti
+     * Returns the parameters for translating an audit event
      *
      * @param array<string, mixed> $payload
      * @return array<string, string>
@@ -35,7 +35,7 @@ interface AuditEventPresentationPayloadResolverInterface
     public function params(array $payload): array;
 
     /**
-     * Vrati popisek entity auditni udalosti
+     * Returns the label for the audit event entity
      *
      * @param array<string, mixed> $payload
      */

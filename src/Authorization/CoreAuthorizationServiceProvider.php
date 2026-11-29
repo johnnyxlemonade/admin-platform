@@ -23,12 +23,12 @@ use Lemonade\Framework\Core\BootableServiceProviderInterface;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Registruje sluzby pro autorizaci, katalog opravneni a jeho synchronizaci
+ * Registers services for authorization, permission catalog, and synchronization
  */
 final readonly class CoreAuthorizationServiceProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Zapisuje RBAC resolver, policy, permission catalog sluzby a synchronizacni command
+     * Registers the RBAC resolver, policy, and permission catalog service, as well as the synchronization command
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -37,7 +37,7 @@ final readonly class CoreAuthorizationServiceProvider implements ServiceProvider
     }
 
     /**
-     * Registruje permissions CLI command po container freeze
+     * Registers the permissions CLI command after a container freeze
      */
     public function boot(ContainerInterface $container): void
     {

@@ -19,12 +19,12 @@ use Lemonade\Framework\Container\ContainerBuilderInterface;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Registruje Composer katalog modulu aplikace
+ * Registers the Composer module application directory
  */
 final readonly class CoreModuleServiceProvider implements ServiceProviderInterface
 {
     /**
-     * Zapisuje canonical Composer katalog modulu
+     * Writes the canonical Composer module catalog
      */
     public function register(ContainerBuilderInterface $container): void
     {

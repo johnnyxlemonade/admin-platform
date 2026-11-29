@@ -61,7 +61,7 @@ final class AdminThumbnailComponentTest extends TestCase
     }
 
     /**
-     * Overuje, ze detailovy nahled pouziva druhou sdilenou variantu
+     * Verifies that the detailed preview uses the second shared variant
      */
     public function testItBuildsSharedThumbnailUrl(): void
     {

@@ -20,12 +20,12 @@ use Lemonade\Framework\Session\Contract\SessionInterface;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje jazyky rozhrani administrace nezavisle na jazycich verejneho obsahu
+ * Verifies the administration interface locale, independent of public content locale
  */
 final class AdminUiLocaleTest extends TestCase
 {
     /**
-     * Overuje, ze anglictinu lze aktivovat i bez konfigurace jazyku aplikace
+     * Verifies that English can be activated even without configuring the application's language settings
      */
     public function testEnglishUiLocaleCanBeActivated(): void
     {
@@ -45,7 +45,7 @@ final class AdminUiLocaleTest extends TestCase
     }
 
     /**
-     * Vraci cestinu pro nepodporovany jazyk rozhrani
+     * Returns Czech for an unsupported UI language
      */
     public function testUnsupportedUiLocaleFallsBackToCzech(): void
     {

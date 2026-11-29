@@ -18,7 +18,7 @@ use Lemonade\Admin\Module\AdminModuleRegistry;
 use Lemonade\Framework\Localization\TranslatorInterface;
 
 /**
- * Sklada skupiny efektivnich opravneni pro administraci
+ * Creates effective permission groups for administration
  */
 final readonly class EffectivePermissionGroupViewModelFactory
 {
@@ -28,7 +28,7 @@ final readonly class EffectivePermissionGroupViewModelFactory
     ];
 
     /**
-     * Nastavi registry a preklady pro sestaveni skupin opravneni
+     * Sets up the registry and translations for permission group assembly
      */
     public function __construct(
         private AdminModuleRegistry $modules,
@@ -37,7 +37,7 @@ final readonly class EffectivePermissionGroupViewModelFactory
     ) {}
 
     /**
-     * Sestavi efektivni opravneni seskupena podle modulu
+     * Creates an effective permission group based on the module
      *
      * @param list<array{code:string,name_key:string,module_code:string}> $permissions
      * @return list<array{moduleCode:string,section:string,label:string,labelKey:string|null,description:string|null,descriptionKey:string|null,icon:string|null,permissions:list<array{code:string,label:string,labelKey:string,requires:list<string>}>}>
@@ -87,7 +87,7 @@ final readonly class EffectivePermissionGroupViewModelFactory
     }
 
     /**
-     * Sestavi matici dedicnych a vlastnich opravneni role podle modulu
+     * Creates a matrix of inherited and custom role permissions based on the module
      *
      * @param list<array{code:string,name_key:string,module_code:string}> $catalog
      * @param list<array{code:string,name_key:string,module_code:string}> $rolePermissions
@@ -138,7 +138,7 @@ final readonly class EffectivePermissionGroupViewModelFactory
     }
 
     /**
-     * Vrati lokalizovane zobrazeni modulu pro skupinu opravneni
+     * Returns the localized view for the permission group module
      *
      * @return array{string, string|null, string|null, string|null, string|null, int}
      */
@@ -169,7 +169,7 @@ final readonly class EffectivePermissionGroupViewModelFactory
     }
 
     /**
-     * Seradi skupiny podle poradi modulu a jejich kodu
+     * Sorts groups based on the module order and their code
      *
      * @template T of array{moduleCode:string,section:string,label:string,labelKey:string|null,description:string|null,descriptionKey:string|null,icon:string|null,sortOrder:int,permissions:list<array<string,mixed>>}
      * @param array<string, T> $groups

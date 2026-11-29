@@ -24,17 +24,17 @@ use Lemonade\Admin\Editor\AdminEditor\Layout\SectionBlock;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada modalni AdminEditor pro zmenu jedine vlastni hodnoty prekladu
+ * Builds a modal AdminEditor for changing a single translation override
  */
 final readonly class TranslationsAdminEditorDefinitionFactory
 {
     /**
-     * Nastavuje generator canonical Admin routes
+     * Configures the Admin routes generator
      */
     public function __construct(private readonly UrlGenerator $urls) {}
 
     /**
-     * Vytvari modal s read-only identitou a editovatelnou vlastni hodnotou
+     * Creates a modal with a read-only identity and an editable custom value
      *
      * @param array{id:int,locale:string,owner:string,group:string,key:string,source:string,effective:string,overrideValue:string|null,overridden:bool,missingSource:bool} $translation
      */

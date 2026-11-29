@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Definuje skrytou transportni hodnotu bez prezentacnich capabilities
+ * Defines a hidden transport value without presentation capabilities
  */
 final readonly class HiddenField extends AdminEditorFieldDefinition
 {
     /**
-     * Nastavi konfiguraci skryteho vstupu
+     * Sets the configuration for the hidden input field
      *
      * @param array<string, scalar|bool|null> $attributes
      */
@@ -30,7 +30,7 @@ final readonly class HiddenField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vytvori skryty field z factory facade
+     * Creates a hidden field from a factory facade
      */
     public static function create(string $name): self
     {
@@ -38,7 +38,7 @@ final readonly class HiddenField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vrati vlastni HTML atributy
+     * Returns its own HTML attributes
      *
      * @return array<string, scalar|bool|null>
      */
@@ -48,7 +48,7 @@ final readonly class HiddenField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Nahrazuje vlastni HTML atributy
+     * Replaces own HTML attributes
      *
      * @param array<string, scalar|bool|null> $attributes
      */
@@ -58,7 +58,7 @@ final readonly class HiddenField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {

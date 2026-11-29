@@ -23,7 +23,7 @@ use Lemonade\Admin\Editor\AdminEditor\Layout\AdminEditorTab;
 use Lemonade\Admin\Editor\AdminEditor\Layout\SectionBlock;
 
 /**
- * Sestavuje definici administracniho editoru po jednotlivych krocich
+ * Constructs the definition of the administrative editor step by step
  */
 final class AdminEditorBuilder
 {
@@ -35,7 +35,7 @@ final class AdminEditorBuilder
     private ?AdminEditorSaveBarDefinition $saveBar = null;
 
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     private function __construct(private readonly string $id)
     {
@@ -45,7 +45,7 @@ final class AdminEditorBuilder
     }
 
     /**
-     * Vytvari novou instanci s predanym nastavenim
+     * Creates a new instance with the provided configuration
      */
     public static function create(string $id): self
     {
@@ -53,7 +53,7 @@ final class AdminEditorBuilder
     }
 
     /**
-     * Zpracovava hodnotu form v konfiguraci editoru
+     * Processes the form value in the editor configuration
      */
     public function form(AdminActionFormDefinition $form): self
     {
@@ -62,7 +62,7 @@ final class AdminEditorBuilder
     }
 
     /**
-     * Zpracovava hodnotu header v konfiguraci editoru
+     * Processes the header value in the editor configuration
      */
     public function header(AdminEditorHeaderDefinition $header): self
     {
@@ -71,7 +71,7 @@ final class AdminEditorBuilder
     }
 
     /**
-     * Zpracovava hodnotu block v konfiguraci editoru
+     * Processes the value of the block in the editor configuration
      */
     public function block(AdminEditorBlock $block): self
     {
@@ -80,7 +80,7 @@ final class AdminEditorBuilder
     }
 
     /**
-     * Zpracovava hodnotu section v konfiguraci editoru
+     * Processes the section value in the editor configuration
      */
     public function section(SectionBlock $section): self
     {
@@ -88,7 +88,7 @@ final class AdminEditorBuilder
     }
 
     /**
-     * Zpracovava hodnotu tab v konfiguraci editoru
+     * Processes the value of the "tab" configuration setting for the editor
      */
     public function tab(AdminEditorTab $tab): self
     {
@@ -97,7 +97,7 @@ final class AdminEditorBuilder
     }
 
     /**
-     * Zpracovava hodnotu sidebar v konfiguraci editoru
+     * Handles the value of the sidebar in the editor configuration
      */
     public function sidebar(AdminEditorSidebarDefinition $sidebar): self
     {
@@ -106,7 +106,7 @@ final class AdminEditorBuilder
     }
 
     /**
-     * Zpracovava hodnotu savebar v konfiguraci editoru
+     * Handles the value of the save bar in the editor configuration
      */
     public function saveBar(AdminEditorSaveBarDefinition $saveBar): self
     {
@@ -115,7 +115,7 @@ final class AdminEditorBuilder
     }
 
     /**
-     * Sestavuje konecnou definici editoru z nasbiranych casti
+     * Assembles the final editor definition from the collected parts
      */
     public function build(): AdminEditorDefinition
     {

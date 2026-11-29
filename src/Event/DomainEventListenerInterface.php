@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Event;
 
 /**
- * Definuje posluchac domenove udalosti
+ * Defines a domain event listener
  */
 interface DomainEventListenerInterface
 {
     /**
-     * Zpracuje domenovou udalost
+     * Handles a domain event
      */
     public function handle(DomainEvent $event): void;
 }

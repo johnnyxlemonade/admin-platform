@@ -31,12 +31,12 @@ use Lemonade\Framework\Validation\FormValidation;
 use Lemonade\Framework\Validation\ValidationResult;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class EditorDispatcher
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     public function __construct(
         private AdminModuleRegistry $modules,
@@ -47,7 +47,7 @@ final readonly class EditorDispatcher
     ) {}
 
     /**
-     * Nacte data existujiciho zaznamu pro jeho upravu
+     * Loads the data for an existing record to be edited
      */
     public function updateData(string $module, int $id): EditorLoaded
     {
@@ -57,7 +57,7 @@ final readonly class EditorDispatcher
     }
 
     /**
-     * Overi pravo ulozit entitu bez spusteni editoroveho save transportu
+     * Verifies the right to save an entity without triggering the editor's save transport
      */
     public function assertSaveAccess(string $module, int $id): void
     {
@@ -65,7 +65,7 @@ final readonly class EditorDispatcher
     }
 
     /**
-     * Vrati vychozi data pro zalozeni zaznamu v editoru
+     * Returns default data for creating records in the editor
      */
     public function createData(string $module): EditorLoaded
     {
@@ -75,7 +75,7 @@ final readonly class EditorDispatcher
     }
 
     /**
-     * Validuje povolena data a upravi existujici zaznam
+     * Validates permitted data and updates an existing record
      *
      * @param array<string, mixed> $payload
      */
@@ -111,7 +111,7 @@ final readonly class EditorDispatcher
     }
 
     /**
-     * Rozhoduje stav canbypassforeignlock
+     * Determines whether the bypass foreign lock is allowed
      */
     public function canBypassForeignLock(string $module, int $id): bool
     {
@@ -121,7 +121,7 @@ final readonly class EditorDispatcher
     }
 
     /**
-     * Vytvari novou instanci s predanym nastavenim
+     * Creates a new instance with the provided configuration
      * @param array<string, mixed> $payload
      */
     public function create(string $module, array $payload): EditorSaveOutcome
@@ -149,7 +149,7 @@ final readonly class EditorDispatcher
     }
 
     /**
-     * Vraci registrovany provider pro kod modulu
+     * Returns the registered provider for the module code
      * @return array{0:EditorProviderInterface,1:EditorDefinition}
      */
     private function provider(string $module, bool $saving, bool $creating = false, ?int $id = null): array
@@ -190,7 +190,7 @@ final readonly class EditorDispatcher
     }
 
     /**
-     * Rozhoduje stav canbypasssavewithoutlock
+     * Determines the value of canBypassSaveWithoutLock
      * @param array<string, mixed> $payload
      */
     private function canBypassSaveWithoutLock(EditorProviderInterface $provider, int $id, array $payload): bool
@@ -199,7 +199,7 @@ final readonly class EditorDispatcher
     }
 
     /**
-     * Zpracovava hodnotu allowedinput v konfiguraci editoru
+     * Handles the allowedInput value in the editor configuration
      * @param array<string, mixed> $payload
      * @return array<string, mixed>
      */
@@ -238,7 +238,7 @@ final readonly class EditorDispatcher
     }
 
     /**
-     * Zpracovava hodnotu safeinput v konfiguraci editoru
+     * Processes the safeinput value in the editor configuration
      * @param array<string, mixed> $input
      * @return array<string, mixed>
      */

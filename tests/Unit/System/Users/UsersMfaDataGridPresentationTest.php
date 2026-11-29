@@ -44,12 +44,12 @@ use ReflectionMethod;
 use ReflectionObject;
 
 /**
- * Overuje MFA presentation Users DataGridu a oddelene reset action preklady
+ * Verifies the MFA presentation for the Users DataGrid and the separate reset action translations
  */
 final class UsersMfaDataGridPresentationTest extends TestCase
 {
     /**
-     * Overuje compact status bunku pro aktivni i nenastavene MFA
+     * Verifies the compact status cell for both active and inactive MFA
      */
     public function testItRendersActiveAndInactiveMfaAsStatusCells(): void
     {
@@ -71,7 +71,7 @@ final class UsersMfaDataGridPresentationTest extends TestCase
     }
 
     /**
-     * Overuje reset action s canonical labelem, potvrzenim a reset ikonou
+     * Verifies the reset action with the canonical label, confirmation, and reset icon
      */
     public function testItShowsTheMfaResetActionOnlyForAnEligibleRow(): void
     {
@@ -83,7 +83,7 @@ final class UsersMfaDataGridPresentationTest extends TestCase
     }
 
     /**
-     * Overuje, ze chybejici MFA, permission nebo target policy reset action skryji
+     * Verifies that the MFA reset action is hidden when MFA permission or target access is missing
      */
     public function testItHidesTheMfaResetActionWithoutMfaPermissionOrTargetAccess(): void
     {
@@ -94,7 +94,7 @@ final class UsersMfaDataGridPresentationTest extends TestCase
     }
 
     /**
-     * Overuje oddeleni action labelu, potvrzeni a uspesne toast zpravy
+     * Verifies the separation of the action label, confirmation message, and success toast message
      */
     public function testItSeparatesMfaResetActionConfirmationAndSuccessTranslations(): void
     {
@@ -204,7 +204,7 @@ final class UsersMfaDataGridPresentationTest extends TestCase
     }
 
     /**
-     * Vytvari prekladac vracejici canonical translation key pro presentation kontrakt
+     * Creates a translator that returns the canonical translation key for the presentation contract
      */
     private function translator(): TranslatorInterface
     {
@@ -215,7 +215,7 @@ final class UsersMfaDataGridPresentationTest extends TestCase
     }
 
     /**
-     * Vytvari authorization bez edit permission, aby test pokryl pouze MFA action
+     * Creates authorization without edit permissions to ensure the test only covers MFA actions
      */
     private function authorizationWithoutPermissions(): AuthorizationService
     {
@@ -229,7 +229,7 @@ final class UsersMfaDataGridPresentationTest extends TestCase
     }
 
     /**
-     * Vytvari presentation action pouze pro MFA reset
+     * Creates a presentation action only for MFA reset
      */
     private function actionPresentation(): ModuleActionPresentationFactory
     {
@@ -255,7 +255,7 @@ final class UsersMfaDataGridPresentationTest extends TestCase
     }
 
     /**
-     * Vytvari objekt bez konstruktoru pro zavislost, kterou testovane chovani nepouziva
+     * Creates an object without a constructor to avoid dependencies that are not used by the tested behavior
      *
      * @template T of object
      * @param class-string<T> $class
@@ -267,7 +267,7 @@ final class UsersMfaDataGridPresentationTest extends TestCase
     }
 
     /**
-     * Nastavi testovaci cache authorization service bez databazoveho dotazu
+     * Sets the test authorization service cache without a database query
      */
     private function set(object $object, string $property, mixed $value): void
     {

@@ -19,12 +19,12 @@ use Lemonade\Admin\Icon\AdminIcon;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje sdilene ikony akci radku DataGridu
+ * Verifies the shared action icons for a DataGrid row
  */
 final class DataGridRowActionIconTest extends TestCase
 {
     /**
-     * Akce poradi pouzivaji smerove ikony
+     * Sort actions use directional icons
      */
     public function testMoveActionsUseDirectionalIcons(): void
     {

@@ -61,7 +61,7 @@ final class AdminAuthRuntimeServiceProviderTest extends TestCase
     }
 
     /**
-     * Overuje, ze vypnuty throttling nevytvari limiter ani databazovou zavislost
+     * Verifies that disabled throttling does not create a limiter or database dependency
      */
     public function testDisabledThrottlingResolvesWithoutRateLimiterOrDatabase(): void
     {

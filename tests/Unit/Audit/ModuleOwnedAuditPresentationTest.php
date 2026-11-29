@@ -25,7 +25,7 @@ use Lemonade\Admin\System\Users\UsersModuleDefinition;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje zachovani presentation udalosti vlastnenych Admin moduly
+ * Verifies that presentation events owned by admin modules are preserved
  */
 final class ModuleOwnedAuditPresentationTest extends TestCase
 {

@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid\Action;
 
 /**
- * Určuje míru rizika řádkové akce DataGridu.
+ * Defines the risk level for a DataGrid row action
  */
 enum DataGridRowActionRisk: string
 {

@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Event;
 use Lemonade\Admin\Audit\AuditActor;
 
 /**
- * Nese udalost z domeny aplikace
+ * Carries a domain application event
  */
 final class DomainEvent
 {

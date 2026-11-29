@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari canonical lokalni uzivatele administrace
+ * Creates a canonical local administrator user
  */
 final readonly class CreateCoreUsers implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateCoreUsers implements MigrationInterface
     }
 
     /**
-     * Vytvari tabulku lokalnich uzivatelu
+     * Creates the local users table
      */
     public function up(Schema $schema): void
     {

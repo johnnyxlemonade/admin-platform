@@ -31,12 +31,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Uklada zmeny uzivatele se self-service pristupem a omezenym bypass editor locku
+ * Saves user changes with self-service access and limited bypass of the editor lock
  */
 final readonly class UsersEditorSaveAction implements ModuleActionHandlerInterface, ModuleActionAccessPolicyInterface, ModuleActionLockBypassPolicyInterface
 {
     /**
-     * Nastavuje dispatcher editoru a policy uzke self-service vyjimky
+     * Sets the editor dispatcher and the policy for narrow self-service exceptions
      */
     public function __construct(
         private EditorDispatcher $editors,
@@ -44,7 +44,7 @@ final readonly class UsersEditorSaveAction implements ModuleActionHandlerInterfa
     ) {}
 
     /**
-     * Povoli ulozeni vlastniho profilu mimo bezne opravneni editoru
+     * Allows saving a custom profile outside the normal editor permissions
      */
     public function accessDecision(?int $id): ?bool
     {
@@ -52,7 +52,7 @@ final readonly class UsersEditorSaveAction implements ModuleActionHandlerInterfa
     }
 
     /**
-     * Overuje, zda self-service payload muze obejit cizi editor lock
+     * Verifies whether the self-service payload can bypass a foreign editor lock
      *
      * @param array<string, mixed> $payload
      */
@@ -62,7 +62,7 @@ final readonly class UsersEditorSaveAction implements ModuleActionHandlerInterfa
     }
 
     /**
-     * Uklada editor a prevadi authorization, lock a validation chyby na action response
+     * Saves the editor and converts authorization, lock, and validation errors into an action response
      *
      * @param array<string, mixed> $payload
      */

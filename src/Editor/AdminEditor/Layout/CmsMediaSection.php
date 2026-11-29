@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Editor\AdminEditor\Layout;
 use Lemonade\Admin\Presentation\AdminFileUploadCollection;
 
 /**
- * Sklada spolecne zalozky medii a panel nahledoveho obrazku CMS editoru
+ * Composes the media tabs and the CMS editor's image preview panel
  */
 final class CmsMediaSection
 {
     /**
-     * Brani vytvareni instanci stateless presentation helperu
+     * Prevents the creation of a stateless presentation helper instance
      */
     private function __construct() {}
 
     /**
-     * Vytvori zalozku galerie vcetne prazdneho stavu
+     * Creates a gallery section with an empty state
      */
     public static function gallery(string $module, ?AdminFileUploadCollection $upload): AdminEditorTab
     {
@@ -35,7 +35,7 @@ final class CmsMediaSection
     }
 
     /**
-     * Vytvori zalozku priloh vcetne prazdneho stavu
+     * Creates the attachments section, including an empty state
      */
     public static function attachments(string $module, ?AdminFileUploadCollection $upload): AdminEditorTab
     {
@@ -43,7 +43,7 @@ final class CmsMediaSection
     }
 
     /**
-     * Vytvori panel nahledoveho obrazku, pokud je dostupna upload kolekce
+     * Creates a thumbnail viewing panel if the upload collection is available
      */
     public static function thumbnail(string $module, ?AdminFileUploadCollection $upload): ?SectionBlock
     {
@@ -61,7 +61,7 @@ final class CmsMediaSection
     }
 
     /**
-     * Sklada zalozku pro jednu media kolekci
+     * Creates a tab for a media collection
      */
     private static function tab(string $id, string $labelKey, string $descriptionKey, ?AdminFileUploadCollection $upload): AdminEditorTab
     {

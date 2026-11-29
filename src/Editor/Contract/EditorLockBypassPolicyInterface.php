@@ -15,17 +15,17 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\Contract;
 
 /**
- * Urcuje operace, ktere muze editor vyzadovat od editorlockbypasspolicy
+ * Defines the operations that an editor may request from the editorlockbypasspolicy
  */
 interface EditorLockBypassPolicyInterface
 {
     /**
-     * Rozhoduje stav canbypassforeignlock
+     * Determines whether the bypass foreign lock is allowed
      */
     public function canBypassForeignLock(int $id): bool;
 
     /**
-     * Rozhoduje stav cansavewithoutlock
+     * Determines the canSaveWithoutLock state
      * @param array<string, mixed> $payload
      */
     public function canSaveWithoutLock(int $id, array $payload): bool;

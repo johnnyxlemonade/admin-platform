@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Icon;
 
 /**
- * Definuje ikony pouzivane v administraci
+ * Defines the icons used in the administration interface
  */
 enum AdminIcon: string
 {
@@ -90,7 +90,7 @@ enum AdminIcon: string
     case XLg = 'x-lg';
 
     /**
-     * Vrati Bootstrap CSS tridy pro vykresleni ikony
+     * Returns the Bootstrap CSS classes for rendering the icon
      */
     public function cssClass(): string
     {

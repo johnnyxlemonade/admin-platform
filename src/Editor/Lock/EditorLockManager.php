@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Database;
 use Throwable;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class EditorLockManager
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     public function __construct(
         private Database $database,
@@ -33,7 +33,7 @@ final readonly class EditorLockManager
     ) {}
 
     /**
-     * Ziskava zamek zaznamu pro aktualniho uzivatele
+     * Acquires the record lock for the current user
      */
     public function acquire(string $resourceType, string $resourceId): EditorLockAcquisition
     {
@@ -64,7 +64,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Overuje, ze aktualni uzivatel vlastni zamek zaznamu
+     * Verifies that the current user owns the record lock
      */
     public function assertOwned(string $resourceType, string $resourceId): void
     {
@@ -74,7 +74,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Rozhoduje stav allowsaction
+     * Determines whether the `allowsaction` flag is set
      */
     public function allowsAction(string $resourceType, string $resourceId): bool
     {
@@ -85,7 +85,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Zpracovava hodnotu conflict v konfiguraci editoru
+     * Handles the conflict value in the editor configuration
      */
     public function conflict(string $resourceType, string $resourceId): ?EditorLockOwner
     {
@@ -99,7 +99,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Prodluzuje platnost zamku zaznamu aktualniho uzivatele
+     * Extends the validity of records locked by the current user
      */
     private function refresh(string $resourceType, string $resourceId): bool
     {
@@ -115,7 +115,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Uvolnuje zamek zaznamu vlastneny aktualnim uzivatelem
+     * Releases the record lock held by the current user
      */
     public function release(string $resourceType, string $resourceId): bool
     {
@@ -125,7 +125,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Zpracovava hodnotu releaseallforcurrentuser v konfiguraci editoru
+     * Handles the releaseallforcurrentuser value in the editor configuration
      */
     public function releaseAllForCurrentUser(): void
     {
@@ -136,7 +136,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Zpracovava hodnotu releaseownedbyuser v konfiguraci editoru
+     * Handles the releaseownedbyuser value in the editor configuration
      */
     public function releaseOwnedByUser(int $userId): void
     {
@@ -144,7 +144,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Zpracovava hodnotu touch v konfiguraci editoru
+     * Handles the "touch" value in the editor configuration
      */
     private function touch(string $resourceType, string $resourceId, string $ownerKey): int
     {
@@ -152,7 +152,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Zpracovava hodnotu ownerkey v konfiguraci editoru
+     * Handles the ownerKey value in the editor configuration
      */
     private function ownerKey(string $resourceType, string $resourceId): ?string
     {
@@ -165,7 +165,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Zpracovava hodnotu lockrows v konfiguraci editoru
+     * Handles the `lockrows` value in the editor configuration
      * @return list<array<string,mixed>>
      */
     private function lockRows(string $resourceType, string $resourceId, bool $forUpdate = false): array
@@ -174,7 +174,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Zpracovava hodnotu currentidentity v konfiguraci editoru
+     * Handles the current identity value in the editor configuration
      */
     private function currentIdentity(): ?EditorLockIdentity
     {
@@ -184,7 +184,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Zpracovava hodnotu owner v konfiguraci editoru
+     * Handles the value of the owner in the editor configuration
      * @param array<string, mixed> $row
      */
     private function owner(array $row): EditorLockOwner
@@ -198,7 +198,7 @@ final readonly class EditorLockManager
     }
 
     /**
-     * Zpracovava hodnotu now v konfiguraci editoru
+     * Handles the 'now' value in the editor configuration
      */
     private function now(): string
     {

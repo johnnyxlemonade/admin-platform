@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Notification;
 use Lemonade\Framework\Localization\TranslatorInterface;
 
 /**
- * Popisuje data administracniho oznameni
+ * Describes the data for the administrative notification
  */
 final readonly class NotificationPresentation
 {
     /**
-     * Zpracovava hodnotu author pro oznameni
+     * Handles the author value for the notification
      * @param array<string, mixed> $notification
      */
     public function author(array $notification, TranslatorInterface $translator): string

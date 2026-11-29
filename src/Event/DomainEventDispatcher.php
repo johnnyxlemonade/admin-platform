@@ -18,7 +18,7 @@ use Psr\Log\LoggerInterface;
 use Throwable;
 
 /**
- * Rozesila udalosti po dokonceni transakce
+ * Dispatches events upon transaction completion
  */
 final class DomainEventDispatcher
 {

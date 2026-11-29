@@ -25,7 +25,7 @@ use PHPUnit\Framework\TestCase;
 final class AdminEditorFieldRendererTest extends TestCase
 {
     /**
-     * Vlastni ID zachova vazbu labelu a napovedy bez duplicitnich atributu
+     * Preserves the label and help text association using a custom ID, without creating duplicate attributes
      */
     public function testPresentationAttributesKeepAccessibleControlIdentity(): void
     {
@@ -47,7 +47,7 @@ final class AdminEditorFieldRendererTest extends TestCase
     }
 
     /**
-     * Podminena povinnost respektuje stary vstup i publikaci bez selectu
+     * Respects old input and publication without selection
      */
     public function testPublicationRequirementUsesRenderContextWithoutBlockingDraft(): void
     {
@@ -63,7 +63,7 @@ final class AdminEditorFieldRendererTest extends TestCase
     }
 
     /**
-     * Chyby konkretnich poli zustanou u prislusnych ovladacich prvku
+     * Specific field errors remain associated with the corresponding controls
      */
     public function testFieldErrorsAndUntitledPlaceholderDoNotReplaceContent(): void
     {

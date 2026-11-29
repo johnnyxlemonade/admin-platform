@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Auth\Oidc;
 use InvalidArgumentException;
 
 /**
- * Zpracovava overenou identitu uzivatele
+ * Handles the authenticated user identity
  */
 final readonly class VerifiedExternalIdentity
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      * @param list<string> $groups
      */
     public function __construct(
@@ -40,7 +40,7 @@ final readonly class VerifiedExternalIdentity
     }
 
     /**
-     * Vraci zdroj overene identity
+     * Returns the source of the verified identity
      */
     public function provider(): string
     {
@@ -48,7 +48,7 @@ final readonly class VerifiedExternalIdentity
     }
 
     /**
-     * Rozhoduje stav issuer
+     * Determines the issuer status
      */
     public function issuer(): string
     {
@@ -56,7 +56,7 @@ final readonly class VerifiedExternalIdentity
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu subject pro overeni identity
+     * Returns or processes the subject value for identity verification
      */
     public function subject(): string
     {
@@ -64,7 +64,7 @@ final readonly class VerifiedExternalIdentity
     }
 
     /**
-     * Vraci e-mail overene identity
+     * Returns the email address of the authenticated user
      */
     public function email(): ?string
     {
@@ -72,7 +72,7 @@ final readonly class VerifiedExternalIdentity
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu firstname pro overeni identity
+     * Returns or processes the value of firstname for identity verification
      */
     public function firstName(): ?string
     {
@@ -80,7 +80,7 @@ final readonly class VerifiedExternalIdentity
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu lastname pro overeni identity
+     * Returns or processes the value of lastname for user authentication
      */
     public function lastName(): ?string
     {
@@ -88,7 +88,7 @@ final readonly class VerifiedExternalIdentity
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu groups pro overeni identity
+     * Returns or processes the value of the 'groups' field for identity verification
      * @return list<string>
      */
     public function groups(): array

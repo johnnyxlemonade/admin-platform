@@ -21,7 +21,7 @@ use Lemonade\Admin\Module\Exception\AdminModuleNotFoundException;
 use Lemonade\Admin\Navigation\AdminNavigationGroupRegistry;
 
 /**
- * Uchovava registrovane administracni moduly a jejich URL segmenty
+ * Stores registered administrative modules and their URL segments
  */
 final class AdminModuleRegistry
 {
@@ -34,7 +34,7 @@ final class AdminModuleRegistry
     private AdminModuleContributionLoader $contributions;
 
     /**
-     * Nastavuje zavislosti potrebne pro praci s administracnimi moduly
+     * Configures the dependencies required for working with administrative modules
      */
     public function __construct(
         private readonly AdminNavigationGroupRegistry $navigationGroups,
@@ -55,7 +55,7 @@ final class AdminModuleRegistry
     }
 
     /**
-     * Registruje modul a overuje jedinecnost jeho kodu a segmentu
+     * Registers the module and verifies the uniqueness of its code and segment
      */
     public function register(AdminModuleDefinitionInterface $definition): void
     {
@@ -104,7 +104,7 @@ final class AdminModuleRegistry
     }
 
     /**
-     * Respektuje explicitni sekci modulu a zachovava dosavadni systemove cleneni
+     * Respects the explicit module section and maintains the existing system hierarchy
      */
     public function permissionSection(string $moduleCode): PermissionSection
     {

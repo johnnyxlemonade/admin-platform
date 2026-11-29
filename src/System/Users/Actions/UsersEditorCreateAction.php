@@ -24,17 +24,17 @@ use Lemonade\Admin\Http\AdminErrorCode;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 
 /**
- * Prevadi zalozeni uzivatele z editoru na action response s navigaci do detailu
+ * Transforms the user creation from the editor into an action response with navigation to details
  */
 final readonly class UsersEditorCreateAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavuje shared editor dispatcher pro create workflow
+     * Sets the shared editor dispatcher for the create workflow
      */
     public function __construct(private readonly EditorDispatcher $editors) {}
 
     /**
-     * Vytvari uzivatele a zachovava action kontrakt navigace na novy editor
+     * Creates a user and preserves the action contract for navigating to the new editor
      *
      * @param array<string, mixed> $payload
      */

@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Action;
 
 /**
- * Popisuje nemennou konfiguraci admineditorsavebar
+ * Describes the immutable configuration of the admin editor save bar
  */
 final readonly class AdminEditorSaveBarDefinition
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     public function __construct(
         private AdminEditorActionDefinition $primaryAction,
@@ -32,7 +32,7 @@ final readonly class AdminEditorSaveBarDefinition
     ) {}
 
     /**
-     * Zpracovava hodnotu primaryaction v konfiguraci editoru
+     * Handles the primary action value in the editor configuration
      */
     public function primaryAction(): AdminEditorActionDefinition
     {
@@ -40,7 +40,7 @@ final readonly class AdminEditorSaveBarDefinition
     }
 
     /**
-     * Zpracovava hodnotu secondaryaction v konfiguraci editoru
+     * Handles the secondaryAction value in the editor configuration
      */
     public function secondaryAction(): ?AdminEditorActionDefinition
     {
@@ -48,7 +48,7 @@ final readonly class AdminEditorSaveBarDefinition
     }
 
     /**
-     * Zpracovava hodnotu title v konfiguraci editoru
+     * Processes the value of the title in the editor configuration
      */
     public function title(): ?string
     {
@@ -56,7 +56,7 @@ final readonly class AdminEditorSaveBarDefinition
     }
 
     /**
-     * Zpracovava hodnotu description v konfiguraci editoru
+     * Processes the value of the description in the editor configuration
      */
     public function description(): ?string
     {
@@ -64,7 +64,7 @@ final readonly class AdminEditorSaveBarDefinition
     }
 
     /**
-     * Zpracovava hodnotu titlekey v konfiguraci editoru
+     * Handles the value of the titleKey in the editor configuration
      */
     public function titleKey(): ?string
     {
@@ -72,7 +72,7 @@ final readonly class AdminEditorSaveBarDefinition
     }
 
     /**
-     * Zpracovava hodnotu descriptionkey v konfiguraci editoru
+     * Handles the descriptionKey value in the editor configuration
      */
     public function descriptionKey(): ?string
     {

@@ -27,17 +27,17 @@ use Lemonade\Framework\Security\Csrf\CsrfMiddleware;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Registruje obecne routy pro prenos pozadavku admin modulu
+ * Registers routes for handling requests within the admin module
  */
 final readonly class AdminModuleRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Nastavuje registry canonical management rout modulu
+     * Configures the canonical management route module registry
      */
     public function __construct(private readonly AdminModuleRegistry $modules) {}
 
     /**
-     * Vrati stabilni identifikator registrace rout
+     * Returns a stable registration identifier
      */
     public function id(): string
     {
@@ -45,7 +45,7 @@ final readonly class AdminModuleRouteRegistrar implements AdminRouteRegistrarInt
     }
 
     /**
-     * Vrati prioritu sdilenych rout modulu
+     * Returns the priority of the shared routes for the module
      */
     public function priority(): int
     {
@@ -53,7 +53,7 @@ final readonly class AdminModuleRouteRegistrar implements AdminRouteRegistrarInt
     }
 
     /**
-     * Zaregistruje chranene routy pro stranky, editor a akce modulu
+     * Registers protected routes for pages, editors, and actions within the module
      */
     public function registerRoutes(Router $router): void
     {
@@ -71,7 +71,7 @@ final readonly class AdminModuleRouteRegistrar implements AdminRouteRegistrarInt
     }
 
     /**
-     * Pridava standardni lifecycle routy pro jednu canonical navigation group
+     * Adds standard lifecycle routes for a single canonical navigation group
      */
     private function registerManagementRoutes(Router $router, AdminNavigationGroup $group): void
     {
@@ -136,7 +136,7 @@ final readonly class AdminModuleRouteRegistrar implements AdminRouteRegistrarInt
     }
 
     /**
-     * Overi ze lazy registrovany modul patri do skupiny odpovidajici route
+     * Verifies that the registered module belongs to the corresponding route
      */
     private function belongsToGroup(string $segment, AdminNavigationGroup $group, ?ServerRequestInterface $request): bool
     {

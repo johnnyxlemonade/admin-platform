@@ -29,12 +29,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use Lemonade\Framework\Validation\ValidationSchema;
 
 /**
- * Propojuje editorovy transport s create a update odpovednostmi service
+ * Connects the editor's transport layer with the create and update responsibilities of the service
  */
 final readonly class LanguagesEditor implements EditorProviderInterface
 {
     /**
-     * Nastavuje service pro mutace a schema pro vstupni validaci
+     * Configures the service for mutations and the input validation schema
      */
     public function __construct(
         private LanguageService $languages,
@@ -42,7 +42,7 @@ final readonly class LanguagesEditor implements EditorProviderInterface
     ) {}
 
     /**
-     * Deklaruje prava editoru a read-only stav mimo samostatne akce
+     * Declares editor permissions and read-only status outside of individual actions
      */
     public function editorDefinition(): EditorDefinition
     {
@@ -60,7 +60,7 @@ final readonly class LanguagesEditor implements EditorProviderInterface
     }
 
     /**
-     * Nacte existujici zaznam pro editaci a mapuje chybejici zaznam na editorovou chybu
+     * Loads an existing record for editing and maps any missing fields to an editor error
      *
      * @return array{language:LanguageRecord}
      */
@@ -74,7 +74,7 @@ final readonly class LanguagesEditor implements EditorProviderInterface
     }
 
     /**
-     * Poskytuje prazdny draft pro create editor
+     * Provides an empty draft for creating an editor
      *
      * @return array{language:LanguageEditorDraft}
      */
@@ -84,7 +84,7 @@ final readonly class LanguagesEditor implements EditorProviderInterface
     }
 
     /**
-     * Pouzije schema bez code, protoze update business klic nemeni
+     * Uses a schema without code because the update business key does not change
      */
     public function updateValidationSchema(int $id): ValidationSchema
     {
@@ -92,7 +92,7 @@ final readonly class LanguagesEditor implements EditorProviderInterface
     }
 
     /**
-     * Pouzije schema vcetne povinneho business klice code
+     * Uses the schema, including the required business key "code"
      */
     public function createValidationSchema(): ValidationSchema
     {
@@ -100,7 +100,7 @@ final readonly class LanguagesEditor implements EditorProviderInterface
     }
 
     /**
-     * Uklada pouze editovatelne udaje bez zmeny code a stavu
+     * Stores only editable data without modifying the code or status
      *
      * @param array<string,mixed> $data
      */
@@ -126,7 +126,7 @@ final readonly class LanguagesEditor implements EditorProviderInterface
     }
 
     /**
-     * Vytvari jazyk vzdy jako neaktivni, jeho stav se meni samostatnou akci
+     * Creates the language in an inactive state, with its status being modified through a separate action
      *
      * @param array<string,mixed> $data
      */

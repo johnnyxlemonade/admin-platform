@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari prirazeni roli a permission overrides uzivatelu
+ * Creates user role and permission overrides
  */
 final readonly class CreateCoreAuthorizationAssignments implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateCoreAuthorizationAssignments implements MigrationInte
     }
 
     /**
-     * Vytvari vazby mezi uzivateli, rolemi a opravnenimi
+     * Creates relationships between users, roles, and permissions
      */
     public function up(Schema $schema): void
     {

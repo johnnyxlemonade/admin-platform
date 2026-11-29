@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid\Cell;
 
 /**
- * Urcuje vzhled stavove bunky
+ * Specifies the appearance of the status cell
  */
 enum StatusVariant: string
 {

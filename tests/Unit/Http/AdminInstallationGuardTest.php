@@ -16,9 +16,11 @@ namespace Lemonade\Admin\Tests\Unit\Http;
 
 use Lemonade\Admin\Http\Middleware\AdminInstallationGuard;
 use Lemonade\Admin\Install\Http\Controller\InstallController;
-use Lemonade\Admin\Install\InstallationStateInterface;
+use Lemonade\Admin\Install\InstallationCompletion;
 use Lemonade\Admin\Routing\AdminRoutingConfiguration;
 use Lemonade\Cms\Routing\Locale\PublicLocaleRoutingMiddleware;
+use Lemonade\Framework\Core\Context\ApplicationContextFactory;
+use Lemonade\Framework\Filesystem\Manager\DirectoryManager;
 use Lemonade\Framework\Routing\ControllerAction;
 use Lemonade\Framework\Routing\Router;
 use Nyholm\Psr7\Factory\Psr17Factory;
@@ -29,75 +31,77 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * Overuje globalni ochranu runtime pred dokonceni instalace
+ * Verifies HTTP behavior before and after the installation marker is written
  */
 final class AdminInstallationGuardTest extends TestCase
 {
-    /**
-     * Overuje presmerovani verejne homepage do installeru bez spusteni dalsiho runtime
-     */
+    private string $root = '';
+
+    protected function setUp(): void
+    {
+        $this->root = sys_get_temp_dir() . '/installation-guard-' . bin2hex(random_bytes(8));
+    }
+
+    protected function tearDown(): void
+    {
+        if (is_dir($this->root)) {
+            (new DirectoryManager())->delete($this->root);
+        }
+    }
+
     public function testUninstalledPublicRequestRedirectsBeforeThePublicRuntime(): void
     {
-        $state = new FakeInstallationState(rootAccount: false);
         $handler = new CapturingInstallationRequestHandler();
 
-        $response = $this->guard($state)->process(new ServerRequest('GET', '/'), $handler);
+        $response = $this->guard()->process(new ServerRequest('GET', '/'), $handler);
 
         self::assertSame(302, $response->getStatusCode());
         self::assertSame('/admin/install', $response->getHeaderLine('Location'));
         self::assertNull($handler->request);
-        self::assertSame(1, $state->reads());
     }
 
-    /**
-     * Overuje installer bypass bez cteni databazoveho installation state
-     */
     public function testInstallerRequestBypassesThePublicLocaleRuntimeWithoutStateRead(): void
     {
-        $state = new FakeInstallationState(rootAccount: false);
         $handler = new CapturingInstallationRequestHandler();
 
-        $this->guard($state)->process(new ServerRequest('GET', '/admin/install'), $handler);
+        $this->guard()->process(new ServerRequest('GET', '/admin/install'), $handler);
 
         self::assertNotNull($handler->request);
         self::assertTrue((bool) $handler->request->getAttribute(PublicLocaleRoutingMiddleware::BYPASS_ATTRIBUTE));
-        self::assertSame(0, $state->reads());
     }
 
-    /**
-     * Overuje, ze upgrade neni bootstrap bypass a pred instalaci vede do installeru
-     */
     public function testUpgradeRequestRequiresInitialInstallationToBeCompleted(): void
     {
-        $state = new FakeInstallationState(rootAccount: false);
         $handler = new CapturingInstallationRequestHandler();
 
-        $response = $this->guard($state)->process(new ServerRequest('GET', '/admin/upgrade'), $handler);
+        $response = $this->guard()->process(new ServerRequest('GET', '/admin/upgrade'), $handler);
 
         self::assertSame(302, $response->getStatusCode());
         self::assertSame('/admin/install', $response->getHeaderLine('Location'));
         self::assertNull($handler->request);
     }
 
-    /**
-     * Overuje propusteni public runtime po dokoncene instalaci
-     */
-    public function testInstalledPublicRequestContinuesToThePublicRuntime(): void
+    public function testGuardSeesInstallationCompletedByAnotherInstance(): void
     {
-        $state = new FakeInstallationState(rootAccount: true);
+        $guard = $this->guard();
         $handler = new CapturingInstallationRequestHandler();
         $request = new ServerRequest('GET', '/');
 
-        $this->guard($state)->process($request, $handler);
+        self::assertSame(302, $guard->process($request, $handler)->getStatusCode());
+        $this->completion()->markInstalled();
+        $guard->process($request, $handler);
 
         self::assertSame($request, $handler->request);
-        self::assertSame(1, $state->reads());
     }
 
-    /**
-     * Vytvari guard s canonical install route
-     */
-    private function guard(InstallationStateInterface $state): AdminInstallationGuard
+    private function completion(): InstallationCompletion
+    {
+        $context = (new ApplicationContextFactory())->create($this->root);
+
+        return new InstallationCompletion($context, new DirectoryManager());
+    }
+
+    private function guard(): AdminInstallationGuard
     {
         $router = new Router();
         $router->getNamed(
@@ -107,7 +111,7 @@ final class AdminInstallationGuardTest extends TestCase
         );
 
         return new AdminInstallationGuard(
-            installation: $state,
+            installation: $this->completion(),
             router: $router,
             responses: new Psr17Factory(),
             routing: new AdminRoutingConfiguration('/admin'),
@@ -116,52 +120,12 @@ final class AdminInstallationGuardTest extends TestCase
 }
 
 /**
- * Poskytuje testovaci canonical stav instalace bez databaze
- */
-final class FakeInstallationState implements InstallationStateInterface
-{
-    private int $reads = 0;
-
-    /**
-     * Nastavuje informaci o existenci root uctu
-     */
-    public function __construct(private readonly bool $rootAccount) {}
-
-    /**
-     * Vraci predem nastaveny stav instalace
-     *
-     * @return array{databaseConnected:bool,databaseSchema:bool,rootAccount:bool}
-     */
-    public function state(): array
-    {
-        ++$this->reads;
-
-        return [
-            'databaseConnected' => $this->rootAccount,
-            'databaseSchema' => $this->rootAccount,
-            'rootAccount' => $this->rootAccount,
-        ];
-    }
-
-    /**
-     * Vraci pocet cteni canonical installation state
-     */
-    public function reads(): int
-    {
-        return $this->reads;
-    }
-}
-
-/**
- * Zachycuje request predany dalsimu runtime middleware
+ * Captures the request passed downstream by the installation guard
  */
 final class CapturingInstallationRequestHandler implements RequestHandlerInterface
 {
     public ?ServerRequestInterface $request = null;
 
-    /**
-     * Uklada request a vraci prazdnou uspesnou odpoved
-     */
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
         $this->request = $request;

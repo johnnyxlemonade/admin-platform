@@ -60,14 +60,14 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 /**
- * Overuje HTTP rozhodnuti sdileneho file controlleru pri cteni a vypnuti usage
+ * Verifies the HTTP decision-making process of the shared file controller when reading and disabling usage
  */
 final class AdminFileUploadControllerAuthorizationTest extends TestCase
 {
     private string $basePath = '';
 
     /**
-     * Vytvori izolovane docasne uloziste pro upload session
+     * Creates an isolated, temporary storage area for session uploads
      */
     protected function setUp(): void
     {
@@ -76,7 +76,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Odstrani docasne upload session po kazdem scenari
+     * Removes the temporary upload session after each scenario
      */
     protected function tearDown(): void
     {
@@ -84,7 +84,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Ctenar muze nacist aktivni kolekci
+     * A reader can load the active collection
      */
     public function testReadOnlyUserCanReadEnabledCollection(): void
     {
@@ -98,7 +98,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Vraci operace, ktere ctenar nesmi provest ani pri aktivni usage
+     * Returns operations a reader cannot perform even when the file has an active usage
      *
      * @return iterable<string,array{string}>
      */
@@ -111,7 +111,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Cteci opravneni nepovoluje file mutace
+     * Read permission does not allow file mutations
      */
     #[DataProvider('mutatingActions')]
     public function testReadOnlyUserCannotMutateEnabledCollection(string $action): void
@@ -122,7 +122,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Ctenar nesmi pokracovat v drive zalozene upload session
+     * A reader cannot continue a previously created upload session
      */
     public function testReadOnlyUserCannotAppendOrCompleteExistingSession(): void
     {
@@ -138,7 +138,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Vraci obě usage, ktere mohou byt nezavisle vypnute
+     * Returns both usages, which may be independently disabled
      *
      * @return iterable<string,array{string}>
      */
@@ -150,7 +150,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Vypnuta usage odmitne cteni i mutace pres HTTP controller
+     * Disabled usage rejects reading and mutation requests via the HTTP controller
      */
     #[DataProvider('mediaUsages')]
     public function testDisabledUsageRejectsCollectionAndMutations(string $usage): void
@@ -165,7 +165,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Dokonceni po vypnuti usage nic nepublikuje a session lze uklidit
+     * Completion after disabling usage does not publish anything, and the session can be cleared
      */
     #[DataProvider('mediaUsages')]
     public function testCompletionAfterDisablingUsageLeavesOnlyAbortableTemporarySession(string $usage): void
@@ -187,7 +187,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Opustenou session odstrani existujici expiracni cleanup
+     * The existing expiry cleanup removes abandoned sessions
      */
     public function testExpiredDisabledUsageSessionIsReclaimedByExistingCleanup(): void
     {
@@ -203,7 +203,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Vyvola verejny endpoint bez site routeru a middleware
+     * Invokes the public endpoint without the router or middleware
      */
     private function actionStatus(AdminFileUploadController $controller, string $action, string $usage): int
     {
@@ -219,7 +219,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Sestavi controller s realnou autorizaci a jen potrebnymi zavislostmi
+     * Constructs a controller with real authorization and only the necessary dependencies
      */
     private function controller(bool $canSave, AdminFileUsageRegistry $usages, ?ChunkUploadService $chunks = null, ?AdminFileUploadComponent $uploads = null): AdminFileUploadController
     {
@@ -243,7 +243,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Vytvori skutecny dispatcher nad editorem s oddelenym ctenim a ulozenim
+     * Creates a real dispatcher over the editor with separate reading and writing
      */
     private function dispatcher(bool $canSave): EditorDispatcher
     {
@@ -314,7 +314,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Prida standardni gallery a attachment usages
+     * Adds standard gallery and attachment usage
      */
     private function usages(bool $enabled): AdminFileUsageRegistry
     {
@@ -325,7 +325,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Vrati prazdnou kolekci bez zapisove databaze
+     * Returns an empty collection without using the database for writing
      */
     private function emptyUploads(): AdminFileUploadComponent
     {
@@ -343,7 +343,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Vytvori session se stabilnim vlastnikem a usage v serverovem kontextu
+     * Creates a session with a stable owner and usage in the server context
      */
     private function session(string $usage, ?int $createdAt = null): ChunkUploadSession
     {
@@ -365,7 +365,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Pripravi skutecne docasne uloziste frameworkove chunk session
+     * Prepares a temporary storage area for the framework's session chunk
      */
     private function store(ChunkUploadConfig $config): FilesystemChunkUploadSessionStore
     {
@@ -377,7 +377,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     }
 
     /**
-     * Pouzije jen session a cleanup cast skutecne frameworkove sluzby
+     * Uses only session and cleanup parts of the framework services
      */
     private function chunks(FilesystemChunkUploadSessionStore $store, ?ChunkUploadConfig $config = null): ChunkUploadService
     {

@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Editor\AdminEditor\Field;
 use Lemonade\Admin\Editor\AdminEditor\AdminEditorBlock;
 
 /**
- * Sdili pouze identitu a prezentacni metadata vsech editorovych poli
+ * Shares only the identity and presentation metadata for all editor fields
  */
 abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
 {
     /**
-     * Nastavi spolecnou konfiguraci pole
+     * Sets the common configuration for the field
      */
     protected function __construct(private AdminEditorFieldCommon $common) {}
 
     /**
-     * Vrati transportni nazev pole
+     * Returns the field's transport name
      */
     final public function name(): string
     {
@@ -35,7 +35,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Vrati zalozni text labelu
+     * Returns the backup label text
      */
     final public function labelText(): string
     {
@@ -43,7 +43,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Vrati prekladovy klic labelu
+     * Returns the translation key for the label
      */
     final public function labelTranslationKey(): ?string
     {
@@ -51,7 +51,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Vrati zalozni text napovedy
+     * Returns the help text
      */
     final public function helpText(): ?string
     {
@@ -59,7 +59,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Vrati prekladovy klic napovedy
+     * Returns the help key translation
      */
     final public function helpTranslationKey(): ?string
     {
@@ -67,7 +67,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Rozhodne zda pole deklaruje strukturalni default
+     * Determine whether the field defines a default structure
      */
     final public function hasDefaultValue(): bool
     {
@@ -75,7 +75,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Vrati strukturalni default pole
+     * Returns the default value for the field
      */
     final public function structuralDefaultValue(): mixed
     {
@@ -83,7 +83,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Nastavi zalozni text labelu
+     * Sets the backup label for the field
      */
     final public function label(string $label): static
     {
@@ -91,7 +91,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Nastavi prekladovy klic labelu
+     * Sets the translation key for the label
      */
     final public function labelKey(?string $labelKey): static
     {
@@ -99,7 +99,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Nastavi napovedu a jeji volitelny prekladovy klic
+     * Sets the help text and its optional translation key
      */
     final public function help(string $help, ?string $key = null): static
     {
@@ -107,7 +107,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Nastavi prekladovy klic napovedy
+     * Sets the translation key for the help text
      */
     final public function helpKey(?string $helpKey): static
     {
@@ -115,7 +115,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Nastavi strukturalni default vcetne explicitniho null
+     * Sets the default structure, including explicit null values
      */
     final public function defaultValue(mixed $value): static
     {
@@ -123,7 +123,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Vrati spolecnou konfiguraci pro konkretni immutable rekonstrukci
+     * Returns the common configuration for a specific immutable reconstruction
      */
     final protected function common(): AdminEditorFieldCommon
     {
@@ -131,7 +131,7 @@ abstract readonly class AdminEditorFieldDefinition implements AdminEditorBlock
     }
 
     /**
-     * Vytvori stejny konkretni field s novymi spolecnymi daty
+     * Creates the same specific field with new common data
      */
     abstract protected function withCommon(AdminEditorFieldCommon $common): static;
 }

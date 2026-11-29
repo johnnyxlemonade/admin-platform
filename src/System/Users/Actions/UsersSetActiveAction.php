@@ -27,12 +27,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Prevadi aktivaci nebo deaktivaci uzivatele do shared action transportu
+ * Converts user activation or deactivation into a shared action transport
  */
 abstract class UsersSetActiveAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavuje sluzby pro zmenu stavu lokalniho uzivatele
+     * Sets up the services for changing the status of a local user
      */
     public function __construct(
         private readonly UserService $users,
@@ -40,7 +40,7 @@ abstract class UsersSetActiveAction implements ModuleActionHandlerInterface
     ) {}
 
     /**
-     * Deleguje zmenu aktivity do service a vraci zpetnou vazbu pro obnovovanou tabulku
+     * Delegates the activity change to the service and returns feedback for the updated table
      *
      * @param array<string, mixed> $payload
      */

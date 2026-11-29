@@ -18,14 +18,14 @@ use Lemonade\Framework\Database\Model;
 use Lemonade\Framework\Database\QueryBuilder;
 
 /**
- * Zprostredkuje persistenci explicitnich allow a deny overrides uzivatelskych opravneni
+ * Mediates the persistence of explicit allow and deny overrides for user permissions
  */
 final class UserPermissionOverrideModel extends Model
 {
     protected string $table = 'system_user_permission';
 
     /**
-     * Nacita ulozene explicitni override efekty podle permission kodu
+     * Loads stored explicit permission overrides based on the permission code
      *
      * @return array<string,string>
      */
@@ -47,7 +47,7 @@ final class UserPermissionOverrideModel extends Model
     }
 
     /**
-     * Nahrazuje ulozene overrides novym sparse stavem normalizovanym service
+     * Replaces stored overrides with a new, normalized sparse state obtained from the service
      *
      * @param array<string,string> $overrides
      */
@@ -82,7 +82,7 @@ final class UserPermissionOverrideModel extends Model
     }
 
     /**
-     * Odstranuje vsechny permission overrides uzivatele pri zmene role
+     * Removes all permission overrides for a user when their role is changed
      */
     public function clearForUser(int $userId): void
     {
@@ -92,7 +92,7 @@ final class UserPermissionOverrideModel extends Model
     }
 
     /**
-     * Vrati query nad canonical katalogem opravneni pro ulozeni overrides
+     * Returns a query over the canonical permission catalog for storing overrides
      */
     private function permissionQuery(): QueryBuilder
     {

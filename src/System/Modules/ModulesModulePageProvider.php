@@ -22,12 +22,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada read-only indexovou stranku Composer modulu
+ * Creates a read-only index page for the Composer module
  */
 final readonly class ModulesModulePageProvider implements ModuleIndexPageProviderInterface
 {
     /**
-     * Nastavuje DataGrid a lokalizovane texty indexove prezentace
+     * Configures the DataGrid and the indexed presentation's localized texts
      */
     public function __construct(
         private ModulesDataGrid $grid,
@@ -41,7 +41,7 @@ final readonly class ModulesModulePageProvider implements ModuleIndexPageProvide
     }
 
     /**
-     * Sestavuje DataGrid stranku pro aktivni jazyk administrace
+     * Generates the DataGrid page for the active administration language
      */
     public function index(string $locale): ModulePage
     {

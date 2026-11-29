@@ -25,17 +25,17 @@ use Lemonade\Admin\System\Roles\Services\RoleService;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 
 /**
- * Prevadi obnoveni soft-deleted role na shared action response
+ * Converts the response of a soft-deleted role restoration action to a shared action response
  */
 final readonly class RolesRestoreAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavuje sluzbu vlastnici restore invarianty role
+     * Sets the service owner for the restore invariant role
      */
     public function __construct(private readonly RoleService $roles) {}
 
     /**
-     * Deleguje obnoveni do sluzby a prelozi domenove odmitnuti pro Admin transport
+     * Delegates the restoration process to the service and translates domain-specific rejections for the Admin transport
      */
     public function execute(?int $id, array $payload): ModuleActionResult
     {

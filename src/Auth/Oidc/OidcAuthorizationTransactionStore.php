@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Auth\Oidc;
 use Lemonade\Framework\Session\Contract\SessionInterface;
 
 /**
- * Uklada rozpracovane OIDC prihlaseni
+ * Stores the completed OIDC login
  */
 final readonly class OidcAuthorizationTransactionStore
 {
@@ -43,7 +43,9 @@ final readonly class OidcAuthorizationTransactionStore
         return $transaction;
     }
 
-    /** Vytvori jednorazovou OIDC transakci pro uzamcenou relaci */
+    /**
+     * Creates a one-time OIDC transaction for the locked session
+     */
     public function beginSessionUnlock(string $providerKey, int $userId, string $issuer, string $subject): OidcAuthorizationTransaction
     {
         $transaction = new OidcAuthorizationTransaction($providerKey, $this->randomValue(), $this->randomValue(), $this->randomValue(), time(), null, $userId, $issuer, $subject);

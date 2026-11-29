@@ -20,12 +20,12 @@ use Lemonade\Admin\Audit\AuditModulePresentation;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Registruje prezentacni metadata auditnich udalosti autentizace
+ * Registers presentation metadata for authentication audit events
  */
 final readonly class AuthenticationAuditPresentationRegistrar
 {
     /**
-     * Definuje auditni udalosti autentizace a jejich prezentaci
+     * Defines authentication audit events and their presentation
      *
      * @var array<string, array{translation: string, icon: AdminIcon}>
      */
@@ -81,12 +81,12 @@ final readonly class AuthenticationAuditPresentationRegistrar
     ];
 
     /**
-     * Nastavuje registry pro modul a udalosti autentizace
+     * Configures the registry for the authentication module and events
      */
     public function __construct(private readonly AuditEventPresentationRegistry $presentations) {}
 
     /**
-     * Zaregistruje modul autentizace a vsechny jeho auditni udalosti
+     * Registers the authentication module and all its audit events
      */
     public function register(): void
     {

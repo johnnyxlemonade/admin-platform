@@ -18,7 +18,7 @@ use Lemonade\Framework\Routing\Router;
 use LogicException;
 
 /**
- * Sbirka relativnich registraru rout administrace
+ * Collection of relative admin route registrars
  */
 final class AdminRouteRegistrarRegistry
 {
@@ -26,7 +26,7 @@ final class AdminRouteRegistrarRegistry
     private array $registrars = [];
 
     /**
-     * Pridava capability registrar s jedinecnym identifikatorem
+     * Adds a capability registrar with a unique identifier
      */
     public function register(AdminRouteRegistrarInterface $registrar): void
     {
@@ -38,7 +38,7 @@ final class AdminRouteRegistrarRegistry
     }
 
     /**
-     * Registruje serazene relativni routy do prefixovane router skupiny
+     * Registers the sorted relative routes into the prefixed router group
      */
     public function registerRoutes(Router $router): void
     {

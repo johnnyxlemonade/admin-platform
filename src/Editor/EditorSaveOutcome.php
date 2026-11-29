@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor;
 use Lemonade\Framework\Validation\ValidationResult;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class EditorSaveOutcome
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param array<string, mixed> $input
      */
     private function __construct(
@@ -32,7 +32,7 @@ final readonly class EditorSaveOutcome
     ) {}
 
     /**
-     * Vytvari hodnotu pro saved
+     * Creates a value for saved
      */
     public static function saved(EditorSaveResult $result): self
     {
@@ -40,7 +40,7 @@ final readonly class EditorSaveOutcome
     }
 
     /**
-     * Vytvari hodnotu pro invalid
+     * Creates a value for invalid
      * @param array<string, mixed> $input
      */
     public static function invalid(ValidationResult $validation, array $input): self
@@ -49,7 +49,7 @@ final readonly class EditorSaveOutcome
     }
 
     /**
-     * Rozhoduje stav issaved
+     * Determines the saved status
      */
     public function isSaved(): bool
     {
@@ -57,7 +57,7 @@ final readonly class EditorSaveOutcome
     }
 
     /**
-     * Zpracovava hodnotu result v konfiguraci editoru
+     * Processes the value in the editor configuration
      */
     public function result(): EditorSaveResult
     {
@@ -69,7 +69,7 @@ final readonly class EditorSaveOutcome
     }
 
     /**
-     * Zpracovava hodnotu validation v konfiguraci editoru
+     * Handles the validation value in the editor configuration
      */
     public function validation(): ValidationResult
     {
@@ -81,7 +81,7 @@ final readonly class EditorSaveOutcome
     }
 
     /**
-     * Zpracovava hodnotu input v konfiguraci editoru
+     * Processes the input value within the editor configuration
      * @return array<string, mixed>
      */
     public function input(): array

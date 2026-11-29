@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Presentation;
 
 /**
- * Urcuje shared presentation ulozene file usage v Admin editoru
+ * Specifies the shared presentation for file usage within the Admin editor
  */
 enum AdminFilePresentation: string
 {

@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari tabulky pro dashboardove widgety
+ * Creates tables for dashboard widgets
  */
 final readonly class CreateDashboardWidgets implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateDashboardWidgets implements MigrationInterface
     }
 
     /**
-     * Vytvari tabulku osobnich preferenci dashboard widgetu
+     * Creates the personal preferences table for dashboard widgets
      */
     public function up(Schema $schema): void
     {

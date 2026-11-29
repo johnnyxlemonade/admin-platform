@@ -28,12 +28,12 @@ use Lemonade\Admin\Page\ModulePageRegistry;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 
 /**
- * Overuje a spousti registrovane admin akce modulu
+ * Verifies and executes registered admin actions for the module
  */
 final readonly class ModuleActionDispatcher
 {
     /**
-     * Nastavi sluzby potrebne pro overeni a spusteni akce
+     * Sets up the necessary services for authentication and execution of the action
      */
     public function __construct(
         private AdminModuleRouteResolver $routes,
@@ -45,7 +45,7 @@ final readonly class ModuleActionDispatcher
     ) {}
 
     /**
-     * Overi modul, opravneni a zamek, pote spusti pozadovanou akci
+     * Verifies the module, permissions, and lock, then executes the requested action
      *
      * @param array<string, mixed> $request
      */

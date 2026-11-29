@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Definuje prosty needitovatelny textovy vystup
+ * Defines a simple, non-editable text output
  */
 final readonly class ReadonlyDisplayField extends AdminEditorFieldDefinition
 {
     /**
-     * Nastavi prezentacni konfiguraci vystupu
+     * Sets the output display configuration
      */
     private function __construct(
         AdminEditorFieldCommon $common,
@@ -31,7 +31,7 @@ final readonly class ReadonlyDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vytvori readonly vystup z factory facade
+     * Creates a read-only display field from a factory facade
      */
     public static function create(string $name, string $label = '', ?string $labelKey = null): self
     {
@@ -39,7 +39,7 @@ final readonly class ReadonlyDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vrati prekladovy klic zobrazene hodnoty
+     * Returns the translation key for the displayed value
      */
     public function displayTranslationKey(): ?string
     {
@@ -47,7 +47,7 @@ final readonly class ReadonlyDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Rozhodne zda se hodnota vykresli jako code
+     * Determine whether the value is rendered as code
      */
     public function displaysAsCode(): bool
     {
@@ -55,7 +55,7 @@ final readonly class ReadonlyDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Nastavi prekladovy klic zobrazene hodnoty
+     * Sets the translation key for the displayed value
      */
     public function displayValueKey(?string $key): self
     {
@@ -63,7 +63,7 @@ final readonly class ReadonlyDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Nastavi code prezentaci hodnoty
+     * Sets the code representation of the value
      */
     public function asCode(bool $code = true): self
     {
@@ -71,7 +71,7 @@ final readonly class ReadonlyDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {

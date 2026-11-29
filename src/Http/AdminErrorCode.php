@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Http;
 
 /**
- * Vymezuje chybove kody JSON odpovedi administrace
+ * Defines the JSON response error codes for the administration interface
  */
 enum AdminErrorCode: string
 {

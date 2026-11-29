@@ -27,12 +27,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Prevadi obnoveni soft-deleted uzivatele do action transportu
+ * Transforms the restoration of a soft-deleted user into an action transport
  */
 final readonly class UsersRestoreAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavuje sluzby pro lokalni actor guard a obnoveni uzivatele
+     * Configures services for the local actor guard and user restoration
      */
     public function __construct(
         private UserService $users,
@@ -40,7 +40,7 @@ final readonly class UsersRestoreAction implements ModuleActionHandlerInterface
     ) {}
 
     /**
-     * Deleguje obnoveni do service a prevadi domenove chyby na action response
+     * Delegates the restoration process to a service and converts domain errors into an action response
      *
      * @param array<string, mixed> $payload
      */

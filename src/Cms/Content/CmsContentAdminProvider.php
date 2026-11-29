@@ -36,12 +36,12 @@ use Lemonade\Framework\Database\Database;
 use Lemonade\Framework\Localization\TranslationResourceRegistry;
 
 /**
- * Registruje standardni CMS Admin capability do existujicich registru
+ * Registers a standard CMS Admin capability into the existing registry
  */
 final readonly class CmsContentAdminProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Nastavuje identitu modulu a jeho konkretni Admin presentation a akce
+     * Sets the module's identity and its specific Admin presentation and actions
      */
     public function __construct(
         private string $moduleCode,
@@ -55,7 +55,7 @@ final readonly class CmsContentAdminProvider implements ServiceProviderInterface
     ) {}
 
     /**
-     * Registruje sdileny create a save transport pred zmrazenim kontejneru
+     * Registers a shared create and save transport before the container is frozen
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -109,7 +109,7 @@ final readonly class CmsContentAdminProvider implements ServiceProviderInterface
     }
 
     /**
-     * Pripoji resources, grid, editor, stranky a akce do standardnich registru
+     * Connects resources, grid, editor, pages, and actions to the standard registry
      */
     public function boot(ContainerInterface $container): void
     {
@@ -123,7 +123,7 @@ final readonly class CmsContentAdminProvider implements ServiceProviderInterface
     }
 
     /**
-     * Pripoji standardni CMS akce a jejich existujici permission hranice
+     * Connects standard CMS actions and their existing permission boundaries
      */
     public function registerActions(ModuleActionRegistry $actions, ?string $handlerService = null): void
     {
@@ -167,7 +167,7 @@ final readonly class CmsContentAdminProvider implements ServiceProviderInterface
     }
 
     /**
-     * Vrati stabilni service ID sdilene editorove akce
+     * Returns a stable service ID for the shared editor action
      *
      * @return non-empty-string
      */

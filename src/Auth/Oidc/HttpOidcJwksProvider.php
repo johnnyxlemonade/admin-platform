@@ -22,7 +22,7 @@ use Nyholm\Psr7\Request;
 use Psr\Http\Client\ClientInterface;
 
 /**
- * Poskytuje data potrebna pro overeni identity
+ * Provides the data required for user authentication
  */
 final class HttpOidcJwksProvider implements OidcJwksProviderInterface
 {
@@ -30,12 +30,12 @@ final class HttpOidcJwksProvider implements OidcJwksProviderInterface
     private array $cache = [];
 
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     public function __construct(private readonly ClientInterface $http) {}
 
     /**
-     * Nacita a vraci RS256 klice JWKS indexovane podle kid
+     * Loads RS256 keys from the JWKS and indexes them by kid
      *
      * @return array<string, Key>
      */

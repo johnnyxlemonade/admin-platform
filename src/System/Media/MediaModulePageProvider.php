@@ -22,7 +22,7 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada indexovou stranku centralniho Media DataGridu
+ * Generates the index page for the central Media DataGrid
  */
 final readonly class MediaModulePageProvider implements ModuleIndexPageProviderInterface
 {
@@ -38,7 +38,7 @@ final readonly class MediaModulePageProvider implements ModuleIndexPageProviderI
     }
 
     /**
-     * Vytvari prazdny i naplneny katalog pres sdileny DataGrid transport
+     * Creates both an empty and a populated catalog via a shared DataGrid transport
      */
     public function index(string $locale): ModulePage
     {

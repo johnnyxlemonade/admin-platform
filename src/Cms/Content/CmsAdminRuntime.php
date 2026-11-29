@@ -22,12 +22,12 @@ use Lemonade\Admin\Localization\LanguageRegistry;
 use Lemonade\Cms\Content\CmsContentRuntime;
 
 /**
- * Pripojuje CMS transakce k Admin auditu a lokalni identite
+ * Connects CMS transactions to the Admin audit and local identity
  */
 final readonly class CmsAdminRuntime implements CmsContentRuntime
 {
     /**
-     * Nastavuje auditni transakce, jazyky a lokalni uzivatele
+     * Configures audit transactions, languages, and local users
      */
     public function __construct(
         private TransactionalEventProcessor $events,
@@ -36,7 +36,7 @@ final readonly class CmsAdminRuntime implements CmsContentRuntime
     ) {}
 
     /**
-     * Provede CMS mutaci pod canonical lokalni auditni identitou
+     * Executes CMS modifications using the canonical local audit identity
      *
      * @template T
      * @param callable(\Lemonade\Cms\Content\CmsContentEvents):T $mutation
@@ -51,7 +51,7 @@ final readonly class CmsAdminRuntime implements CmsContentRuntime
     }
 
     /**
-     * Overi, zda je content locale aktualne aktivni
+     * Verifies whether the content locale is currently active
      */
     public function isEnabledLocale(string $locale): bool
     {
@@ -65,7 +65,7 @@ final readonly class CmsAdminRuntime implements CmsContentRuntime
     }
 
     /**
-     * Overi existenci nesmazaneho lokalniho vlastnika
+     * Verifies the existence of an un-deleted local owner
      */
     public function ownerExists(int $userId): bool
     {

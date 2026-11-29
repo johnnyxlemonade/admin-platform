@@ -28,12 +28,12 @@ use Lemonade\Admin\System\Audit\PersonalLoginAuditReaderInterface;
 use Lemonade\Framework\Localization\TranslatorInterface;
 
 /**
- * Poskytuje vlastnikovi dashboardu widget s jeho nedavnymi prihlasenimi
+ * Provides the dashboard owner with a widget displaying recent logins
  */
 final readonly class MyLoginsDashboardWidgetProvider implements DashboardWidgetProviderInterface
 {
     /**
-     * Nastavi zdroj osobnich prihlaseni a jejich lokalizaci
+     * Configures the source and localization for personal sign-in activity
      */
     public function __construct(
         private PersonalLoginAuditReaderInterface $audit,
@@ -41,7 +41,7 @@ final readonly class MyLoginsDashboardWidgetProvider implements DashboardWidgetP
     ) {}
 
     /**
-     * Deklaruje widget prihlaseni dostupny kazdemu prihlasenemu uzivateli
+     * Declares a login widget accessible to every logged-in user
      *
      * @return iterable<DashboardWidgetDefinition>
      */
@@ -69,7 +69,7 @@ final readonly class MyLoginsDashboardWidgetProvider implements DashboardWidgetP
     }
 
     /**
-     * Nacita prihlaseni vlastnika dashboardu a lokalizuje zpusob overeni
+     * Loads the dashboard owner's sign-ins and localizes the authentication method
      */
     public function load(
         DashboardWidgetContext $context,

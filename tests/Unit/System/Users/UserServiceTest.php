@@ -53,7 +53,7 @@ use PHPUnit\Framework\TestCase;
 final class UserServiceTest extends TestCase
 {
     /**
-     * Overuje, ze identicky editorovy submit nezmeni optimistic-lock verzi ani audit
+     * Verifies that submitting with the same editor identifier does not modify the optimistic lock version or trigger an audit
      */
     public function testIdenticalEditorUpdateDoesNotWriteOrAudit(): void
     {
@@ -86,7 +86,7 @@ final class UserServiceTest extends TestCase
         $actor = new AuthenticatedUser(7, 'admin@example.test');
         $principals = new class ($actor) implements CurrentPrincipalProviderInterface {
             /**
-             * Nastavuje lokalniho aktora testovane mutace
+             * Sets the local actor for the tested mutation
              */
             public function __construct(private AuthenticatedUser $actor) {}
 
@@ -196,7 +196,7 @@ final class UserServiceTest extends TestCase
     }
 
     /**
-     * Vytvari vysledek databazoveho dotazu s predanymi radky
+     * Creates the result of a database query with the provided rows
      *
      * @param list<array<string, mixed>> $rows
      */

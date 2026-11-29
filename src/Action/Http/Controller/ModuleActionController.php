@@ -31,12 +31,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro moduleaction
+ * Handles HTTP requests for module actions
  */
 final readonly class ModuleActionController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private ModuleActionDispatcher $actions,
@@ -51,7 +51,7 @@ final readonly class ModuleActionController
     ) {}
 
     /**
-     * Zpracovava krok entity v HTTP toku administrace
+     * Handles the entity processing step in the administration HTTP flow
      */
     public function entity(string $module, int $id, ServerRequestInterface $request): ResponseInterface
     {
@@ -59,7 +59,7 @@ final readonly class ModuleActionController
     }
 
     /**
-     * Vytvari novy zaznam z dat pozadavku
+     * Creates a new record from request data
      */
     public function create(string $module, ServerRequestInterface $request): ResponseInterface
     {
@@ -67,7 +67,7 @@ final readonly class ModuleActionController
     }
 
     /**
-     * Zpracovava krok respond v HTTP toku administrace
+     * Handles the response step in the administration HTTP flow
      */
     private function respond(string $module, ?int $id, ServerRequestInterface $request): ResponseInterface
     {
@@ -127,7 +127,7 @@ final readonly class ModuleActionController
     }
 
     /**
-     * Zpracovava krok localizederrors v HTTP toku administrace
+     * Handles the localizedErrors step in the administration HTTP flow
      * @param array<string, string> $errors
      * @return array<string, string>
      */
@@ -137,7 +137,7 @@ final readonly class ModuleActionController
     }
 
     /**
-     * Urci route transportu podle ownershipu pozadovaneho modulu
+     * Determines the transport route based on the ownership of the requested module
      */
     private function routeName(string $segment, string $action): string
     {

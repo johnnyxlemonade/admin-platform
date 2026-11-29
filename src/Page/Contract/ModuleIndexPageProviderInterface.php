@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Page\Contract;
 use Lemonade\Admin\Page\ModulePage;
 
 /**
- * Urcuje indexovou stranku poskytovanou admin modulem
+ * Specifies the index page provided by the admin module
  */
 interface ModuleIndexPageProviderInterface
 {
     /**
-     * Vraci opravneni potrebne pro otevreni indexove stranky modulu
+     * Returns the permissions required to open the module index page
      */
     public function indexPermission(): string;
 
     /**
-     * Vytvari indexovou stranku modulu pro zvolene UI locale
+     * Generates the module index page for the specified UI locale
      */
     public function index(string $locale): ModulePage;
 }

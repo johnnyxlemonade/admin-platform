@@ -59,7 +59,7 @@ use Psr\Log\NullLogger;
 use RuntimeException;
 
 /**
- * Overuje CMS mutace proti oddelene testovaci databazi
+ * Verifies CMS changes against a separate test database
  */
 final class CmsContentLifecycleTest extends TestCase
 {
@@ -169,7 +169,7 @@ final class CmsContentLifecycleTest extends TestCase
     }
 
     /**
-     * Vrati existujici radek pro kontrolu ulozenych hodnot
+     * Returns the existing row for checking stored values
      *
      * @param array<string,mixed>|null $row
      * @return array<string,mixed>
@@ -182,7 +182,7 @@ final class CmsContentLifecycleTest extends TestCase
     }
 
     /**
-     * Pripoji lifecycle k testovaci DB a skutecnemu Admin auditu
+     * Connects the lifecycle to the test database and the real Admin audit
      *
      * @return CmsContentLifecycle<IntegrationDomainData>
      */
@@ -205,12 +205,12 @@ final class CmsContentLifecycleTest extends TestCase
 }
 
 /**
- * Mapuje domenova pole pro integracni CMS test
+ * Maps domain fields for integration CMS test
  */
 final readonly class IntegrationDomainData
 {
     /**
-     * Nastavuje presnou cenu a lokalizovanou lokalitu
+     * Sets the exact price and localized locale
      */
     public function __construct(
         #[CmsRoot('price', decimalScale: 2)]

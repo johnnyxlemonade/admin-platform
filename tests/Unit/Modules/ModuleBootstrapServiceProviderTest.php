@@ -48,12 +48,12 @@ use ReflectionClass;
 use ReflectionProperty;
 
 /**
- * Overuje lifecycle provideru objevenych pres modulove manifesty
+ * Verifies the lifecycle of providers discovered through module manifests
  */
 final class ModuleBootstrapServiceProviderTest extends TestCase
 {
     /**
-     * Vymaze udalosti fixture provideru pred kazdym overenim
+     * Deletes fixture events for providers before each verification
      */
     protected function setUp(): void
     {
@@ -61,7 +61,7 @@ final class ModuleBootstrapServiceProviderTest extends TestCase
     }
 
     /**
-     * Zachova discovery poradi pri registraci i bootu a odmita definice po freeze
+     * Preserves the discovery order during registration and boot, and rejects definitions after freezing
      */
     public function testManifestProvidersRegisterBeforeFreezeAndBootInDiscoveryOrder(): void
     {
@@ -90,7 +90,7 @@ final class ModuleBootstrapServiceProviderTest extends TestCase
     }
 
     /**
-     * Dokumentuje, ze requires manifestoveho provideru se mimo package boundary nevyhodnocuje
+     * Documents that manifest provider requirements are evaluated only within the package boundary
      */
     public function testManifestProviderDependenciesAreNotResolvedAcrossThePackageBoundary(): void
     {
@@ -107,7 +107,7 @@ final class ModuleBootstrapServiceProviderTest extends TestCase
     }
 
     /**
-     * Registruje zakladni Admin contributions primo z canonical manifestu
+     * Registers basic Admin contributions directly from the canonical manifest
      */
     public function testAdminManifestContributesMetadataPermissionsAuditAndFiles(): void
     {
@@ -133,7 +133,7 @@ final class ModuleBootstrapServiceProviderTest extends TestCase
     }
 
     /**
-     * Registruje migrace Composer modulu do standardniho globalniho registry
+     * Registers the Composer module migrations in the standard global registry
      */
     public function testAvailableModuleMigrationsJoinTheGlobalRegistry(): void
     {
@@ -148,7 +148,7 @@ final class ModuleBootstrapServiceProviderTest extends TestCase
     }
 
     /**
-     * Pripravi container se standardnim migration registry
+     * Prepares a container with a standard migration registry
      */
     private function container(): Container
     {
@@ -159,7 +159,7 @@ final class ModuleBootstrapServiceProviderTest extends TestCase
     }
 
     /**
-     * Vytvori katalog s presne zadanymi manifesty bez Composer discovery
+     * Creates a catalog with precisely defined manifests without using Composer discovery
      */
     private function catalog(ModuleManifestInterface ...$manifests): ModuleCatalog
     {
@@ -181,7 +181,7 @@ final class ModuleBootstrapServiceProviderTest extends TestCase
 }
 
 /**
- * Uchovava poradi lifecycle udalosti fixture manifestovych provideru
+ * Maintains the order of lifecycle events for fixture provider manifest providers
  */
 final class ModuleBootstrapEvents
 {
@@ -190,12 +190,12 @@ final class ModuleBootstrapEvents
 }
 
 /**
- * Deklaruje fixture manifest s urcenym runtime providerem
+ * Declares a fixture manifest with the specified runtime provider
  */
 final class ModuleBootstrapManifest extends ModuleManifestDefinition
 {
     /**
-     * Nastavuje kod fixture modulu a jeho provider
+     * Configures the fixture module and its provider
      *
      * @param class-string<ServiceProviderInterface> $provider
      */
@@ -206,12 +206,12 @@ final class ModuleBootstrapManifest extends ModuleManifestDefinition
 }
 
 /**
- * Deklaruje vsechny automaticke Admin contributions bootstrap testu
+ * Declares all automatic Admin contributions for the bootstrap test
  */
 final class AdminManifestFixture extends ModuleManifestDefinition implements AdminModuleDefinitionInterface, AdminModuleFileCapabilitiesInterface
 {
     /**
-     * Nastavuje canonical identitu a prazdny runtime provider
+     * Sets the canonical identity and an empty runtime provider
      */
     public function __construct()
     {
@@ -219,7 +219,7 @@ final class AdminManifestFixture extends ModuleManifestDefinition implements Adm
     }
 
     /**
-     * Vraci Admin metadata fixture modulu
+     * Returns the Admin metadata fixture for the module
      */
     public function adminMetadata(): AdminModuleMetadata
     {
@@ -233,7 +233,7 @@ final class AdminManifestFixture extends ModuleManifestDefinition implements Adm
     }
 
     /**
-     * Vraci jedine view opravneni fixture modulu
+     * Returns the single permission fixture module view
      */
     public function permissionDefinitions(): array
     {
@@ -241,7 +241,7 @@ final class AdminManifestFixture extends ModuleManifestDefinition implements Adm
     }
 
     /**
-     * Vraci jednu auditni prezentaci fixture modulu
+     * Returns a single audit presentation fixture for the module
      */
     public function auditEventDefinitions(): array
     {
@@ -249,7 +249,7 @@ final class AdminManifestFixture extends ModuleManifestDefinition implements Adm
     }
 
     /**
-     * Zapina pouze realne testovanou gallery capability
+     * Enables only the real, tested gallery capability
      */
     public function fileCapabilities(): AdminFileCapabilities
     {
@@ -258,12 +258,12 @@ final class AdminManifestFixture extends ModuleManifestDefinition implements Adm
 }
 
 /**
- * Deklaruje modul s migraci registrovanou standardnim runnerem
+ * Declares a module with migration registered using the standard runner
  */
 final class MigratingManifestFixture extends ModuleManifestDefinition implements ModuleMigrationManifestInterface
 {
     /**
-     * Nastavuje identitu migration fixture modulu
+     * Sets the identity of the migration fixture module
      */
     public function __construct()
     {
@@ -271,7 +271,7 @@ final class MigratingManifestFixture extends ModuleManifestDefinition implements
     }
 
     /**
-     * Vraci jedinou fixture migraci
+     * Returns a single migration fixture
      */
     public function migrations(): array
     {
@@ -280,12 +280,12 @@ final class MigratingManifestFixture extends ModuleManifestDefinition implements
 }
 
 /**
- * Predstavuje modulovou migraci ve standardnim globalnim registry
+ * Represents a modular migration within a standard global registry
  */
 final readonly class FixtureModuleMigration implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator fixture migrace
+     * Returns a stable migration fixture identifier
      */
     public static function identifier(): string
     {
@@ -293,18 +293,18 @@ final readonly class FixtureModuleMigration implements MigrationInterface
     }
 
     /**
-     * Neprovadi schema zmenu mimo overeni registrace
+     * Does not perform schema changes outside of the registration verification process
      */
     public function up(Schema $schema): void {}
 }
 
 /**
- * Registruje a bootuje prvni fixture manifestovy provider
+ * Registers and boots the first fixture manifest provider
  */
 final class FirstBootableManifestProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Zaznamena registraci prvniho fixture provideru
+     * Records the registration of the first fixture providers
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -313,7 +313,7 @@ final class FirstBootableManifestProvider implements ServiceProviderInterface, B
     }
 
     /**
-     * Overi freeze pred bootem prvniho fixture provideru
+     * Verifies that the freeze functionality is enabled before the first fixture provider is booted
      */
     public function boot(ContainerInterface $container): void
     {
@@ -321,7 +321,7 @@ final class FirstBootableManifestProvider implements ServiceProviderInterface, B
     }
 
     /**
-     * Zaznamena uspesne dosazeni framework freeze hranice
+     * Successfully records the achievement of the framework freeze boundary
      */
     private static function assertFrozen(ContainerInterface $container, string $event): void
     {
@@ -332,12 +332,12 @@ final class FirstBootableManifestProvider implements ServiceProviderInterface, B
 }
 
 /**
- * Poskytuje metodu boot bez lifecycle contractu
+ * Provides a boot method without a lifecycle contract
  */
 final class NonBootableManifestProvider implements ServiceProviderInterface
 {
     /**
-     * Zaznamena registraci non-bootable fixture provideru
+     * Records the registration of non-bootable fixture providers
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -346,7 +346,7 @@ final class NonBootableManifestProvider implements ServiceProviderInterface
     }
 
     /**
-     * Zaznamena neplatny boot, pokud by jej bootstrap omylem volal
+     * Records an invalid boot if the bootstrap is called unintentionally
      */
     public function boot(ContainerInterface $container): void
     {
@@ -356,12 +356,12 @@ final class NonBootableManifestProvider implements ServiceProviderInterface
 }
 
 /**
- * Overuje, ze bootable provider nemuze po freeze pridat definici
+ * Verifies that the bootable provider cannot add a definition after a freeze
  */
 final class LastBootableManifestProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Zaznamena registraci posledniho fixture provideru
+     * Records the registration of the last fixture providers
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -370,7 +370,7 @@ final class LastBootableManifestProvider implements ServiceProviderInterface, Bo
     }
 
     /**
-     * Zaznamena freeze a overi zamitnuti pozdni container definice
+     * Records the freeze and verifies the rejection of a late container definition
      */
     public function boot(ContainerInterface $container): void
     {
@@ -389,17 +389,17 @@ final class LastBootableManifestProvider implements ServiceProviderInterface, Bo
 }
 
 /**
- * Predstavuje zakazanou pozdni definici fixture provideru
+ * Prohibits late definition of fixture providers
  */
 final class ModuleBootstrapLateBinding {}
 
 /**
- * Deklaruje nepodporovanou zavislost mimo seznam manifestovych provideru
+ * Declares an unsupported dependency outside the list of manifest providers
  */
 final class PackageBoundaryDependentManifestProvider implements ServiceProviderInterface, BootableServiceProviderInterface, DependentServiceProviderInterface
 {
     /**
-     * Deklaruje dependency, kterou module bootstrap zatim nepredava do globalniho planneru
+     * Declares a dependency that the module bootstrap does not currently pass to the global planner
      *
      * @return list<class-string>
      */
@@ -409,7 +409,7 @@ final class PackageBoundaryDependentManifestProvider implements ServiceProviderI
     }
 
     /**
-     * Zaznamena registraci provideru se zavislosti mimo package boundary
+     * Records the registration of providers with dependencies outside the package boundary
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -418,7 +418,7 @@ final class PackageBoundaryDependentManifestProvider implements ServiceProviderI
     }
 
     /**
-     * Zaznamena boot provideru se zavislosti mimo package boundary
+     * Records the boot of providers with dependencies outside the package boundary
      */
     public function boot(ContainerInterface $container): void
     {
@@ -428,12 +428,12 @@ final class PackageBoundaryDependentManifestProvider implements ServiceProviderI
 }
 
 /**
- * Predstavuje provider vyzadovany pres nepodporovanou package boundary zavislost
+ * Represents a provider for dependencies that are required but cannot be satisfied through standard package management
  */
 final class PackageBoundaryDependencyProvider implements ServiceProviderInterface
 {
     /**
-     * Zaznamena registraci dependency provideru, pokud by ji planner zaradil
+     * Records the registration of dependency providers if the planner assigns them
      */
     public function register(ContainerBuilderInterface $container): void
     {

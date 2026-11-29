@@ -18,17 +18,17 @@ use Lemonade\Admin\DataGrid\Query\DataGridQuery;
 use Lemonade\Framework\Database\QueryBuilder;
 
 /**
- * Pripojuje jednoznacnou relacni projekci pred spolecnym CMS strankovanim
+ * Connects a unique relational projection before shared CMS page rendering
  */
 interface CmsDataGridProjection
 {
     /**
-     * Rozsiri dotaz bez zmeny poctu radku jednoho CMS zaznamu
+     * Expands the query without changing the number of rows returned from a single CMS record
      */
     public function apply(QueryBuilder $builder, DataGridQuery $query): QueryBuilder;
 
     /**
-     * Vrati explicitni whitelist SQL sloupcu razeni
+     * Returns an explicit whitelist of SQL columns for sorting
      *
      * @return array<string,string>
      */

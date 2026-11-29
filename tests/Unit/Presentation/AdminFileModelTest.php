@@ -111,7 +111,7 @@ final class AdminFileModelTest extends TestCase
     }
 
     /**
-     * Overi ze finalizovany generic soubor ulozi kategorii odvozenou z MIME
+     * Verifies that a finalized generic file saves a category derived from the MIME type
      */
     public function testUpdatesGenericFileMediaCategoryFromVerifiedMimeType(): void
     {
@@ -139,7 +139,7 @@ final class AdminFileModelTest extends TestCase
     }
 
     /**
-     * Vytvori zapisovy Admin model nad sdilenou read-only vrstvou
+     * Creates an Admin model for managing records, utilizing a shared read-only layer
      */
     private function model(DatabaseDriverInterface $driver): AdminFileModel
     {

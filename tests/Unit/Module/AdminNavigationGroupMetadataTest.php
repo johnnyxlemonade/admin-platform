@@ -27,12 +27,12 @@ use Lemonade\Admin\System\Users\UsersModuleDefinition;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje canonical navigation skupiny systemovych Admin modulu
+ * Verifies the canonical navigation groups within the system Admin module
  */
 final class AdminNavigationGroupMetadataTest extends TestCase
 {
     /**
-     * Systemove definice pouzivaji enumovy klic skupiny System
+     * System definitions use the enum key for the System group
      */
     public function testSystemModuleDefinitionsUseTheSystemNavigationGroupEnum(): void
     {

@@ -23,7 +23,7 @@ use Lemonade\Admin\Module\AdminNavigationGroup;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Deklaruje metadata, navigaci a samostatna prava spravy systemovych jazyku
+ * Declares metadata, navigation, and separate system language administration permissions
  */
 final readonly class LanguagesModuleDefinition implements AdminModuleDefinitionInterface
 {
@@ -46,20 +46,20 @@ final readonly class LanguagesModuleDefinition implements AdminModuleDefinitionI
     }
 
     /**
-     * Deklaruje prava pro cteni, editor a samostatne stavove akce
+     * Declares permissions for reading, editing, and independent state actions
      *
      * @return list<PermissionDefinition>
      */
     public function permissionDefinitions(): array
     {
         return [
-            // Umoznuje zobrazit spravu systemovych jazyku
+            // Enables the display of system language administration
             new PermissionDefinition(
                 code: 'system.languages.view',
                 moduleCode: $this->code(),
                 nameKey: 'languages.permissions.view',
             ),
-            // Umoznuje vytvorit novy systemovy jazyk
+            // Enables the creation of a new system language
             new PermissionDefinition(
                 code: 'system.languages.create',
                 moduleCode: $this->code(),
@@ -67,7 +67,7 @@ final readonly class LanguagesModuleDefinition implements AdminModuleDefinitionI
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.languages.view'],
             ),
-            // Umoznuje upravit metadata existujiciho systemoveho jazyka
+            // Allows modification of the metadata for an existing system language
             new PermissionDefinition(
                 code: 'system.languages.edit',
                 moduleCode: $this->code(),
@@ -75,7 +75,7 @@ final readonly class LanguagesModuleDefinition implements AdminModuleDefinitionI
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.languages.view'],
             ),
-            // Umoznuje aktivovat systemovy jazyk
+            // Enables system language activation
             new PermissionDefinition(
                 code: 'system.languages.enable',
                 moduleCode: $this->code(),
@@ -83,7 +83,7 @@ final readonly class LanguagesModuleDefinition implements AdminModuleDefinitionI
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.languages.view'],
             ),
-            // Umoznuje deaktivovat systemovy jazyk mimo aktualni vychozi jazyk
+            // Enables disabling the system language outside of the currently active default language
             new PermissionDefinition(
                 code: 'system.languages.disable',
                 moduleCode: $this->code(),
@@ -91,7 +91,7 @@ final readonly class LanguagesModuleDefinition implements AdminModuleDefinitionI
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.languages.view'],
             ),
-            // Umoznuje nastavit aktivni jazyk jako vychozi
+            // Allows setting the active language as the default
             new PermissionDefinition(
                 code: 'system.languages.set_default',
                 moduleCode: $this->code(),
@@ -103,7 +103,7 @@ final readonly class LanguagesModuleDefinition implements AdminModuleDefinitionI
     }
 
     /**
-     * Deklaruje presentation udalosti skutecnych mutaci systemovych jazyku
+     * Declares presentation events for actual system language mutations
      *
      * @return list<AuditEventDefinition>
      */

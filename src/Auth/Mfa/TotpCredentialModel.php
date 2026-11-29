@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Auth\Mfa;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Uklada a nacita sifrovane TOTP credentialy lokalnich uzivatelu
+ * Stores and retrieves encrypted TOTP credentials for local users
  */
 final readonly class TotpCredentialModel
 {
     /**
-     * Nastavuje databazovy pristup pro TOTP credentialy
+     * Configures database access for TOTP credentials
      */
     public function __construct(private Database $database) {}
 
     /**
-     * Nacte credential lokalniho uzivatele bez zamku
+     * Loads the user's credential without locking
      *
      * @return array<string,mixed>|null
      */
@@ -42,9 +42,9 @@ final readonly class TotpCredentialModel
     }
 
     /**
-     * Nacte credential lokalniho uzivatele pod exkluzivnim zamkem
+     * Loads the local user's credential under an exclusive lock
      *
-     * Volajici musi predtim otevrit transakci nad stejnym Database pripojenim.
+     * The caller must open a transaction over the same database connection prior to this operation
      *
      * @return array<string,mixed>|null
      */
@@ -59,7 +59,7 @@ final readonly class TotpCredentialModel
     }
 
     /**
-     * Ulozi novy rozpracovany enrollment bez zruseni aktivniho credentialu
+     * Saves a new, incomplete enrollment without canceling an existing credential
      */
     public function storePendingEnrollment(int $userId, string $ciphertext, string $startedAt, string $expiresAt, string $updatedAt): void
     {
@@ -70,7 +70,7 @@ final readonly class TotpCredentialModel
     }
 
     /**
-     * Odstrani pouze rozpracovany enrollment, ktery uz neni platny
+     * Removes only the partially completed enrollment that is no longer valid
      */
     public function clearExpiredPendingEnrollment(int $userId, string $updatedAt): void
     {
@@ -81,7 +81,7 @@ final readonly class TotpCredentialModel
     }
 
     /**
-     * Aktivuje overeny pending credential a zaznamena spotrebovany TOTP krok
+     * Activates the verified pending credential and records the consumed TOTP step
      */
     public function activatePendingCredential(int $userId, ?int $timeStep, string $enabledAt, string $updatedAt): void
     {
@@ -92,7 +92,7 @@ final readonly class TotpCredentialModel
     }
 
     /**
-     * Zaznamena uspesne pouzity TOTP krok pro ochranu proti replayi
+     * Successfully records the use of a TOTP (Time-based One-Time Password) step for replay protection
      */
     public function consumeTimeStep(int $userId, int $timeStep, string $updatedAt): void
     {
@@ -103,7 +103,7 @@ final readonly class TotpCredentialModel
     }
 
     /**
-     * Zrusi aktivni i rozpracovany credential a zaznamena cas zruseni
+     * Revokes both active and in-progress credentials and records the revocation time
      */
     public function revoke(int $userId, string $revokedAt, string $updatedAt): void
     {

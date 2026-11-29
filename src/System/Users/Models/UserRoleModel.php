@@ -18,14 +18,14 @@ use Lemonade\Framework\Database\Model;
 use Lemonade\Framework\Database\QueryBuilder;
 
 /**
- * Zprostredkuje role assignmenty uzivatelu a canonical role data pro Users capability
+ * Mediates user role assignments and canonical role data for the Users capability
  */
 final class UserRoleModel extends Model
 {
     protected string $table = 'system_role';
 
     /**
-     * Nacita vsechny aktivni role pro filtr a vyber assignmentu uzivateli
+     * Loads all active roles for user assignment filtering and selection
      *
      * @return list<array{id:int,code:string,name:string,is_super_admin:int}>
      */
@@ -45,7 +45,7 @@ final class UserRoleModel extends Model
     }
 
     /**
-     * Nacita aktivni role prirazene konkretnimu uzivateli
+     * Loads the active roles assigned to a specific user
      *
      * @return list<array<string,mixed>>
      */
@@ -62,7 +62,7 @@ final class UserRoleModel extends Model
     }
 
     /**
-     * Nacita identifikatory roli prirazene konkretnimu uzivateli
+     * Retrieves the role identifiers assigned to a specific user
      *
      * @return list<int>
      */
@@ -78,7 +78,7 @@ final class UserRoleModel extends Model
     }
 
     /**
-     * Overuje existenci aktivni role pouzitelne pro assignment
+     * Verifies the existence of an active role that can be assigned
      */
     public function roleExists(int $roleId): bool
     {
@@ -86,7 +86,7 @@ final class UserRoleModel extends Model
     }
 
     /**
-     * Nacita stabilni kod aktivni role pro auditni udalost
+     * Loads the stable code for the active role for an audit event
      */
     public function codeForRole(?int $roleId): ?string
     {
@@ -104,7 +104,7 @@ final class UserRoleModel extends Model
     }
 
     /**
-     * Overuje, zda nektera z danych roli nese superadmin status
+     * Verifies whether any of the specified roles have superadmin status
      *
      * @param list<int> $roleIds
      */
@@ -119,7 +119,7 @@ final class UserRoleModel extends Model
     }
 
     /**
-     * Nahrazuje assignment uzivatele jednou canonical roli
+     * Replaces a user's assignment with a single, canonical role
      */
     public function replaceForUser(int $userId, int $roleId): void
     {
@@ -135,7 +135,7 @@ final class UserRoleModel extends Model
     }
 
     /**
-     * Zajistuje existenci aktivni root role pro instalacni workflow
+     * Ensures the existence of an active root role for the installation workflow
      */
     public function ensureRootRole(): int
     {
@@ -156,7 +156,7 @@ final class UserRoleModel extends Model
     }
 
     /**
-     * Zajistuje canonical systemove role pro instalaci a development seed
+     * Ensures canonical system roles for installation and development
      */
     public function ensureCanonicalSystemRoles(): void
     {
@@ -173,7 +173,7 @@ final class UserRoleModel extends Model
     }
 
     /**
-     * Vrati query nad assignment tabulkou uzivatel-role
+     * Returns a query over the user-role assignment table
      */
     private function userRoleQuery(): QueryBuilder
     {

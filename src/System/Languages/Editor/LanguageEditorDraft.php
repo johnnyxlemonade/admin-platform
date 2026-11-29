@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Languages\Editor;
 
 /**
- * Poskytuje prazdne hodnoty create editoru bez vychoziho nebo aktivniho stavu
+ * Provides empty values for the editor, without a default or active state
  */
 final readonly class LanguageEditorDraft
 {
     /**
-     * Sklada hodnoty kompatibilni s modalnim create editorem
+     * Composes values compatible with the modal create/edit editor
      *
      * @return array{
      *     id: null,

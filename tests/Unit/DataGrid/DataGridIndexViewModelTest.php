@@ -18,12 +18,12 @@ use Lemonade\Admin\Page\ModulePageRegistry;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje oddelene page capability v root katalogu
+ * Verifies the capability of the isolated page in the root directory
  */
 final class DataGridIndexViewModelTest extends TestCase
 {
     /**
-     * Overuje nezavisle service ID vsech page provideru
+     * Verifies the independent service ID of all page providers
      */
     public function testPageCapabilitiesAreRegisteredSeparately(): void
     {

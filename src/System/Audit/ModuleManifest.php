@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Audit;
 use Lemonade\Admin\Modules\Manifest\ModuleManifestDefinition;
 
 /**
- * Deklaruje systemovy auditni modul pro module discovery
+ * Declares the system audit module for module discovery
  */
 final class ModuleManifest extends ModuleManifestDefinition
 {
     /**
-     * Nastavuje identitu, provider a lokalizovany nazev systemoveho modulu
+     * Sets the identity, provider, and localized name of the system module
      */
     public function __construct()
     {

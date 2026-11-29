@@ -27,12 +27,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Prevadi autorizovany reset MFA uzivatele do shared action transportu
+ * Transforms the authorized MFA user reset into a shared action transport
  */
 final readonly class UsersMfaResetAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavuje Users mutaci a guard lokalniho actora
+     * Sets up the Users module and local actor guard
      */
     public function __construct(
         private UserService $users,
@@ -40,7 +40,7 @@ final readonly class UsersMfaResetAction implements ModuleActionHandlerInterface
     ) {}
 
     /**
-     * Zrusi credential ciloveho uzivatele bez zobrazeni citlivych dat
+     * Revoke the target user's credentials without displaying sensitive data
      *
      * @param array<string,mixed> $payload
      */

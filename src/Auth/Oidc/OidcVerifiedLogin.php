@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Auth\Oidc;
 use InvalidArgumentException;
 
 /**
- * Zpracovava overenou identitu uzivatele
+ * Handles the authenticated user identity
  */
 final readonly class OidcVerifiedLogin
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     public function __construct(
         private VerifiedExternalIdentity $identity,
@@ -34,7 +34,7 @@ final readonly class OidcVerifiedLogin
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu identity pro overeni identity
+     * Returns or processes the identity value for identity verification
      */
     public function identity(): VerifiedExternalIdentity
     {
@@ -42,7 +42,7 @@ final readonly class OidcVerifiedLogin
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu idtoken pro overeni identity
+     * Returns or processes the idToken value for identity verification
      */
     public function idToken(): string
     {

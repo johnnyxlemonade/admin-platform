@@ -28,12 +28,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Provadi vytvoreni a ulozeni zaznamu pres editor
+ * Creates and saves records via the editor
  */
 final readonly class StandardEditorAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavi editor a rezim provedeni akce
+     * Sets the editor and the action execution mode
      */
     private function __construct(
         private EditorDispatcher $editors,
@@ -42,7 +42,7 @@ final readonly class StandardEditorAction implements ModuleActionHandlerInterfac
     ) {}
 
     /**
-     * Vytvori akci pro zalozeni noveho zaznamu
+     * Creates an action to create new records
      */
     public static function create(EditorDispatcher $editors, string $module): self
     {
@@ -50,7 +50,7 @@ final readonly class StandardEditorAction implements ModuleActionHandlerInterfac
     }
 
     /**
-     * Vytvori akci pro ulozeni existujiciho zaznamu
+     * Creates an action to save existing records
      */
     public static function save(EditorDispatcher $editors, string $module): self
     {
@@ -58,7 +58,7 @@ final readonly class StandardEditorAction implements ModuleActionHandlerInterfac
     }
 
     /**
-     * Provede vytvoreni nebo ulozeni podle nastaveneho rezimu
+     * Performs the creation or saving operation based on the configured mode
      *
      * @param array<string, mixed> $payload
      */
@@ -72,7 +72,7 @@ final readonly class StandardEditorAction implements ModuleActionHandlerInterfac
     }
 
     /**
-     * Vytvori zaznam a prevede vysledek editoru na vysledek akce
+     * Creates a record and converts the result of the editor to the result of the action
      *
      * @param array<string, mixed> $payload
      */
@@ -108,7 +108,7 @@ final readonly class StandardEditorAction implements ModuleActionHandlerInterfac
     }
 
     /**
-     * Ulozi zaznam a prevede vysledek editoru na vysledek akce
+     * Saves the record and converts the editor's result into the action's result
      *
      * @param array<string, mixed> $payload
      */
@@ -152,7 +152,7 @@ final readonly class StandardEditorAction implements ModuleActionHandlerInterfac
     }
 
     /**
-     * Prevede vysledek ulozeni editoru na vysledek akce
+     * Converts the result of the editor save operation to the action result
      */
     private function result(EditorSaveOutcome $outcome): ModuleActionResult
     {

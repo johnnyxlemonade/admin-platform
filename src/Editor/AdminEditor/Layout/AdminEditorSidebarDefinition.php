@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Layout;
 
 /**
- * Popisuje nemennou konfiguraci admineditorsidebar
+ * Describes the immutable configuration of the admin editor sidebar
  */
 final readonly class AdminEditorSidebarDefinition
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param list<SectionBlock> $panels
      */
     public function __construct(private array $panels)
@@ -33,7 +33,7 @@ final readonly class AdminEditorSidebarDefinition
     }
 
     /**
-     * Zpracovava hodnotu panels v konfiguraci editoru
+     * Processes the `panels` value in the editor configuration
      * @return list<SectionBlock>
      */
     public function panels(): array

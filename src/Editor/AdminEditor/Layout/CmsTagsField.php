@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Editor\AdminEditor\Layout;
 use Lemonade\Admin\Editor\AdminEditor\Field\Field;
 
 /**
- * Sklada pole stitku CMS se zachovanim vybranych hodnot v seznamu moznosti
+ * Creates a CMS tag field, preserving selected values in the options list
  */
 final class CmsTagsField
 {
     /**
-     * Brani vytvareni instanci stateless presentation helperu
+     * Prevents the creation of a stateless presentation helper instance
      */
     private function __construct() {}
 
     /**
-     * Vytvori sloupec pro vyber a vytvareni stitku
+     * Creates a column for selecting and creating a tag
      *
      * @param list<string> $availableTags
      */

@@ -23,12 +23,12 @@ use Lemonade\Framework\Routing\Router;
 use Lemonade\Framework\Security\Csrf\CsrfMiddleware;
 
 /**
- * Registruje routy dashboardu
+ * Registers dashboard routes
  */
 final readonly class DashboardRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Vrati stabilni identifikator registrace rout
+     * Returns a stable registration identifier
      */
     public function id(): string
     {
@@ -36,7 +36,7 @@ final readonly class DashboardRouteRegistrar implements AdminRouteRegistrarInter
     }
 
     /**
-     * Vrati prioritu rout dashboardu
+     * Returns the priority of the dashboard route
      */
     public function priority(): int
     {
@@ -44,7 +44,7 @@ final readonly class DashboardRouteRegistrar implements AdminRouteRegistrarInter
     }
 
     /**
-     * Zaregistruje chranenou stranku a API routy dashboardu
+     * Registers a protected dashboard page and API routes
      */
     public function registerRoutes(Router $router): void
     {

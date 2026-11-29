@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Event;
 
 /**
- * Sbira udalosti behem transakce
+ * Collects events during a transaction
  */
 final class TransactionalEventCollector
 {
@@ -25,7 +25,7 @@ final class TransactionalEventCollector
     private bool $noOp = false;
 
     /**
-     * Zaznamena udalost skutecne domenove mutace
+     * Records a domain mutation
      */
     public function record(DomainEvent $event): void
     {
@@ -37,7 +37,7 @@ final class TransactionalEventCollector
     }
 
     /**
-     * Oznaci zamceny transakcni pokus jako skutecny no-op
+     * Marks a locked transactional attempt as a genuine no-op
      */
     public function noOp(): void
     {
@@ -49,7 +49,7 @@ final class TransactionalEventCollector
     }
 
     /**
-     * Vrati zaznamenane domenove udalosti
+     * Returns the recorded domain events
      *
      * @return list<DomainEvent>
      */
@@ -59,7 +59,7 @@ final class TransactionalEventCollector
     }
 
     /**
-     * Rozpozna explicitne potvrzeny stav bez mutace
+     * Recognizes explicitly confirmed state without modification
      */
     public function isNoOp(): bool
     {

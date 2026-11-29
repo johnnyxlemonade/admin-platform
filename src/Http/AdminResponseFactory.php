@@ -28,12 +28,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Vytvari HTTP odpovedi pro administracni scenare
+ * Creates HTTP responses for administrative scenarios
  */
 final readonly class AdminResponseFactory
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private AdminAuthorizationResponseHandler $authorization,
@@ -46,7 +46,7 @@ final readonly class AdminResponseFactory
     ) {}
 
     /**
-     * Vytvari presmerovani na predanou adresu
+     * Creates a redirect to the specified URL
      */
     public function redirect(string $destination, int $status = 302): ResponseInterface
     {
@@ -54,7 +54,7 @@ final readonly class AdminResponseFactory
     }
 
     /**
-     * Vraci odpoved pro zamitnutou autorizaci
+     * Returns a response for unauthorized access
      */
     public function authorizationDenied(ServerRequestInterface $request): ResponseInterface
     {
@@ -68,7 +68,7 @@ final readonly class AdminResponseFactory
     }
 
     /**
-     * Vraci odpoved pro nenalezeny zaznam
+     * Returns a response for a record not found
      */
     public function recordNotFound(ServerRequestInterface $request, string $destination): ResponseInterface
     {
@@ -82,7 +82,7 @@ final readonly class AdminResponseFactory
     }
 
     /**
-     * Vraci odpoved pro zaznam zamceny jinym uzivatelem
+     * Returns a response for a record that is locked by another user
      */
     public function recordLocked(ServerRequestInterface $request, string $destination, ?EditorLockOwner $owner = null, ?EditorLockConflictMessage $message = null): ResponseInterface
     {
@@ -96,7 +96,7 @@ final readonly class AdminResponseFactory
     }
 
     /**
-     * Vraci odpoved pro konflikt soubezne zmeny
+     * Returns a response for a concurrent change conflict
      */
     public function recordConflict(ServerRequestInterface $request, string $destination): ResponseInterface
     {
@@ -110,7 +110,7 @@ final readonly class AdminResponseFactory
     }
 
     /**
-     * Vraci odpoved pro nenalezeny administracni cil
+     * Returns a response for a not found administrative target
      */
     public function notFound(ServerRequestInterface $request): ResponseInterface
     {

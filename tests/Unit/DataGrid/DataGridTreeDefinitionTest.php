@@ -22,12 +22,12 @@ use Lemonade\Admin\DataGrid\DataGridTreeRowDefinition;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje minimalni typed metadata hierarchickeho DataGridu
+ * Verifies the minimum typed metadata for a hierarchical DataGrid
  */
 final class DataGridTreeDefinitionTest extends TestCase
 {
     /**
-     * Prenasi tree sloupec a rodice radku bez zmeny bunek
+     * Transmits the tree column and parent row without modifying the cells
      */
     public function testSerializesTreeMetadata(): void
     {

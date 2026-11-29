@@ -21,12 +21,12 @@ use Lemonade\Framework\Routing\ControllerAction;
 use Lemonade\Framework\Routing\Router;
 
 /**
- * Registruje spolecne routy lokalizacnich zdroju administrace
+ * Registers shared routes for admin localization resources
  */
 final readonly class AdminRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Vrati stabilni identifikator registrace rout
+     * Returns a stable registration identifier
      */
     public function id(): string
     {
@@ -34,7 +34,7 @@ final readonly class AdminRouteRegistrar implements AdminRouteRegistrarInterface
     }
 
     /**
-     * Vrati prioritu zakladnich admin rout
+     * Returns the priority of the basic admin routes
      */
     public function priority(): int
     {
@@ -42,7 +42,7 @@ final readonly class AdminRouteRegistrar implements AdminRouteRegistrarInterface
     }
 
     /**
-     * Zaregistruje routy lokalizacnich zdroju administrace
+     * Registers routes for admin localization resources
      */
     public function registerRoutes(Router $router): void
     {

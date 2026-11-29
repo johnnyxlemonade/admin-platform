@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Action\Presentation;
 
 /**
- * Nastavuje potvrzeni zobrazene pred spustenim akce
+ * Configures the confirmation displayed before an action is executed
  */
 final readonly class ConfirmationDefinition
 {
     /**
-     * Vytvori potvrzeni s textem a volitelnym nadpisem
+     * Creates a confirmation with text and an optional title
      */
     public function __construct(
         private string $messageKey,
@@ -28,7 +28,7 @@ final readonly class ConfirmationDefinition
     ) {}
 
     /**
-     * Vrati klic textu potvrzeni
+     * Returns the confirmation text key
      */
     public function messageKey(): string
     {
@@ -36,7 +36,7 @@ final readonly class ConfirmationDefinition
     }
 
     /**
-     * Vrati klic nadpisu potvrzeni pokud je nastaveny
+     * Returns the confirmation title key if it is set
      */
     public function titleKey(): ?string
     {

@@ -19,12 +19,12 @@ use Lemonade\Framework\Localization\TranslationSourceCatalogInterface;
 use Lemonade\Framework\Localization\TranslatorInterface;
 
 /**
- * Sklada read model source prekladu a explicitnich override hodnot pro administraci
+ * Composes the read model source for translations and explicit override values for administration
  */
 final readonly class TranslationsCatalog
 {
     /**
-     * Nastavuje source katalog, resolved runtime a persistovane overrides
+     * Sets the source directory, resolved runtime, and persisted overrides
      */
     public function __construct(
         private TranslationSourceCatalogInterface $sources,
@@ -33,7 +33,7 @@ final readonly class TranslationsCatalog
     ) {}
 
     /**
-     * Vraci projekci vsech source klicu pro presny locale bez skladani fallbacku
+     * Returns the projection of all source keys for a specific locale, without using fallback
      *
      * @return list<array{id:int,locale:string,owner:string,group:string,key:string,source:string,effective:string,overrideValue:string|null,overridden:bool,missingSource:bool}>
      */
@@ -87,7 +87,7 @@ final readonly class TranslationsCatalog
     }
 
     /**
-     * Vraci owner hodnoty pouze z provenance zdrojovych prekladu
+     * Returns owner values only from the source translation provenance
      *
      * @return list<string>
      */
@@ -109,7 +109,7 @@ final readonly class TranslationsCatalog
     }
 
     /**
-     * Vyhleda source identitu editoru podle deterministickeho presentation identifikatoru
+     * Finds the source identity of the editor based on a deterministic presentation identifier
      *
      * @return array{id:int,locale:string,owner:string,group:string,key:string,source:string,effective:string,overrideValue:string|null,overridden:bool,missingSource:bool}|null
      */
@@ -119,7 +119,7 @@ final readonly class TranslationsCatalog
     }
 
     /**
-     * Vyhleda source identity pro vybrane presentation identifikatory najednou
+     * Finds the source identity for the selected presentation identifiers simultaneously
      *
      * @param list<int> $ids
      * @return array<int, array{id:int,locale:string,owner:string,group:string,key:string,source:string,effective:string,overrideValue:string|null,overridden:bool,missingSource:bool}>
@@ -144,7 +144,7 @@ final readonly class TranslationsCatalog
     }
 
     /**
-     * Vytvari presentation identifikator bez zmeny canonical persistence identity
+     * Creates a presentation identifier without modifying the canonical persistence identity
      */
     private function id(string $locale, string $group, string $key): int
     {

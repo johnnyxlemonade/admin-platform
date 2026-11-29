@@ -39,13 +39,10 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Handles the application installation HTTP workflow
+ * Handles initial installation and root-authorized upgrades over HTTP
  */
 final readonly class InstallController
 {
-    /**
-     * Creates the controller for installation and upgrade requests
-     */
     public function __construct(
         private InstallationService $installation,
         private AdminUiLocale $uiLocale,
@@ -67,7 +64,7 @@ final readonly class InstallController
      */
     public function index(ServerRequestInterface $request): ResponseInterface
     {
-        if ($this->installed()) {
+        if (!$this->initialInstallAvailable()) {
             return $this->notFound();
         }
 
@@ -79,7 +76,7 @@ final readonly class InstallController
      */
     public function upgrade(ServerRequestInterface $request): ResponseInterface
     {
-        if (!$this->installed() || !$this->isRootUser()) {
+        if (!$this->installation->isInstalled() || !$this->isRootUser()) {
             return $this->notFound();
         }
 
@@ -91,7 +88,7 @@ final readonly class InstallController
      */
     public function run(ServerRequestInterface $request): ResponseInterface
     {
-        if ($this->installed()) {
+        if (!$this->initialInstallAvailable()) {
             return $this->notFound();
         }
 
@@ -103,7 +100,7 @@ final readonly class InstallController
      */
     public function runUpgrade(ServerRequestInterface $request): ResponseInterface
     {
-        if (!$this->installed() || !$this->isRootUser()) {
+        if (!$this->installation->isInstalled() || !$this->isRootUser()) {
             return $this->notFound();
         }
 
@@ -186,7 +183,7 @@ final readonly class InstallController
     }
 
     /**
-     * Runs an installation step submitted through the HTML workflow
+     * Runs the full workflow for an HTML form submission
      */
     private function runHtml(bool $initial, ServerRequestInterface $request): ResponseInterface
     {
@@ -507,6 +504,14 @@ final readonly class InstallController
     }
 
     /**
+     * Keeps initial setup closed when a legacy installation still has an active root account
+     */
+    private function initialInstallAvailable(): bool
+    {
+        return !$this->installation->isInstalled() && !$this->installation->state()['rootAccount'];
+    }
+
+    /**
      * Reports whether the current user has root authority
      */
     private function isRootUser(): bool
@@ -515,14 +520,6 @@ final readonly class InstallController
 
         return $principal instanceof LocalAdminPrincipal
             && $this->authorization->isRoot($principal->user());
-    }
-
-    /**
-     * Reports whether the application and canonical root account are installed
-     */
-    private function installed(): bool
-    {
-        return $this->installation->state()['rootAccount'];
     }
 
     /**
@@ -536,8 +533,16 @@ final readonly class InstallController
     /**
      * Localizes an installation execution result
      *
-     * @param array{success: bool, steps: list<array{key: string, ok: bool, error: string}>, rootCreated: bool} $result
-     * @return array{success: bool, steps: list<array{key: string, ok: bool, error: string}>, rootCreated: bool}
+     * @param array{
+     *     success: bool,
+     *     steps: list<array{key: string, ok: bool, error: string}>,
+     *     rootCreated: bool,
+     * } $result
+     * @return array{
+     *     success: bool,
+     *     steps: list<array{key: string, ok: bool, error: string}>,
+     *     rootCreated: bool,
+     * }
      */
     private function localizeResult(array $result): array
     {
@@ -552,8 +557,14 @@ final readonly class InstallController
     /**
      * Localizes an installation preflight result
      *
-     * @param array{ready: bool, checks: list<array{key: string, ok: bool, status: string, detail: string}>} $preflight
-     * @return array{ready: bool, checks: list<array{key: string, ok: bool, status: string, detail: string}>}
+     * @param array{
+     *     ready: bool,
+     *     checks: list<array{key: string, ok: bool, status: string, detail: string}>,
+     * } $preflight
+     * @return array{
+     *     ready: bool,
+     *     checks: list<array{key: string, ok: bool, status: string, detail: string}>,
+     * }
      */
     private function localizePreflight(array $preflight): array
     {

@@ -18,14 +18,14 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Validation\ValidationSchema;
 
 /**
- * Sklada vstupni validaci create a update editoru jazyku
+ * Implements input validation for the language editor's create and update functionality
  */
 final readonly class LanguagesEditorValidationSchema
 {
     public function __construct(private readonly TranslatorInterface $translator) {}
 
     /**
-     * Vyzaduje code pouze pri vytvareni noveho jazyka
+     * Requires code only during the creation of a new language
      */
     public function forCreate(): ValidationSchema
     {
@@ -33,7 +33,7 @@ final readonly class LanguagesEditorValidationSchema
     }
 
     /**
-     * Validuje jen udaje, ktere update muze zmenit
+     * Validates only the data that an update operation can modify
      */
     public function forUpdate(): ValidationSchema
     {
@@ -41,7 +41,7 @@ final readonly class LanguagesEditorValidationSchema
     }
 
     /**
-     * Pridava code pravidla jen do create schematu
+     * Adds code rules only to the create schema
      */
     private function schema(bool $create): ValidationSchema
     {

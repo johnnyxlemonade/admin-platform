@@ -33,12 +33,12 @@ use Lemonade\Framework\Core\ServiceProviderInterface;
 use Lemonade\Framework\Localization\TranslationResourceRegistry;
 
 /**
- * Registruje source projection, editor a action transport modulu prekladu
+ * Registers the source projection, editor, and action transport module for translation
  */
 final readonly class TranslationsModuleProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Pripojuje modulove registry a resources pred container freeze boundary
+     * Connects module registries and resources before the container freeze boundary
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -47,7 +47,7 @@ final readonly class TranslationsModuleProvider implements ServiceProviderInterf
     }
 
     /**
-     * Pripoji Translations resources a registry contributions po container freeze
+     * Connects to translation resources and registry contributions after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

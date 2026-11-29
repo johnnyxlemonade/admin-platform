@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\Lock;
 use RuntimeException;
 
 /**
- * Oznamuje chybu pri editormodallocked
+ * Indicates an error when the editor modal is locked
  */
 final class EditorModalLockedException extends RuntimeException
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     public function __construct(
         private readonly ?EditorLockOwner $lockedBy,
@@ -31,7 +31,7 @@ final class EditorModalLockedException extends RuntimeException
     }
 
     /**
-     * Zpracovava hodnotu lockedby v konfiguraci editoru
+     * Processes the "lockedby" value in the editor configuration
      */
     public function lockedBy(): ?EditorLockOwner
     {

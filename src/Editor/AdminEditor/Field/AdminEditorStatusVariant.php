@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Vymezuje podporovane varianty pro admineditorstatusvariant
+ * Defines the supported variants for admin editor status
  */
 enum AdminEditorStatusVariant: string
 {

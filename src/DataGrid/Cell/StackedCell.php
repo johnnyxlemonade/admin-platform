@@ -17,12 +17,12 @@ namespace Lemonade\Admin\DataGrid\Cell;
 use InvalidArgumentException;
 
 /**
- * Zobrazuje hlavni a doplnkovy text na samostatnych radcich bunky
+ * Displays the main and supplementary text on separate rows within the cell
  */
 final readonly class StackedCell implements DataGridCell
 {
     /**
-     * Vytvori bunku s hlavnim, doplnkovym textem a volitelnym odkazem
+     * Creates a cell with primary and secondary text, and an optional link
      */
     public function __construct(
         private string $value,
@@ -35,7 +35,7 @@ final readonly class StackedCell implements DataGridCell
     }
 
     /**
-     * Vrati hlavni text bunky
+     * Returns the main cell content
      */
     public function value(): string
     {
@@ -43,7 +43,7 @@ final readonly class StackedCell implements DataGridCell
     }
 
     /**
-     * Vrati doplnkovy text bunky
+     * Returns the secondary cell text
      */
     public function secondary(): string
     {
@@ -51,7 +51,7 @@ final readonly class StackedCell implements DataGridCell
     }
 
     /**
-     * Vrati volitelnou adresu primarniho textu
+     * Returns the optional primary text address
      */
     public function url(): ?string
     {

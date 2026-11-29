@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Presentation;
 
 /**
- * Nese shared presentation a endpointy pro jednu single nebo multiple file usage kolekci
+ * Handles shared presentation and endpoints for a single or multiple file usage collection
  */
 final readonly class AdminFileUploadCollection
 {
@@ -83,7 +83,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Vraci URL sablonu shared modalni akce pro prejmenovani jedne file identity
+     * Returns the URL template for a shared modal action to rename a file identity
      */
     public function renameModalUrlTemplate(): string
     {
@@ -121,7 +121,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Vraci presentation pravidla aktivniho framework upload profilu
+     * Returns the active framework upload profile presentation rules
      */
     public function profile(): AdminFileUploadProfilePresentation
     {
@@ -129,7 +129,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Určuje, zda collection renderuje lokalni single-image presentation
+     * Determines whether the collection renders a single image presentation locally
      */
     public function singleImage(): bool
     {
@@ -137,7 +137,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Vraci variantu shared preview presentation
+     * Returns a copy of the shared preview presentation
      */
     public function presentation(): AdminFilePresentation
     {
@@ -145,7 +145,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Vraci fallback zobrazovany pri chybejicim single image originalu
+     * Returns the fallback view to be displayed when the single image origin is missing
      */
     public function fallback(): ?string
     {
@@ -153,7 +153,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Vraci alternativni text pro single image preview
+     * Returns the alternative text for a single image preview
      */
     public function alt(): string
     {
@@ -161,7 +161,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Vraci kompakni Admin thumbnail pro souvisejici editorovou summary
+     * Returns a compact admin thumbnail for the related editor summary
      */
     public function thumbnail(): AdminThumbnail
     {
@@ -186,7 +186,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Vraci kod modulu vlastniciho upload targetu
+     * Returns the code of the module that owns the upload target
      */
     public function moduleCode(): string
     {
@@ -194,7 +194,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Vraci identifikator entity vlastniciho upload targetu
+     * Returns the identifier of the entity owning the upload target
      */
     public function entityId(): int
     {
@@ -202,7 +202,7 @@ final readonly class AdminFileUploadCollection
     }
 
     /**
-     * Vraci business usage upload targetu
+     * Returns the target for business usage upload
      */
     public function usage(): string
     {

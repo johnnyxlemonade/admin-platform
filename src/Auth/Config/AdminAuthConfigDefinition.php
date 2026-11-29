@@ -23,11 +23,11 @@ use Lemonade\Framework\Session\Config\SessionConfig;
 use Lemonade\Framework\Session\Config\SessionConfigDefinition;
 
 /**
- * Prevadi deklarovanou host konfiguraci na runtime autentizace administrace
+ * Converts the declared host configuration into runtime administration authentication
  *
- * Host ji mapuje ve svem ConfigMap na YAML modul admin_auth. Nactenou definici
- * vyuzije AdminAuthRuntimeServiceProvider; bezpecnostni session policy zustava
- * canonical soucasti Admin Platform a host ji muze pouze zprisnit.
+ * The host maps the admin_auth YAML module in its ConfigMap
+ * AdminAuthRuntimeServiceProvider uses the loaded definition. Admin Platform owns the session security policy and
+ * the host can only make that policy stricter
  */
 final class AdminAuthConfigDefinition extends AbstractConfigDefinition
 {
@@ -37,7 +37,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     private const string SESSION_STORAGE_PATH = 'sessions/admin';
 
     /**
-     * Vytvori vypnutou vychozi konfiguraci OIDC pro lokalni prihlaseni
+     * Creates a disabled default OIDC configuration for local login
      */
     public static function create(): self
     {
@@ -45,7 +45,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati stabilni klic konfigurace autentizace administrace
+     * Returns a stable authentication configuration key
      */
     public static function moduleKey(): string
     {
@@ -53,7 +53,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Odvozuje izolovanou Admin session z backendu zvoleneho host aplikaci
+     * Derives an isolated admin session from the backend selected by the host application
      */
     public function sessionConfiguration(SessionConfig $hostConfiguration): SessionConfig
     {
@@ -73,7 +73,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Sestavi overenou konfiguraci jednoho OIDC poskytovatele administrace
+     * Constructs a verified configuration for a single OIDC administrator provider
      */
     public function oidcConfiguration(AdminRoutingConfiguration $routing): OidcProviderConfiguration
     {
@@ -103,7 +103,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Sestavi hostem deklarovanou local TOTP policy administrace
+     * Constructs a locally-declared TOTP policy based on the administrator's configuration
      */
     public function mfaConfiguration(): AdminMfaConfiguration
     {
@@ -120,7 +120,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Sestavi canonical Admin policy s volitelnym hostem deklarovanym vypnutim
+     * Constructs an admin policy with an optional host, specified via a disabled setting
      */
     public function throttlingConfiguration(): AdminAuthenticationThrottleConfiguration
     {
@@ -143,7 +143,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati mapovani OIDC hodnot nebo ohlasi neplatnou konfiguraci
+     * Returns the OIDC value mapping or indicates an invalid configuration
      *
      * @return array<string,mixed>
      */
@@ -159,7 +159,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati mapovani transportni konfigurace Admin session
+     * Returns the mapping of the Admin session transport configuration
      *
      * @return array<string,mixed>
      */
@@ -175,7 +175,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati kladny Admin lifetime nepresahujici canonical absolutni maximum
+     * Returns a positive Admin lifetime that does not exceed the canonical absolute maximum
      *
      * @param array<string,mixed> $session
      */
@@ -193,7 +193,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati neprazdnou textovou hodnotu transportni konfigurace Admin session
+     * Returns a non-empty text value for the Admin session transport configuration
      *
      * @param array<string,mixed> $session
      */
@@ -211,7 +211,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati textovou hodnotu konfigurace s volitelnym vychozim textem
+     * Returns the configuration text value, optionally with a default text
      *
      * @param array<string,mixed> $values
      */
@@ -226,7 +226,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati boolean hodnotu Admin Auth konfigurace s volitelnym vychozim stavem
+     * Returns a boolean value representing the Admin Auth configuration, with an optional default state
      *
      * @param array<string,mixed> $values
      */
@@ -241,7 +241,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati zapnuti jednoho bucketu s vychozi hodnotou true
+     * Returns whether a specific bucket is enabled, with a default value of true
      *
      * @param array<string,mixed> $throttling
      */
@@ -260,7 +260,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati prazdny text jako null pro volitelnou skupinu OIDC
+     * Returns an empty string as null for an optional OIDC group
      *
      * @param array<string,mixed> $values
      */
@@ -272,7 +272,7 @@ final class AdminAuthConfigDefinition extends AbstractConfigDefinition
     }
 
     /**
-     * Vrati seznam textovych hodnot konfigurace OIDC z YAML listu nebo environmentu
+     * Returns a list of text values for the OIDC configuration from a YAML list or environment
      *
      * @param array<string,mixed> $values
      * @return list<string>

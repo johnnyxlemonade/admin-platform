@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Action\Contract;
 use Lemonade\Admin\Action\ModuleActionResult;
 
 /**
- * Umoznuje modulu provest akci nad zaznamem
+ * Allows a module to perform an action on a record
  */
 interface ModuleActionHandlerInterface
 {
     /**
-     * Provede akci a vrati jeji vysledek
+     * Executes the action and returns its result
      *
      * @param array<string, mixed> $payload
      */

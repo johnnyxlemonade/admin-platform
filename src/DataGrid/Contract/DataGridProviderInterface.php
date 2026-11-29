@@ -19,22 +19,22 @@ use Lemonade\Admin\DataGrid\DataGridResult;
 use Lemonade\Admin\DataGrid\Query\DataGridQuery;
 
 /**
- * Definuje zdroj dat pro datovou tabulku
+ * Defines the data source for the data table
  */
 interface DataGridProviderInterface
 {
     /**
-     * Vrati definici datove tabulky
+     * Returns the data table definition
      */
     public function dataGridDefinition(): DataGridDefinition;
 
     /**
-     * Vrati opravneni potrebne pro datovou tabulku
+     * Returns the permissions required for the data table
      */
     public function permission(): string;
 
     /**
-     * Provede dotaz datove tabulky
+     * Executes a data table query
      */
     public function execute(DataGridQuery $query): DataGridResult;
 }

@@ -23,7 +23,7 @@ use Lemonade\Framework\RateLimit\RateLimitResult;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Aplikuje Admin policy nad generic fixed-window rate limiterem
+ * Applies the Admin policy to a generic, fixed-window rate limiter
  */
 final readonly class AuthenticationThrottler
 {
@@ -33,12 +33,12 @@ final readonly class AuthenticationThrottler
     private const string MFA_USER_SCOPE = 'admin-auth.mfa.user';
 
     /**
-     * Uchovava jednou zjistenou dostupnost limiter tabulky pri zapnutem throttlingu
+     * Maintains the state of a table limiter that has been previously determined, when throttling is enabled
      */
     private bool $rateLimitTableExists;
 
     /**
-     * Nastavuje volitelny limiter, konfiguraci policy a canonical resolver klienta
+     * Configures an optional throttling limiter, policy configuration, and the client's canonical resolver
      */
     public function __construct(
         private ?RateLimiterInterface                    $limiter,
@@ -60,7 +60,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vraci stav IP a identity bucketu pred overenim lokalniho hesla
+     * Returns the IP address and identity bucket status before local password verification
      */
     public function loginStatus(ServerRequestInterface $request, string $identifier): RateLimitResult
     {
@@ -76,7 +76,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Zaznamena neuspesny lokalni login do IP i identity bucketu
+     * Records a failed local login attempt in both the IP and identity bucket
      */
     public function failedLogin(ServerRequestInterface $request, string $identifier): RateLimitResult
     {
@@ -92,7 +92,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Odstrani identity bucket po uspesnem lokalnim overeni hesla
+     * Removes the login identity after a successful local password verification
      */
     public function clearLoginIdentity(string $identifier): void
     {
@@ -102,7 +102,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vraci stav IP a user bucketu pred overenim MFA kodu
+     * Returns the IP address and user bucket status before MFA code verification
      */
     public function mfaStatus(ServerRequestInterface $request, int $userId): RateLimitResult
     {
@@ -118,7 +118,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Zaznamena neuspesny MFA kod do IP i user bucketu
+     * Records the failed MFA code in both the IP and user bucket
      */
     public function failedMfa(ServerRequestInterface $request, int $userId): RateLimitResult
     {
@@ -134,7 +134,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Odstrani user bucket po uspesnem dokonceni MFA challenge
+     * Removes the user's MFA bucket after a successful MFA challenge
      */
     public function clearMfaUser(int $userId): void
     {
@@ -144,7 +144,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vytvori allowed vysledek odpovidajici prazdnym bucketum pred aplikovanim migrace
+     * Creates an allowed result corresponding to empty buckets before applying the migration
      */
     private function compatibilityBypassResult(RateLimitPolicy ...$policies): RateLimitResult
     {
@@ -162,7 +162,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vrati status nebo hit pouze pro zapnute login buckety
+     * Returns the status or hit count only for enabled login buckets
      *
      * @return list<RateLimitResult>
      */
@@ -184,7 +184,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vrati status nebo hit pouze pro zapnute MFA buckety
+     * Returns the status or hit only for enabled MFA buckets
      *
      * @return list<RateLimitResult>
      */
@@ -206,7 +206,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vrati limiter dostupny pouze pri zapnutem throttlingu
+     * Returns the limiter that is only available when throttling is enabled
      */
     private function limiter(): RateLimiterInterface
     {
@@ -218,7 +218,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vytvori opaque IP bucket s bezpecnym fallbackem pro chybejici adresu
+     * Creates an opaque IP bucket with a secure fallback for missing addresses
      */
     private function loginIpKey(ServerRequestInterface $request): string
     {
@@ -226,7 +226,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vytvori opaque identity bucket se stejnou normalizaci jako local provider
+     * Creates an opaque identity bucket with the same normalization as the local provider
      */
     private function loginIdentityKey(string $identifier): string
     {
@@ -234,7 +234,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vytvori opaque IP bucket MFA challenge
+     * Creates an opaque IP bucket MFA challenge
      */
     private function mfaIpKey(ServerRequestInterface $request): string
     {
@@ -242,7 +242,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vytvori opaque user bucket MFA challenge
+     * Creates an opaque user MFA challenge bucket
      */
     private function mfaUserKey(int $userId): string
     {
@@ -250,7 +250,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Vraci canonical klientskou adresu nebo jeden sdileny fallback bucket
+     * Returns the canonical client IP address or a shared fallback bucket
      */
     private function clientIp(ServerRequestInterface $request): string
     {
@@ -258,7 +258,7 @@ final readonly class AuthenticationThrottler
     }
 
     /**
-     * Slozi jednu odpoved z nezavislych bucketu policy
+     * Constructs a single response from independent policy buckets
      *
      * @param list<RateLimitResult> $results
      */

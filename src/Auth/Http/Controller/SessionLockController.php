@@ -37,12 +37,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje status a lokalni odemknuti uzamcene Admin relace
+ * Handles the status and local unlocking of a locked admin session
  */
 final readonly class SessionLockController
 {
     /**
-     * Nastavuje zavislosti pro stav zamcene relace a jeji povolene odemknuti
+     * Sets up dependencies for the locked session state and its permitted unlocking
      */
     public function __construct(
         private AuthenticationService $authentication,
@@ -60,7 +60,7 @@ final readonly class SessionLockController
     ) {}
 
     /**
-     * Vraci stav zamcene relace a pozadovany zpusob jejiho odemknuti
+     * Returns the status of the locked session and the requested method for unlocking it
      */
     public function status(ServerRequestInterface $request): ResponseInterface
     {
@@ -76,7 +76,7 @@ final readonly class SessionLockController
     }
 
     /**
-     * Vykresli samostatnou obrazovku pro locked document request
+     * Renders a separate screen for locked document requests
      */
     public function screen(ServerRequestInterface $request): ResponseInterface
     {
@@ -97,7 +97,7 @@ final readonly class SessionLockController
     }
 
     /**
-     * Overi localni heslo pro zamcenou relaci a zachova limiter i failure audit hranice
+     * Verifies the local password for a locked session and preserves the failure audit limit
      */
     public function unlock(ServerRequestInterface $request): ResponseInterface
     {
@@ -139,7 +139,7 @@ final readonly class SessionLockController
     }
 
     /**
-     * Vrati zbyvajici dobu omezeni lokalniho odemknuti bez zmeny limiteru
+     * Returns the remaining time for the local lock expiration without modifying the lock limit
      */
     private function retryAfterSeconds(ServerRequestInterface $request): int
     {
@@ -158,7 +158,7 @@ final readonly class SessionLockController
     }
 
     /**
-     * Vrati rate-limit odpoved se shodnym casem v hlavicce i JSON kontraktu
+     * Returns a rate-limited response with a matching timestamp in both the header and the JSON contract
      */
     private function throttledResponse(int $retryAfterSeconds): ResponseInterface
     {
@@ -172,7 +172,7 @@ final readonly class SessionLockController
     }
 
     /**
-     * Presmeruje popup do OIDC reautentizace uzamcene relace
+     * Redirects the popup to the OIDC re-authentication of the locked session
      */
     public function oidcUnlock(): ResponseInterface
     {
@@ -184,7 +184,7 @@ final readonly class SessionLockController
     }
 
     /**
-     * Zapise anonymni local session unlock failure bez identifikatoru nebo hesla
+     * Records an anonymous session unlock failure without an identifier or password
      */
     private function auditFailure(string $eventCode, string $reason): void
     {

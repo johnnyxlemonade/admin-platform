@@ -41,12 +41,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Poskytuje in-memory projekci read-only source katalogu a runtime override stavu
+ * Provides an in-memory projection of the read-only source catalog and runtime override state
  */
 final readonly class TranslationsDataGrid implements DataGridProviderInterface
 {
     /**
-     * Nastavuje katalog, podporovane locale a presentation zavislosti gridu
+     * Sets the directory, supported locale, and presentation dependencies for the grid
      */
     public function __construct(
         private TranslationsCatalog $catalog,
@@ -58,7 +58,7 @@ final readonly class TranslationsDataGrid implements DataGridProviderInterface
     ) {}
 
     /**
-     * Deklaruje sloupce a minimalni filtry projekce prekladu
+     * Declares columns and minimum projection filters for the translation
      */
     public function dataGridDefinition(): DataGridDefinition
     {
@@ -94,7 +94,7 @@ final readonly class TranslationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Urci pravo potrebne pro cteni projekce prekladu
+     * Determines the necessary permission for reading the translation projection
      */
     public function permission(): string
     {
@@ -102,7 +102,7 @@ final readonly class TranslationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Filtruje, stabilne radi a strankuje zdrojovy katalog v pameti
+     * Filters, sorts, and paginates the source catalog in memory
      */
     public function execute(DataGridQuery $query): DataGridResult
     {
@@ -214,7 +214,7 @@ final readonly class TranslationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sestavuje autorizovanou hromadnou obnovu vybranych prekladu
+     * Assembles an authorized bulk import of selected translations
      *
      * @return list<DataGridBulkActionDefinition>
      */
@@ -238,7 +238,7 @@ final readonly class TranslationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Nacita lokalizovane statusy jednou pro definici nebo stranku gridu
+     * Loads localized status labels once for defining or a grid page
      *
      * @return array{default:string,overridden:string,missing:string}
      */
@@ -266,7 +266,7 @@ final readonly class TranslationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Zkracuje dlouhy text pouze pro prehledovou bunku
+     * Truncates long text only in the overview cell
      */
     private function shorten(string $value): string
     {

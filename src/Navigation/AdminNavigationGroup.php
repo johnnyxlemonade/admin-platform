@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Navigation;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Predstavuje skupinu serazenych polozek navigace
+ * Represents a group of ordered navigation items
  */
 final readonly class AdminNavigationGroup implements AdminNavigationEntryInterface
 {
     /**
-     * Nastavuje hodnoty potrebne pro zobrazeni navigace
+     * Sets the values required for displaying the navigation
      * @param list<AdminNavigationItem> $items
      */
     public function __construct(
@@ -36,7 +36,7 @@ final readonly class AdminNavigationGroup implements AdminNavigationEntryInterfa
     ) {}
 
     /**
-     * Vraci stabilni klic polozky navigace
+     * Returns a stable navigation entry key
      */
     public function key(): string
     {
@@ -44,7 +44,7 @@ final readonly class AdminNavigationGroup implements AdminNavigationEntryInterfa
     }
 
     /**
-     * Vraci poradi polozky nebo skupiny navigace
+     * Returns the order of the navigation item or group
      */
     public function order(): int
     {
@@ -52,7 +52,7 @@ final readonly class AdminNavigationGroup implements AdminNavigationEntryInterfa
     }
 
     /**
-     * Vraci kod skupiny navigace
+     * Returns the navigation group code
      */
     public function code(): string
     {
@@ -60,7 +60,7 @@ final readonly class AdminNavigationGroup implements AdminNavigationEntryInterfa
     }
 
     /**
-     * Vraci zobrazeny popisek navigace
+     * Returns the displayed navigation label
      */
     public function label(): string
     {
@@ -68,7 +68,7 @@ final readonly class AdminNavigationGroup implements AdminNavigationEntryInterfa
     }
 
     /**
-     * Vraci lokalizacni klic popisku navigace
+     * Returns the translation key for the navigation label
      */
     public function labelKey(): string
     {
@@ -76,7 +76,7 @@ final readonly class AdminNavigationGroup implements AdminNavigationEntryInterfa
     }
 
     /**
-     * Vraci ikonu pouzitou v navigaci
+     * Returns the icon used in the navigation
      */
     public function icon(): AdminIcon
     {
@@ -84,7 +84,7 @@ final readonly class AdminNavigationGroup implements AdminNavigationEntryInterfa
     }
 
     /**
-     * Vraci serazene a autorizovane polozky navigace
+     * Returns the sorted and authorized navigation items
      * @return list<AdminNavigationItem>
      */
     public function items(): array

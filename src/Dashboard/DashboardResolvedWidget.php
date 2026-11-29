@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Dashboard;
 
 /**
- * Popisuje widget pripraveny pro vykresleni na dashboardu
+ * Describes a widget ready for rendering on the dashboard
  */
 final readonly class DashboardResolvedWidget
 {
     /**
-     * Vytvori widget s prirazenim, poradi a velikosti
+     * Creates a widget with assigned, sort order, and size
      */
     public function __construct(
         private DashboardWidgetRegistration $registration,
@@ -29,7 +29,7 @@ final readonly class DashboardResolvedWidget
     ) {}
 
     /**
-     * Vrati registraci widgetu
+     * Returns the registration of widgets
      */
     public function registration(): DashboardWidgetRegistration
     {
@@ -37,7 +37,7 @@ final readonly class DashboardResolvedWidget
     }
 
     /**
-     * Vrati pozici widgetu v rozlozeni
+     * Returns the position of widgets in the layout
      */
     public function position(): int
     {
@@ -45,7 +45,7 @@ final readonly class DashboardResolvedWidget
     }
 
     /**
-     * Vrati velikost widgetu v rozlozeni
+     * Returns the size of the widgets in the layout
      */
     public function size(): DashboardWidgetSize
     {

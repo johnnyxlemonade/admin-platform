@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Cms\Content;
 
 /**
- * Deklaruje vyctovy filtr nad mapovanou domenovou vlastnosti
+ * Declares a filter over a mapped domain property
  */
 final readonly class CmsDataGridFilter
 {
     /**
-     * Nastavuje klic vlastnosti a povolene hodnoty filtru
+     * Sets the property key and allowed values for the filter
      *
      * @param list<string> $values
      */

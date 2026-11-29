@@ -17,12 +17,12 @@ namespace Lemonade\Admin\DataGrid;
 use InvalidArgumentException;
 
 /**
- * Popisuje umisteni radku v hierarchickem DataGridu
+ * Describes the position of a row within a hierarchical DataGrid
  */
 final readonly class DataGridTreeRowDefinition
 {
     /**
-     * Nastavuje volitelneho primeho rodice radku
+     * Sets the optional direct parent row
      */
     public function __construct(private ?int $parentId)
     {
@@ -32,7 +32,7 @@ final readonly class DataGridTreeRowDefinition
     }
 
     /**
-     * Vrati identifikator primeho rodice nebo null pro koren
+     * Returns the identifier of the direct parent or null for the root
      */
     public function parentId(): ?int
     {

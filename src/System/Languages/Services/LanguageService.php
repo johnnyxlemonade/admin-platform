@@ -26,12 +26,12 @@ use Lemonade\Framework\Database\Exception\DatabaseException;
 use RuntimeException;
 
 /**
- * Ridi mutace jazyku, audit a kontrolu enabled default invariant
+ * Manages language variations, audit, and default invariant checks
  */
 final readonly class LanguageService
 {
     /**
-     * Nastavuje persistenci, auditni transakce a overeni lokalniho aktora
+     * Configures persistence, audit transactions, and local actor verification
      */
     public function __construct(
         private LanguageModel $languages,
@@ -40,7 +40,7 @@ final readonly class LanguageService
     ) {}
 
     /**
-     * Nacita jazyk podle interniho identifikatoru nebo oznamuje jeho nedostupnost
+     * Loads the language based on the internal identifier or indicates its unavailability
      */
     public function detail(int $id): LanguageRecord
     {
@@ -53,7 +53,7 @@ final readonly class LanguageService
     }
 
     /**
-     * Vytvari jazyk s jedinecnym business klicem code a overuje default invariant
+     * Creates a language with a unique business key and verifies the default invariant
      */
     public function create(string $code, string $name, bool $enabled, int $sortOrder): int
     {
@@ -81,7 +81,7 @@ final readonly class LanguageService
     }
 
     /**
-     * Uklada pouze jmeno a poradi bez zmeny code nebo stavu
+     * Stores only the name and sort order, without modifying the code or status
      */
     public function update(int $id, string $name, int $sortOrder): void
     {
@@ -113,7 +113,7 @@ final readonly class LanguageService
     }
 
     /**
-     * Meni stav jazyka a odmita deaktivaci vychoziho zaznamu
+     * Changes the language state and prevents the deactivation of default records
      */
     public function setEnabled(int $id, bool $enabled): void
     {
@@ -140,7 +140,7 @@ final readonly class LanguageService
     }
 
     /**
-     * Nastavuje enabled jazyk jako jediny vychozi zaznam
+     * Sets the enabled language as the single default record
      */
     public function setDefault(int $id): void
     {
@@ -167,7 +167,7 @@ final readonly class LanguageService
     }
 
     /**
-     * Kontroluje, ze po mutaci existuje prave jeden enabled vychozi jazyk
+     * Checks that exactly one enabled default language exists after a mutation
      */
     private function assertEnabledDefaultExists(): void
     {
@@ -177,7 +177,7 @@ final readonly class LanguageService
     }
 
     /**
-     * Vyzaduje lokalniho uzivatele pro auditovanou mutaci
+     * Requires a local user for the audited version
      */
     private function actor(): AuthenticatedUser
     {

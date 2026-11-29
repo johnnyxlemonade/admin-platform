@@ -18,12 +18,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\DataGrid\Action\DataGridBulkActionDefinition;
 
 /**
- * Nastavuje sloupce, filtry a vychozi chovani datove tabulky
+ * Configures columns, filters, and default behavior for the data table
  */
 final readonly class DataGridDefinition
 {
     /**
-     * Vytvori definici gridu s jeho zobrazenim a pravidly dotazu
+     * Creates a grid definition with its display and query rules
      *
      * @param list<DataGridColumnDefinition> $columns
      * @param list<DataGridFilterDefinition> $filters
@@ -73,7 +73,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati identifikator gridu
+     * Returns the grid identifier
      */
     public function id(): string
     {
@@ -81,7 +81,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati sloupce gridu
+     * Returns the grid columns
      *
      * @return list<DataGridColumnDefinition>
      */
@@ -91,7 +91,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Urci zda grid podporuje hledani
+     * Determines whether the grid supports searching
      */
     public function searchEnabled(): bool
     {
@@ -99,7 +99,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati filtry gridu
+     * Returns the grid filters
      *
      * @return list<DataGridFilterDefinition>
      */
@@ -109,7 +109,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati filtr podle klice pokud existuje
+     * Returns the filter based on the key if it exists
      */
     public function filter(string $key): ?DataGridFilterDefinition
     {
@@ -123,7 +123,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati povolene klice razeni
+     * Returns the allowed sort keys
      *
      * @return list<string>
      */
@@ -139,7 +139,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati vychozi klic razeni
+     * Returns the default sort key
      */
     public function defaultSortKey(): ?string
     {
@@ -147,7 +147,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati vychozi smer razeni
+     * Returns the default sort direction
      */
     public function defaultSortDirection(): string
     {
@@ -155,7 +155,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati vychozi velikost stranky
+     * Returns the default page size
      */
     public function defaultPageSize(): int
     {
@@ -163,7 +163,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati maximalni velikost stranky
+     * Returns the maximum page size
      */
     public function maximumPageSize(): int
     {
@@ -171,7 +171,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati vychozi pohled gridu
+     * Returns the default view for the grid
      */
     public function defaultView(): string
     {
@@ -179,7 +179,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Urci zda grid zobrazuje pohled vsech zaznamu
+     * Determines whether the grid displays all records
      */
     public function showAllView(): bool
     {
@@ -187,7 +187,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati filtr, jehoz hodnoty se zobrazuji jako canonical DataGrid views
+     * Returns a filter whose values are displayed as canonical DataGrid views
      */
     public function viewFilter(): ?DataGridFilterDefinition
     {
@@ -195,7 +195,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati hromadne akce povolene pro grid
+     * Returns the bulk actions enabled for the grid
      *
      * @return list<DataGridBulkActionDefinition>
      */
@@ -205,7 +205,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Urci zda grid vykresli vyber radku
+     * Determines whether the grid displays row selection
      */
     public function selectionEnabled(): bool
     {
@@ -213,7 +213,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Vrati sloupec zobrazujici hierarchii nebo null pro plochy grid
+     * Returns a column displaying the hierarchy or null for the grid areas
      */
     public function treeColumnKey(): ?string
     {
@@ -221,7 +221,7 @@ final readonly class DataGridDefinition
     }
 
     /**
-     * Urci zda grid deli vysledky na samostatne stranky
+     * Determines whether the grid divides the results into separate pages
      */
     public function paginationEnabled(): bool
     {

@@ -18,12 +18,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\Editor\AdminEditor\AdminEditorBlock;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class SectionBlock implements AdminEditorBlock
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param list<AdminEditorBlock> $blocks
      */
     public function __construct(
@@ -45,7 +45,7 @@ final readonly class SectionBlock implements AdminEditorBlock
     }
 
     /**
-     * Zpracovava hodnotu id v konfiguraci editoru
+     * Processes the value of 'id' in the editor configuration
      */
     public function id(): string
     {
@@ -53,7 +53,7 @@ final readonly class SectionBlock implements AdminEditorBlock
     }
 
     /**
-     * Zpracovava hodnotu blocks v konfiguraci editoru
+     * Processes the `blocks` value in the editor configuration
      * @return list<AdminEditorBlock>
      */
     public function blocks(): array
@@ -62,7 +62,7 @@ final readonly class SectionBlock implements AdminEditorBlock
     }
 
     /**
-     * Zpracovava hodnotu title v konfiguraci editoru
+     * Processes the value of the title in the editor configuration
      */
     public function title(): ?string
     {
@@ -70,7 +70,7 @@ final readonly class SectionBlock implements AdminEditorBlock
     }
 
     /**
-     * Zpracovava hodnotu titlekey v konfiguraci editoru
+     * Handles the value of the titleKey in the editor configuration
      */
     public function titleKey(): ?string
     {
@@ -78,7 +78,7 @@ final readonly class SectionBlock implements AdminEditorBlock
     }
 
     /**
-     * Zpracovava hodnotu description v konfiguraci editoru
+     * Processes the value of the description in the editor configuration
      */
     public function description(): ?string
     {
@@ -86,7 +86,7 @@ final readonly class SectionBlock implements AdminEditorBlock
     }
 
     /**
-     * Zpracovava hodnotu descriptionkey v konfiguraci editoru
+     * Handles the descriptionKey value in the editor configuration
      */
     public function descriptionKey(): ?string
     {

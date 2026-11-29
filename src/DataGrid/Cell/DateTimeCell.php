@@ -15,17 +15,17 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid\Cell;
 
 /**
- * Zobrazuje datum a cas v bunce
+ * Displays the date and time in the cell
  */
 final readonly class DateTimeCell implements DataGridCell
 {
     /**
-     * Vytvori datumovou hodnotu bunky
+     * Creates a date cell value
      */
     public function __construct(private string $value) {}
 
     /**
-     * Vrati datumovou hodnotu bunky
+     * Returns the date value of the cell
      */
     public function value(): string
     {

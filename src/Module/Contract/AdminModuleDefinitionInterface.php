@@ -19,29 +19,29 @@ use Lemonade\Admin\Authorization\PermissionDefinition;
 use Lemonade\Admin\Module\AdminModuleMetadata;
 
 /**
- * Urcuje kontrakt pro administracni modul
+ * Defines the contract for an administrative module
  */
 interface AdminModuleDefinitionInterface
 {
     /**
-     * Vraci stabilni kod administracniho modulu
+     * Returns a stable code for the administrative module
      */
     public function code(): string;
 
     /**
-     * Vraci navigacni a routovaci metadata modulu
+     * Returns navigation and routing metadata for the module
      */
     public function adminMetadata(): AdminModuleMetadata;
 
     /**
-     * Vraci prava deklarovana modulem
+     * Returns the permissions defined by the module
      *
      * @return list<PermissionDefinition>
      */
     public function permissionDefinitions(): array;
 
     /**
-     * Vraci auditni udalosti vlastnene modulem
+     * Returns the audit events owned by the module
      *
      * @return list<AuditEventDefinition>
      */

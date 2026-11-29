@@ -18,12 +18,12 @@ use Lemonade\Framework\Routing\Router;
 use Lemonade\Framework\Routing\RouteRegistrarInterface;
 
 /**
- * Aplikuje host base path na vsechny relativni Admin routy
+ * Applies the host base path to all relative Admin routes
  */
 final readonly class AdminRoutePrefixRegistrar implements RouteRegistrarInterface
 {
     /**
-     * Nastavuje konfiguraci host cesty a registry Admin rout
+     * Sets the configuration for the admin route and the Admin route registry
      */
     public function __construct(
         private AdminRoutingConfiguration $routing,
@@ -31,7 +31,7 @@ final readonly class AdminRoutePrefixRegistrar implements RouteRegistrarInterfac
     ) {}
 
     /**
-     * Vrati stabilni identifikator globalniho Admin transportu
+     * Returns a stable identifier for the global Admin transport
      */
     public function id(): string
     {
@@ -39,7 +39,7 @@ final readonly class AdminRoutePrefixRegistrar implements RouteRegistrarInterfac
     }
 
     /**
-     * Vrati prioritu pred public catch-all routami
+     * Returns the priority before public catch-all routes
      */
     public function priority(): int
     {
@@ -47,7 +47,7 @@ final readonly class AdminRoutePrefixRegistrar implements RouteRegistrarInterfac
     }
 
     /**
-     * Registruje vsechny Admin capability pod host base path
+     * Registers all Admin capabilities under the base path
      */
     public function registerRoutes(Router $router): void
     {

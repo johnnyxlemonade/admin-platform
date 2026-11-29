@@ -20,12 +20,12 @@ use Lemonade\Framework\Session\Config\SessionConfigDefinition;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje deklarativni host konfiguraci OIDC administrace
+ * Verifies the declarative host configuration for OIDC administration
  */
 final class AdminAuthConfigDefinitionTest extends TestCase
 {
     /**
-     * Overuje canonical Admin transport oddeleny od host session
+     * Verifies the canonical Admin transport, separate from the host session
      */
     public function testSessionConfigurationUsesCanonicalAdminIdentityAndMaximumLifetime(): void
     {
@@ -51,7 +51,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje volitelne zprisneni Admin session host aplikaci
+     * Verifies an optional stricter configuration for the Admin session host application
      */
     public function testSessionConfigurationAcceptsAHostOverrideBelowTheMaximum(): void
     {
@@ -72,7 +72,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje odmitnuti Admin session delsi nez absolutni limit identity
+     * Verifies that the administrator session lifetime is rejected if it exceeds the absolute limit
      */
     public function testSessionConfigurationRejectsLifetimeAboveTheMaximum(): void
     {
@@ -85,7 +85,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje, ze vypnuty throttling nevyzaduje limiter policy
+     * Verifies that disabled throttling does not require a throttling policy
      */
     public function testDisabledThrottlingDoesNotRequireBucketPolicies(): void
     {
@@ -97,7 +97,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje canonical policy bez hostem deklarovanych limiter cisel
+     * Verifies the canonical policy without host-declared limits
      */
     public function testThrottlingDefaultsToEnabled(): void
     {
@@ -115,7 +115,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje vypnutou konfiguraci bez bezpecnostnich udaju
+     * Verifies a disabled configuration without security credentials
      */
     public function testDisabledConfigurationBootsWithoutCredentials(): void
     {
@@ -126,7 +126,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje defaultni callback a logout URL z host base URL
+     * Verifies the default callback and logout URL from the host base URL
      */
     public function testEnabledConfigurationBuildsDefaultAdminUrls(): void
     {
@@ -142,7 +142,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje explicitni callback a logout URL bez odvozovani z base URL
+     * Verifies the explicit callback and logout URL, without deriving them from the base URL
      */
     public function testEnabledConfigurationKeepsExplicitUrls(): void
     {
@@ -157,7 +157,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje zachovani group a listovych OIDC hodnot z host konfigurace
+     * Verifies that group and list OIDC values are preserved from the host configuration
      */
     public function testConfigurationKeepsGroupListAndDefaultRoleValues(): void
     {
@@ -177,7 +177,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje fail-fast pri chybejici base URL potrebne pro defaultni URI
+     * Verifies a fail-fast behavior when the required base URL is missing for the default URI
      */
     public function testEnabledConfigurationRejectsMissingBaseUrlForDerivedUrls(): void
     {
@@ -188,7 +188,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Vytvori typed definici s OIDC hodnotami pro konkretni test
+     * Creates a typed definition with OIDC values for a specific test
      *
      * @param array<string,mixed> $oidc
      */
@@ -198,7 +198,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Vrati minimalni bezpecnostni hodnoty zapnuteho OIDC providera
+     * Returns the minimum security values for an enabled OIDC provider
      *
      * @return array<string,mixed>
      */
@@ -219,7 +219,7 @@ final class AdminAuthConfigDefinitionTest extends TestCase
     }
 
     /**
-     * Vrati nestandardni admin cestu pro kontrolu odvozenych URL
+     * Returns a non-standard admin path for checking derived URLs
      */
     private function routing(): AdminRoutingConfiguration
     {

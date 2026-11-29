@@ -33,7 +33,7 @@ use Lemonade\Framework\Routing\UrlGenerator;
 use LogicException;
 
 /**
- * Sklada indexovou stranku DataGridu systemovych jazyku
+ * Generates the index page for the system languages data grid
  */
 final readonly class LanguagesModulePageProvider implements ModuleIndexPageProviderInterface, ModuleModalEditorPageProviderInterface
 {
@@ -51,7 +51,7 @@ final readonly class LanguagesModulePageProvider implements ModuleIndexPageProvi
     }
 
     /**
-     * Pridava create akci jen pro aktera s prislusnym opravnenim
+     * Adds the "create" action only for users with the appropriate permission
      */
     public function index(string $locale): ModulePage
     {
@@ -84,7 +84,7 @@ final readonly class LanguagesModulePageProvider implements ModuleIndexPageProvi
     }
 
     /**
-     * Sklada modalni create editor z vychoziho draftu jazyka
+     * Creates a modal editor from the default language draft
      */
     public function modalCreate(EditorLoaded $editor, string $locale): ModulePage
     {
@@ -104,7 +104,7 @@ final readonly class LanguagesModulePageProvider implements ModuleIndexPageProvi
     }
 
     /**
-     * Sklada modalni edit editor z nacteneho zaznamu jazyka
+     * Assembles the modal editor from the loaded language records
      */
     public function modalEdit(EditorLoaded $editor, string $locale): ModulePage
     {
@@ -124,7 +124,7 @@ final readonly class LanguagesModulePageProvider implements ModuleIndexPageProvi
     }
 
     /**
-     * Sklada presentation data modalniho editoru jazyku
+     * Assembles the presentation data for the language editor modal
      *
      * @param array<string, mixed> $values
      */
@@ -152,7 +152,7 @@ final readonly class LanguagesModulePageProvider implements ModuleIndexPageProvi
     }
 
     /**
-     * Prevadi read model na hodnoty ocekavane modalnim editorem
+     * Converts the read model to the values expected by the modal editor
      *
      * @return array{id:int,code:string,name:string,enabled:int,is_default:int,sort_order:int}
      */

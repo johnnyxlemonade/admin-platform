@@ -18,12 +18,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\Editor\AdminEditor\AdminEditorBlock;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class AdminEditorTab
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param list<AdminEditorBlock> $blocks
      */
     public function __construct(
@@ -45,7 +45,7 @@ final readonly class AdminEditorTab
     }
 
     /**
-     * Zpracovava hodnotu id v konfiguraci editoru
+     * Processes the value of 'id' in the editor configuration
      */
     public function id(): string
     {
@@ -53,7 +53,7 @@ final readonly class AdminEditorTab
     }
 
     /**
-     * Zpracovava hodnotu label v konfiguraci editoru
+     * Processes the value of the label in the editor configuration
      */
     public function label(): string
     {
@@ -61,7 +61,7 @@ final readonly class AdminEditorTab
     }
 
     /**
-     * Zpracovava hodnotu labelkey v konfiguraci editoru
+     * Handles the value of the labelKey in the editor configuration
      */
     public function labelKey(): ?string
     {
@@ -69,7 +69,7 @@ final readonly class AdminEditorTab
     }
 
     /**
-     * Zpracovava hodnotu blocks v konfiguraci editoru
+     * Processes the `blocks` value in the editor configuration
      * @return list<AdminEditorBlock>
      */
     public function blocks(): array
@@ -78,7 +78,7 @@ final readonly class AdminEditorTab
     }
 
     /**
-     * Zpracovava hodnotu default v konfiguraci editoru
+     * Processes the default value in the editor configuration
      */
     public function default(): bool
     {
@@ -86,7 +86,7 @@ final readonly class AdminEditorTab
     }
 
     /**
-     * Zpracovava hodnotu badge v konfiguraci editoru
+     * Processes the badge value in the editor configuration
      */
     public function badge(): ?string
     {

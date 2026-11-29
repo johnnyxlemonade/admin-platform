@@ -24,12 +24,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje klasifikaci MIME a ulozeny kontrakt Media filtru
+ * Verifies MIME classification and stored media filter contract
  */
 final class MediaCategoryTest extends TestCase
 {
     /**
-     * Overi klasifikaci nezavisle na technickem kindu, usage a upload profilu
+     * Verifies classification independent of the technical type, usage, and upload profile
      */
     #[DataProvider('fileMetadata')]
     public function testClassifiesStoredFileMetadata(string $mimeType, MediaCategory $expected): void
@@ -38,7 +38,7 @@ final class MediaCategoryTest extends TestCase
     }
 
     /**
-     * Overi ze filtr pouziva ulozenou kategorii bez SQL klasifikace MIME
+     * Verifies that the filter uses a stored category without relying on MIME type classification via SQL
      */
     public function testManagementFilterUsesStoredMediaCategory(): void
     {
@@ -70,7 +70,7 @@ final class MediaCategoryTest extends TestCase
     }
 
     /**
-     * Vrati canonical metadata pro podporovane i hostem rozsirene media kategorie
+     * Returns the canonical metadata for both supported and host-extended media category
      *
      * @return iterable<string, array{string, MediaCategory}>
      */
@@ -96,7 +96,7 @@ final class MediaCategoryTest extends TestCase
     }
 
     /**
-     * Vrati prazdny database vysledek pro DB-free query contract test
+     * Returns an empty database result for the DB-free query contract test
      */
     private function databaseResult(): DatabaseResultInterface
     {

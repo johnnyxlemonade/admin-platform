@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Languages;
 
 /**
- * Poskytuje staticka metadata canonicalnich ISO 639-1 jazykovych presetu
+ * Provides static metadata for canonical ISO 639-1 language presets
  */
 final readonly class LanguagePresetCatalog
 {
     /**
-     * Vraci vsechny canonicalni jazykove presety serazene podle ISO kodu
+     * Returns all canonical language presets, sorted by ISO code
      *
      * @return list<LanguagePreset>
      */
@@ -215,7 +215,7 @@ final readonly class LanguagePresetCatalog
     }
 
     /**
-     * Vytvari popisky pro vyber presetu v editoru
+     * Creates labels for selecting a preset in the editor
      *
      * @return array<string, string>
      */
@@ -231,7 +231,7 @@ final readonly class LanguagePresetCatalog
     }
 
     /**
-     * Vytvari hodnoty, kterymi editor predvyplni vybrany preset
+     * Creates values that the editor uses to pre-populate the selected preset
      *
      * @return array<string, array{name:string}>
      */

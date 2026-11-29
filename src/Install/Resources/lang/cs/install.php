@@ -119,6 +119,7 @@ return [
         'credentials' => 'Údaje účtu systémového správce jsou povinné.',
         'step_order' => 'Instalační kroky musí proběhnout v daném pořadí.',
         'step_invalid' => 'Instalační krok není platný.',
+        'already_installed' => 'Instalace je již dokončena.',
         'operation_failed' => 'Operace selhala bez bližší diagnostiky.',
     ],
 

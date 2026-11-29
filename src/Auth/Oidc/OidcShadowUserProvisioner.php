@@ -18,17 +18,17 @@ use Lemonade\Admin\Auth\LocalAuthenticationProvider;
 use Lemonade\Admin\Identity\ExternalIdentityRepository;
 
 /**
- * Propojuje overenou OIDC identitu s lokalnim shadow uctem
+ * Connects a verified OIDC identity with a local shadow account
  */
 final readonly class OidcShadowUserProvisioner
 {
     /**
-     * Vytvari provisioner canonical OIDC identit
+     * Creates a canonical OIDC identity provisioner
      */
     public function __construct(private readonly ExternalIdentityRepository $identities) {}
 
     /**
-     * Vraci existujici nebo nove provisionovany lokalni ucet
+     * Returns an existing or new provisioned local account
      */
     public function localUserId(VerifiedExternalIdentity $identity, ?string $defaultRole = null): int
     {
@@ -82,7 +82,7 @@ final readonly class OidcShadowUserProvisioner
     }
 
     /**
-     * Overi existujici vazbu identity bez provisioningu nebo profilove mutace
+     * Verifies the existing identity association without provisioning or profile modification
      */
     public function linkedLocalUserId(VerifiedExternalIdentity $identity): ?int
     {
@@ -96,7 +96,7 @@ final readonly class OidcShadowUserProvisioner
     }
 
     /**
-     * Odmita inactive nebo smazany linked ucet
+     * Rejects inactive or deleted linked accounts
      */
     private function assertAvailable(int $userId): void
     {
@@ -107,7 +107,7 @@ final readonly class OidcShadowUserProvisioner
     }
 
     /**
-     * Synchronizuje bezpecne profilove hodnoty linked uctu
+     * Synchronizes secure profile values for the linked account
      */
     private function syncExistingProfile(int $userId, VerifiedExternalIdentity $identity): void
     {
@@ -122,7 +122,7 @@ final readonly class OidcShadowUserProvisioner
     }
 
     /**
-     * Prirazuje nakonfigurovanou roli pouze uzivateli bez assignmentu
+     * Assigns a configured role only to users without an assigned role
      */
     private function assignDefaultRole(int $userId, ?string $defaultRole): void
     {
@@ -138,7 +138,7 @@ final readonly class OidcShadowUserProvisioner
     }
 
     /**
-     * Vraci normalizovany overeny e-mail nebo null
+     * Returns the normalized and verified email address, or null if none exists
      */
     private function email(VerifiedExternalIdentity $identity): ?string
     {

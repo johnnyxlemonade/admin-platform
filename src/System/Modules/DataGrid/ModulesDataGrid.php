@@ -26,12 +26,12 @@ use Lemonade\Admin\Modules\Catalog\ModuleCatalog;
 use Lemonade\Framework\Localization\TranslatorInterface;
 
 /**
- * Promita Composer katalog do read-only prehledu modulu
+ * Displays the Composer catalog in a read-only view within the module
  */
 final readonly class ModulesDataGrid implements DataGridProviderInterface
 {
     /**
-     * Nastavuje Composer katalog a lokalizaci nazvu modulu
+     * Sets the Composer directory and the module name localization
      */
     public function __construct(
         private ModuleCatalog $modules,
@@ -39,7 +39,7 @@ final readonly class ModulesDataGrid implements DataGridProviderInterface
     ) {}
 
     /**
-     * Urci pravo vyzadovane shared DataGrid transportem
+     * Determines the required permission for shared DataGrid transport
      */
     public function permission(): string
     {
@@ -47,7 +47,7 @@ final readonly class ModulesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Deklaruje sloupce read-only prehledu Composer modulu
+     * Declares the columns for the read-only Composer module overview
      */
     public function dataGridDefinition(): DataGridDefinition
     {
@@ -87,7 +87,7 @@ final readonly class ModulesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Filtruje, radi a strankuje moduly dostupne v Composer instalaci
+     * Filters, lists, and paginates modules available in the Composer installation
      */
     public function execute(DataGridQuery $query): DataGridResult
     {
@@ -109,7 +109,7 @@ final readonly class ModulesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Vyhleda text v nazvu, kodu, verzi, popisu nebo nazvu balicku
+     * Searches for text in the name, code, version, description, or package name
      */
     private function matches(AvailableModule $module, string $search): bool
     {
@@ -128,7 +128,7 @@ final readonly class ModulesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Radi podle zvolene hodnoty a kodu jako stabilniho tie-breakeru
+     * Sorts based on the specified value and code as a stable tie-breaker
      */
     private function compare(AvailableModule $left, AvailableModule $right, DataGridQuery $query): int
     {
@@ -149,7 +149,7 @@ final readonly class ModulesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada read-only radek bez lifecycle akci
+     * Creates a read-only row without lifecycle actions
      */
     private function row(AvailableModule $module): DataGridRowDefinition
     {
@@ -165,7 +165,7 @@ final readonly class ModulesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Lokalizuje nazev deklarovany manifestem
+     * Localizes the name declared in the manifest
      */
     private function label(AvailableModule $module): string
     {

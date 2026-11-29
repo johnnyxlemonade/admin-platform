@@ -19,12 +19,12 @@ use League\OAuth2\Client\Provider\GenericProvider;
 use Lemonade\Admin\Auth\Oidc\Contract\OpenIdConnectClientInterface;
 
 /**
- * Zpracovava overenou identitu uzivatele
+ * Handles the authenticated user identity
  */
 final readonly class LeagueOpenIdConnectClient implements OpenIdConnectClientInterface
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     public function __construct(
         private OidcMetadataDiscovery $discovery,
@@ -33,7 +33,7 @@ final readonly class LeagueOpenIdConnectClient implements OpenIdConnectClientInt
     ) {}
 
     /**
-     * Nacita metadata OIDC poskytovatele
+     * Loads OIDC provider metadata
      */
     public function discover(OidcProviderConfiguration $configuration): OidcProviderMetadata
     {
@@ -41,7 +41,7 @@ final readonly class LeagueOpenIdConnectClient implements OpenIdConnectClientInt
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu createauthorizationrequest pro overeni identity
+     * Returns or processes the value of createAuthorizationRequest for identity verification
      */
     public function createAuthorizationRequest(OidcProviderConfiguration $configuration, OidcProviderMetadata $metadata, string $state, string $nonce, string $codeVerifier, bool $forceReauthentication = false): string
     {
@@ -70,7 +70,7 @@ final readonly class LeagueOpenIdConnectClient implements OpenIdConnectClientInt
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu exchangeandverify pro overeni identity
+     * Returns or processes the exchangeandverify value for identity verification
      */
     public function exchangeAndVerify(OidcProviderConfiguration $configuration, OidcProviderMetadata $metadata, OidcAuthorizationCallback $callback, string $expectedNonce, string $codeVerifier): OidcVerifiedLogin
     {
@@ -114,7 +114,7 @@ final readonly class LeagueOpenIdConnectClient implements OpenIdConnectClientInt
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu codechallenge pro overeni identity
+     * Returns or processes the codeChallenge value for identity verification
      */
     public static function codeChallenge(string $codeVerifier): string
     {

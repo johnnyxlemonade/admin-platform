@@ -23,7 +23,7 @@ use Lemonade\Admin\Module\AdminNavigationGroup;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Deklaruje navigaci a management prava nad sdilenym module runtime
+ * Declares navigation and management of permissions for shared module runtime
  */
 final readonly class ModulesModuleDefinition implements AdminModuleDefinitionInterface
 {
@@ -47,7 +47,7 @@ final readonly class ModulesModuleDefinition implements AdminModuleDefinitionInt
     }
 
     /**
-     * Deklaruje pravo pro zobrazeni Composer prehledu
+     * Declares the right to view the Composer overview
      *
      * @return list<PermissionDefinition>
      */

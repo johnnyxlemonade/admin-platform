@@ -19,14 +19,14 @@ use Lemonade\Framework\Cache\CacheManager;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Registruje jazyky dostupne v aplikaci
+ * Registers the languages available in the application
  */
 final readonly class LanguageRegistry
 {
     private const string PUBLIC_LOCALE_SNAPSHOT_CACHE_KEY = 'admin.public-locale-snapshot.v1';
 
     /**
-     * Nastavuje persistence jazyku a sdilenou persistentni cache public snapshotu
+     * Configures language persistence and shared persistent cache for snapshot public snapshots
      */
     public function __construct(
         private Database $database,
@@ -34,7 +34,7 @@ final readonly class LanguageRegistry
     ) {}
 
     /**
-     * Vrati atomicky cached stav jazyku pro public CMS runtime
+     * Returns the atomic cached state of languages for the public CMS runtime
      */
     public function publicLocaleSnapshot(): PublicLocaleSnapshot
     {
@@ -50,7 +50,7 @@ final readonly class LanguageRegistry
     }
 
     /**
-     * Odstrani persistentni public snapshot po uspesne mutaci jazyku
+     * Removes the persistent public snapshot after successful language mutations
      */
     public function forgetPublicLocaleSnapshot(): void
     {

@@ -19,7 +19,7 @@ use Lemonade\Framework\Database\Database;
 use RuntimeException;
 
 /**
- * Vyhodnocuje efektivni opravneni roli a uzivatelu vcetne jejich vyjimek
+ * Evaluates effective permissions for roles and users, including their exceptions
  */
 final class AuthorizationService implements AuthorizationResolverInterface
 {
@@ -48,7 +48,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     private ?array $allPermissions = null;
 
     /**
-     * Nastavuje zdroj aktualni identity a autorizacni uloziste
+     * Sets the source of the current identity and the authorization storage
      */
     public function __construct(
         private readonly CurrentPrincipalProviderInterface $currentUser,
@@ -56,7 +56,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     ) {}
 
     /**
-     * Overi opravneni aktualne prihlaseneho uzivatele
+     * Verifies the permissions of the currently logged-in user
      */
     public function currentUserCan(string $permission): bool
     {
@@ -66,7 +66,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Poskytuje zkracenou kontrolu opravneni aktualniho uzivatele
+     * Provides a quick check of the current user's permissions
      */
     public function hasPermission(string $permission): bool
     {
@@ -74,7 +74,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Odmitne pokracovani bez opravneni aktualniho uzivatele
+     * Rejects further processing without the current user's permission
      */
     public function requirePermission(string $permission): void
     {
@@ -84,7 +84,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Overi opravneni konkretniho uzivatele vcetne superadmin bypassu
+     * Verifies the permissions of a specific user, including bypassing the superadmin role
      */
     public function can(AuthenticatedUser $user, string $permission): bool
     {
@@ -96,7 +96,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Overi, zda ma uzivatel aktivni superadmin roli
+     * Verifies whether the user has an active superadmin role
      */
     public function isSuperAdmin(AuthenticatedUser $user): bool
     {
@@ -107,7 +107,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Overi, zda ma uzivatel aktivni root roli
+     * Verifies whether the user has an active root role
      */
     public function isRoot(AuthenticatedUser $user): bool
     {
@@ -118,7 +118,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Overi, zda je aktivni role oznacena jako superadmin
+     * Verifies if the active role is marked as superadmin
      */
     public function isSuperAdminRole(int $roleId): bool
     {
@@ -126,7 +126,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Overi aktualne prirazeni aktivni role uzivateli
+     * Verifies the current assignment of an active user role
      */
     public function hasAssignedRole(AuthenticatedUser $user, int $roleId): bool
     {
@@ -137,7 +137,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Overi existenci aktivni role
+     * Verifies the existence of an active role
      */
     public function roleExists(int $roleId): bool
     {
@@ -145,7 +145,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Overi, zda vsechny zadane kody existuji v canonical permission katalogu
+     * Verifies whether all specified codes exist in the canonical permission catalog
      *
      * @param list<string> $permissionCodes
      */
@@ -163,7 +163,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vraci efektivni kody opravneni uzivatele
+     * Returns the effective permissions for a user
      *
      * @return list<string>
      */
@@ -173,7 +173,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vypocita zamcena efektivni opravneni pri hypoteticke zmene jedne prirazene role
+     * Calculates the effective permissions based on a hypothetical change to one assigned role
      *
      * @param list<string> $rolePermissionCodes
      * @return list<string>
@@ -206,7 +206,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vraci efektivni kody opravneni aktivni role
+     * Returns the effective permission codes for the active role
      *
      * @return list<string>
      */
@@ -216,7 +216,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vraci permission kody seskupene podle aktivnich roli
+     * Returns permission codes grouped by active roles
      *
      * @param list<int> $roleIds
      * @return array<int, list<string>>
@@ -244,7 +244,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vraci efektivni permission metadata uzivatele vcetne overrides
+     * Returns the effective permission details for the user, including any overrides
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */
@@ -256,7 +256,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vraci efektivni permission metadata aktivni role
+     * Returns the effective permission metadata for the active role
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */
@@ -279,7 +279,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vraci efektivni permission metadata konkretni role pro konkretniho uzivatele
+     * Returns the effective permission metadata for a specific role and user
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */
@@ -296,7 +296,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vraci aktualni allow a deny overrides uzivatele
+     * Returns the current allow and deny overrides for the user
      *
      * @return array<string,string>
      */
@@ -314,7 +314,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vraci complete permission katalog pro presentation vrstvy
+     * Returns the complete permission catalog for the presentation layer
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */
@@ -324,7 +324,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Overi own nebo any variantu akce podle vlastnictvi zaznamu
+     * Verifies whether the user owns the record or any variant of the action based on record ownership
      */
     public function canOwnOrAny(string $action, int $ownerId): bool
     {
@@ -338,7 +338,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vraci identifikator aktualniho uzivatele, je-li prihlasen
+     * Returns the ID of the currently logged-in user
      */
     public function currentUserId(): ?int
     {
@@ -346,7 +346,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Overi globalni nebo vlastnicke opravneni nad znamym vlastnikem entity
+     * Verifies global or owner-specific permissions for a known entity owner
      */
     public function canForOwner(string $globalPermission, string $ownPermission, ?int $ownerId): bool
     {
@@ -363,7 +363,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Nacte a uklada do request cache complete permission katalog
+     * Loads and stores the complete permission catalog in the request cache
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */
@@ -379,7 +379,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Nacte role grants vsech aktivnich roli uzivatele
+     * Retrieves all active user role grants
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */
@@ -395,7 +395,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Nacte role grants uzivatele bez jedne hypoteticky nahrazovane role
+     * Loads user's role grants, excluding a hypothetically replaced role
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */
@@ -411,7 +411,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Aplikuje allow a deny overrides na role grants uzivatele
+     * Applies allow and deny overrides to the permissions granted by the user's roles
      *
      * @param list<array{code:string,name_key:string,module_code:string}> $permissions
      * @return list<array{code:string,name_key:string,module_code:string}>
@@ -439,7 +439,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     }
 
     /**
-     * Vymaze request cache autorizacnich dat po uspesne mutaci
+     * Clears the authorization data cache for the request after successful mutations
      */
     public function invalidate(): void
     {

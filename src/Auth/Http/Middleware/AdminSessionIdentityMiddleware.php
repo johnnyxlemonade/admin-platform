@@ -26,7 +26,7 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * Povoluje omezeny pristup identifikovane aktivni nebo uzamcene relaci
+ * Allows restricted access based on the identified active or locked session
  */
 final readonly class AdminSessionIdentityMiddleware implements MiddlewareInterface
 {

@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Auth\Oidc;
 use InvalidArgumentException;
 
 /**
- * Nese overenou konfiguraci jednoho OIDC poskytovatele
+ * Carries the verified configuration of a single OIDC provider
  */
 final readonly class OidcProviderConfiguration
 {
     /**
-     * Nastavuje runtime hodnoty OIDC poskytovatele
+     * Configures runtime values for the OIDC provider
      *
      * @param list<string> $scopes
      * @param list<string> $allowedIdTokenAlgorithms
@@ -55,7 +55,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati technicky kod OIDC poskytovatele
+     * Returns the technical code for the OIDC provider
      */
     public function provider(): string
     {
@@ -63,7 +63,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Rozhodne, zda je OIDC poskytovatel zapnuty
+     * Determine whether the OIDC provider is enabled
      */
     public function isEnabled(): bool
     {
@@ -71,7 +71,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati issuer pouzity pro validaci tokenu
+     * Returns the issuer used for token validation
      */
     public function issuer(): string
     {
@@ -79,7 +79,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati client identifier OIDC aplikace
+     * Returns the OIDC application client identifier
      */
     public function clientId(): string
     {
@@ -87,7 +87,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati client secret OIDC aplikace
+     * Returns the OIDC application's client secret
      */
     public function clientSecret(): string
     {
@@ -95,7 +95,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati absolutni callback URL
+     * Returns the absolute callback URL
      */
     public function redirectUri(): string
     {
@@ -103,7 +103,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati scopes pozadovane pri OIDC autorizaci
+     * Returns the scopes required during OIDC authorization
      *
      * @return list<string>
      */
@@ -113,7 +113,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati nepovinnou skupinu vyzadovanou pro pristup
+     * Returns the optional group required for access
      */
     public function requiredGroup(): ?string
     {
@@ -121,7 +121,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati algoritmy povolene pro ID token
+     * Returns the allowed ID token algorithms
      *
      * @return list<string>
      */
@@ -131,7 +131,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati absolutni cil po OIDC odhlaseni
+     * Returns the absolute logout redirect URI after OIDC logout
      */
     public function postLogoutRedirectUri(): string
     {
@@ -139,7 +139,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Vrati nepovinnou roli pro OIDC ucet bez assignmentu
+     * Returns an optional role for an OIDC account without any assignment
      */
     public function defaultRole(): ?string
     {
@@ -147,7 +147,7 @@ final readonly class OidcProviderConfiguration
     }
 
     /**
-     * Overi absolutni HTTP nebo HTTPS URL
+     * Verifies an absolute HTTP or HTTPS URL
      */
     private function isAbsoluteHttpUri(string $uri): bool
     {

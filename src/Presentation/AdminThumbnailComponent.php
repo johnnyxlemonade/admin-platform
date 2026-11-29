@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Presentation;
 use Lemonade\Image\ImageUrlGenerator;
 
 /**
- * Vytvari jednotnou Admin presentation pro registrovane image varianty a fallbacky
+ * Creates a unified Admin presentation for registered image variants and fallbacks
  */
 final readonly class AdminThumbnailComponent
 {
     /**
-     * Nastavuje generator canonical URL registrovanych image variant
+     * Sets the generator for canonical URLs of registered image variants
      */
     public function __construct(private ImageUrlGenerator $images) {}
 
     /**
-     * Vytvori thumbnail s URL podle globalniho ID souboru
+     * Generates a thumbnail with a URL based on the global file ID
      */
     public function image(
         int $fileId,
@@ -47,7 +47,7 @@ final readonly class AdminThumbnailComponent
     }
 
     /**
-     * Prevadi sdileny presentation mode na jedinou povolenou shared image variantu
+     * Converts the shared presentation mode to a single, permitted shared image variant
      */
     private function variant(string $presentation): string
     {
@@ -60,7 +60,7 @@ final readonly class AdminThumbnailComponent
     }
 
     /**
-     * Vytvori thumbnail bez image requestu, ktery zobrazi pouze presentation fallback
+     * Creates a thumbnail without an image request, displaying only the presentation fallback
      */
     public function fallback(
         ?string $fallback = null,

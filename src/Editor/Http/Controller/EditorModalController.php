@@ -35,12 +35,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje sdileny JSON transport modalnich editoru admin modulu
+ * Handles shared JSON transport for the modal editor within the admin module
  */
 final readonly class EditorModalController
 {
     /**
-     * Nastavuje capability lookup, editorovy transport a JSON rendering
+     * Configures capability lookup, editor transport, and JSON rendering
      */
     public function __construct(
         private AdminModuleRouteResolver $routes,
@@ -56,7 +56,7 @@ final readonly class EditorModalController
     ) {}
 
     /**
-     * Nacte create data a renderuje modalni editor pro pozadovany modul
+     * Loads the creation data and renders the modal editor for the specified module
      */
     public function create(string $module, ServerRequestInterface $request): ResponseInterface
     {
@@ -78,7 +78,7 @@ final readonly class EditorModalController
     }
 
     /**
-     * Nacte zamykany zaznam a renderuje modalni editor pro pozadovany modul
+     * Loads the locked record and renders the modal editor for the specified module
      */
     public function edit(string $module, int $id, ServerRequestInterface $request): ResponseInterface
     {
@@ -104,7 +104,7 @@ final readonly class EditorModalController
     }
 
     /**
-     * Overuje module route, lifecycle, pristup a modalni presentation capability
+     * Verifies the route, lifecycle, access, and modal presentation capability
      *
      * @return array{0:string|null,1:string,2:bool}
      */
@@ -128,7 +128,7 @@ final readonly class EditorModalController
     }
 
     /**
-     * Vraci modalni HTML ve structured JSON odpovedi
+     * Returns a modal HTML response in a structured JSON format
      */
     private function modalResponse(ModulePage $page): ResponseInterface
     {
@@ -139,7 +139,7 @@ final readonly class EditorModalController
     }
 
     /**
-     * Prevadi editorovou capability chybu na canonical JSON odpoved
+     * Converts the editor's capability error into a canonical JSON response
      */
     private function capabilityResponse(EditorCapabilityException $exception): ResponseInterface
     {
@@ -149,7 +149,7 @@ final readonly class EditorModalController
     }
 
     /**
-     * Vraci canonical JSON odpoved pro nedostupny modalni cil
+     * Returns the canonical JSON response for a non-existent modal target
      */
     private function notFound(): ResponseInterface
     {
@@ -157,7 +157,7 @@ final readonly class EditorModalController
     }
 
     /**
-     * Vraci canonical JSON odpoved pro zakazany pristup k modulu
+     * Returns the canonical JSON response for denying access to the module
      */
     private function forbidden(): ResponseInterface
     {

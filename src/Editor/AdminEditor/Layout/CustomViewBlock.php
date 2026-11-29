@@ -18,12 +18,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\Editor\AdminEditor\AdminEditorBlock;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class CustomViewBlock implements AdminEditorBlock
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param array<string, mixed> $context
      */
     public function __construct(private string $view, private array $context = [])
@@ -34,7 +34,7 @@ final readonly class CustomViewBlock implements AdminEditorBlock
     }
 
     /**
-     * Zpracovava hodnotu view v konfiguraci editoru
+     * Processes the view value in the editor configuration
      */
     public function view(): string
     {
@@ -42,7 +42,7 @@ final readonly class CustomViewBlock implements AdminEditorBlock
     }
 
     /**
-     * Zpracovava hodnotu context v konfiguraci editoru
+     * Processes the context value in the editor configuration
      * @return array<string, mixed>
      */
     public function context(): array

@@ -21,12 +21,12 @@ use Lemonade\Admin\Editor\AdminEditor\Layout\SeoSection;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje spolecnou prezentaci SEO poli a oddelenou URL akci
+ * Verifies the SEO fields and the separate URL action
  */
 final class SeoSectionTest extends TestCase
 {
     /**
-     * Poskytuje v obou jazycich uplne uzivatelske texty SEO sekce
+     * Provides fully user-friendly SEO section texts in both languages
      */
     public function testSeoTranslationsExistInBothAdminLocales(): void
     {
@@ -39,7 +39,7 @@ final class SeoSectionTest extends TestCase
     }
 
     /**
-     * Sdili popisky a zachova modulovy prefix canonical cesty
+     * Shares labels and preserves the module prefix of the canonical path
      */
     public function testSharedFieldsKeepCanonicalUrlActionAndPrefix(): void
     {

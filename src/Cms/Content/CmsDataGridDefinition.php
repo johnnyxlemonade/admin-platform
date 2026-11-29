@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Cms\Content;
 
 /**
- * Doplnuje standardni CMS dotaz o domenove sloupce a filtry
+ * Adds a domain-specific column and filter to the standard CMS query
  */
 final readonly class CmsDataGridDefinition
 {
     /**
-     * Nastavuje domenovou projekci a vychozi registrovany klic razeni
+     * Sets the domain projection and default registered sort key
      *
      * @param list<CmsDataGridColumn> $columns
      * @param list<CmsDataGridFilter> $filters

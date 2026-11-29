@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Notifications\Actions;
 
 /**
- * Deleguje deaktivaci vybranych management oznameni
+ * Delegates the deactivation of selected management notifications
  */
 final class NotificationsBulkDeactivateAction extends NotificationBulkAction
 {
     /**
-     * Predava vyber lifecycle operaci deaktivace
+     * Passes the selection to the lifecycle operation for deactivation
      *
      * @param list<int> $ids
      */
@@ -30,7 +30,7 @@ final class NotificationsBulkDeactivateAction extends NotificationBulkAction
     }
 
     /**
-     * Urci vysledek hromadne deaktivace
+     * Determines the result of the bulk deactivation
      */
     protected function messageKey(): string
     {

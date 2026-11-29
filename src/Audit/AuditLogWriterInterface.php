@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Audit;
 use Lemonade\Admin\Event\DomainEvent;
 
 /**
- * Definuje zapis auditnich udalosti
+ * Defines an audit event record
  */
 interface AuditLogWriterInterface
 {
     /**
-     * Zapise auditni udalost
+     * Records an audit event
      */
     public function record(DomainEvent $event, AuditActor $actor): void;
 }

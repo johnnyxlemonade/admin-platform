@@ -23,12 +23,12 @@ use Lemonade\Admin\Notification\Models\NotificationModel;
 use RuntimeException;
 
 /**
- * Zpracovava zivotni cyklus nebo doruceni administracnich oznameni
+ * Handles the lifecycle or delivery of administrative notifications
  */
 final readonly class NotificationLifecycleService
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani oznameni
+     * Configures the dependencies required for notification processing
      */
     public function __construct(
         private NotificationModel $notifications,
@@ -37,7 +37,7 @@ final readonly class NotificationLifecycleService
     ) {}
 
     /**
-     * Zpracovava hodnotu activate pro oznameni
+     * Handles the `activate` value for the notification
      */
     public function activate(int $id): void
     {
@@ -45,7 +45,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu deactivate pro oznameni
+     * Handles the `deactivate` value for the notification
      */
     public function deactivate(int $id): void
     {
@@ -53,7 +53,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu delete pro oznameni
+     * Handles the `delete` value for the notification
      */
     public function delete(int $id): void
     {
@@ -71,7 +71,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu restore pro oznameni
+     * Handles the restore value for the notification
      */
     public function restore(int $id): void
     {
@@ -89,7 +89,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu resetdisplay pro oznameni
+     * Handles the resetDisplay value for the notification
      */
     public function resetDisplay(int $id): void
     {
@@ -105,7 +105,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu deactivatebatch pro oznameni
+     * Handles the deactivateBatch value for the notification
      * @param list<int> $ids
      */
     public function deactivateBatch(array $ids): void
@@ -122,7 +122,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu deletebatch pro oznameni
+     * Handles the deletebatch value for notifications
      * @param list<int> $ids
      */
     public function deleteBatch(array $ids): void
@@ -141,7 +141,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu activateandresetdisplaybatch pro oznameni
+     * Handles the activateAndResetDisplayBatch value for the notification
      * @param list<int> $ids
      */
     public function activateAndResetDisplayBatch(array $ids): void
@@ -160,7 +160,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu resetdisplaybatch pro oznameni
+     * Handles the resetDisplayBatch value for notifications
      * @param list<int> $ids
      */
     public function resetDisplayBatch(array $ids): void
@@ -175,7 +175,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu restoreasinactivebatch pro oznameni
+     * Handles the restoreAsInactiveBatch value for notifications
      * @param list<int> $ids
      */
     public function restoreAsInactiveBatch(array $ids): void
@@ -195,7 +195,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu validatebulkselection pro oznameni
+     * Processes the validateBulkSelection value for notifications
      * @param list<int> $ids
      */
     public function validateBulkSelection(array $ids): void
@@ -204,7 +204,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu setactive pro oznameni
+     * Handles the `setactive` value for the notification
      */
     private function setActive(int $id, bool $active): void
     {
@@ -226,7 +226,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu state pro oznameni
+     * Handles the state value for the notification
      * @return array{id:int,active:int,deleted_at:string|null}
      */
     private function state(int $id): array
@@ -240,7 +240,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu statesforbatch pro oznameni
+     * Processes the statesforbatch value for notifications
      * @param list<int> $ids
      * @param callable(array{id:int,active:int,deleted_at:string|null}):bool $valid
      * @return array<int, array{id:int,active:int,deleted_at:string|null}>
@@ -262,7 +262,7 @@ final readonly class NotificationLifecycleService
     }
 
     /**
-     * Zpracovava hodnotu actor pro oznameni
+     * Handles the actor value for notifications
      */
     private function actor(): \Lemonade\Admin\Auth\AuthenticatedUser
     {

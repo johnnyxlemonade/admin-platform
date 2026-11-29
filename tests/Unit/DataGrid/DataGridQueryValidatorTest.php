@@ -26,7 +26,7 @@ use PHPUnit\Framework\TestCase;
 final class DataGridQueryValidatorTest extends TestCase
 {
     /**
-     * Skalarni filtr zachova decimal presnost a odmitne nepovoleny SQL vstup
+     * This scalar filter preserves decimal precision and rejects unauthorized SQL input
      */
     public function testExplicitScalarFilterPreservesExactInputAndRejectsInjection(): void
     {
@@ -151,7 +151,7 @@ final class DataGridQueryValidatorTest extends TestCase
     }
 
     /**
-     * Umozni canonical views nad jinym filtrem nez je lifecycle status
+     * Enables canonical views based on a filter other than the lifecycle status
      */
     public function testItExposesAnExplicitTypeViewFilter(): void
     {

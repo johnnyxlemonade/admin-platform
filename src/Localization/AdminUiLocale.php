@@ -18,7 +18,7 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Session\Contract\SessionInterface;
 
 /**
- * Aktivuje a rozhoduje jazyk uzivatelskeho rozhrani administrace
+ * Enables and determines the user interface language for the administration interface
  */
 final readonly class AdminUiLocale
 {
@@ -27,7 +27,7 @@ final readonly class AdminUiLocale
     private const string SESSION_KEY = 'admin.ui.locale';
 
     /**
-     * Nastavuje relaci a prekladac administrace
+     * Configures the admin session and translator
      */
     public function __construct(
         private SessionInterface $session,
@@ -35,7 +35,7 @@ final readonly class AdminUiLocale
     ) {}
 
     /**
-     * Aktivuje podporovany jazyk z pozadavku, cookie nebo relace a vraci jej
+     * Activates the supported language from the request, cookie, or session and returns it
      */
     public function activate(?string $requestedLocale = null, ?string $cookieLocale = null): string
     {
@@ -57,7 +57,7 @@ final readonly class AdminUiLocale
     }
 
     /**
-     * Vraci podporovany jazyk bez zmeny relace a prekladace
+     * Returns the supported language without changing the session and translator
      */
     public function resolve(?string $requestedLocale = null, ?string $cookieLocale = null): string
     {
@@ -67,7 +67,7 @@ final readonly class AdminUiLocale
     }
 
     /**
-     * Vraci podporovane jazyky rozhrani administrace
+     * Returns the supported languages for the administration interface
      *
      * @return list<string>
      */
@@ -77,7 +77,7 @@ final readonly class AdminUiLocale
     }
 
     /**
-     * Rozhoduje, zda je predany jazyk podporovan administraci
+     * Determines whether the specified language is supported by the administration interface
      */
     public function supports(string $locale): bool
     {
@@ -85,7 +85,7 @@ final readonly class AdminUiLocale
     }
 
     /**
-     * Vraci vychozi jazyk administrace
+     * Returns the default administration language
      */
     private function defaultLocale(): string
     {
@@ -93,7 +93,7 @@ final readonly class AdminUiLocale
     }
 
     /**
-     * Normalizuje jazyk a vraci jej pouze pokud je podporovan
+     * Normalizes the language and returns it only if it is supported
      */
     private function normalizeSupportedLocale(?string $locale): ?string
     {

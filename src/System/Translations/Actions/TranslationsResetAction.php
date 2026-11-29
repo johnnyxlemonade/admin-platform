@@ -25,12 +25,12 @@ use Lemonade\Admin\System\Translations\TranslationsCatalog;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 
 /**
- * Odstranuje override a vraci runtime resolve na package source
+ * Removes the override and returns the runtime resolution to the package source
  */
 final readonly class TranslationsResetAction implements ModuleActionHandlerInterface, ModuleActionLockBypassPolicyInterface
 {
     /**
-     * Nastavuje zdrojovou identitu a jedinou mutation service
+     * Sets the source identity and the single mutation service
      */
     public function __construct(
         private TranslationsCatalog $catalog,
@@ -38,7 +38,7 @@ final readonly class TranslationsResetAction implements ModuleActionHandlerInter
     ) {}
 
     /**
-     * Odstrani override pro radek DataGridu bez druhe persistence cesty
+     * Removes the override for a DataGrid row without a second persistence path
      *
      * @param array<string,mixed> $payload
      */
@@ -61,7 +61,7 @@ final readonly class TranslationsResetAction implements ModuleActionHandlerInter
     }
 
     /**
-     * Umoznuje reset z gridu, protoze identita neni editorovy zamek business entity
+     * Allows resetting from the grid, because the business entity's identity is not the editor's lock
      *
      * @param array<string,mixed> $payload
      */

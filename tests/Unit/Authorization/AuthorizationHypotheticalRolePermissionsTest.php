@@ -25,12 +25,12 @@ use Lemonade\Framework\Database\DatabaseDriverInterface;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje hypoteticky vypocet efektivnich opravneni role
+ * Verifies the hypothetical calculation of effective role permissions
  */
 final class AuthorizationHypotheticalRolePermissionsTest extends TestCase
 {
     /**
-     * Overi, ze hypoteticky set nahradi jen prirazenou roli a zamkne vstupni rows
+     * Verifies that a hypothetical set of permissions replaces only the assigned role and locks access to the relevant rows
      */
     public function testItCombinesHypotheticalRolePermissionsWithOtherRolePermissions(): void
     {
@@ -49,7 +49,7 @@ final class AuthorizationHypotheticalRolePermissionsTest extends TestCase
     }
 
     /**
-     * Overi, ze allow override zachova pravo odebrane z hypoteticke role
+     * Verifies that the `allow override` functionality preserves permissions revoked from a hypothetical role
      */
     public function testItAppliesUserOverridesAfterHypotheticalRolePermissions(): void
     {
@@ -68,7 +68,7 @@ final class AuthorizationHypotheticalRolePermissionsTest extends TestCase
     }
 
     /**
-     * Vraci principal provider pro lokalniho uzivatele testu
+     * Returns the principal provider for the test user
      */
     private function principal(): CurrentPrincipalProviderInterface
     {
@@ -76,7 +76,7 @@ final class AuthorizationHypotheticalRolePermissionsTest extends TestCase
             private AuthenticatedUser $user;
 
             /**
-             * Nastavuje lokalni identitu pro vypocet opravneni
+             * Sets the local identity for permission calculation
              */
             public function __construct()
             {
@@ -84,7 +84,7 @@ final class AuthorizationHypotheticalRolePermissionsTest extends TestCase
             }
 
             /**
-             * Vraci lokalni admin principal
+             * Returns the local admin principal
              */
             public function currentPrincipal(): AdminPrincipalInterface
             {
@@ -92,7 +92,7 @@ final class AuthorizationHypotheticalRolePermissionsTest extends TestCase
             }
 
             /**
-             * Vraci lokalniho uzivatele
+             * Returns the local user
              */
             public function currentUser(): AuthenticatedUser
             {
@@ -102,7 +102,7 @@ final class AuthorizationHypotheticalRolePermissionsTest extends TestCase
     }
 
     /**
-     * Sestavi databazovy facade nad DB-free connection double
+     * Creates a database facade over a DB-free connection double
      */
     private function database(ConnectionInterface $connection): Database
     {
@@ -111,7 +111,7 @@ final class AuthorizationHypotheticalRolePermissionsTest extends TestCase
 }
 
 /**
- * Simuluje dotazy potrebne pro hypoteticky vypocet opravneni
+ * Simulates queries required for hypothetical permission calculation
  */
 final class HypotheticalPermissionConnection implements ConnectionInterface
 {
@@ -131,7 +131,7 @@ final class HypotheticalPermissionConnection implements ConnectionInterface
     }
 
     /**
-     * Vraci canonical rows pro hypoteticky authorization calculation
+     * Returns the canonical rows for hypothetical authorization calculation
      *
      * @param array<int|string,mixed> $bindings
      * @return list<array<string,mixed>>

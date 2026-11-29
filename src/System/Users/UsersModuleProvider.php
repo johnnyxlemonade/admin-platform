@@ -41,12 +41,12 @@ use Lemonade\Framework\Validation\Rule\RuleRegistry;
 use Lemonade\Framework\View\ViewResourceRegistry;
 
 /**
- * Registruje runtime contributions Users capability do shared Admin registry
+ * Registers runtime contributions for the Users capability within the shared Admin registry
  */
 final readonly class UsersModuleProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Pripoji explicitne definovany dashboardovy contribution pred container freeze boundary
+     * Explicitly attaches a pre-defined dashboard contribution before the container freeze boundary
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -55,7 +55,7 @@ final readonly class UsersModuleProvider implements ServiceProviderInterface, Bo
     }
 
     /**
-     * Pripoji Users runtime resources a registry contributions po finalizaci definic
+     * Connects to runtime resources and registry contributions after definitions have been finalized
      */
     public function boot(ContainerInterface $container): void
     {

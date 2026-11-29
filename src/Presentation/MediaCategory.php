@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Presentation;
 
 /**
- * Klasifikuje serverem overeny MIME typ pro katalog souboru
+ * Classifies the MIME type verified by the server for the file directory
  */
 enum MediaCategory: string
 {
@@ -25,7 +25,7 @@ enum MediaCategory: string
     case Other = 'other';
 
     /**
-     * Urci stabilni media kategorii z ulozeneho MIME typu
+     * Determines the stable media category based on the stored MIME type
      */
     public static function classify(string $mimeType): self
     {
@@ -47,7 +47,7 @@ enum MediaCategory: string
     }
 
     /**
-     * Vrati standardni MIME typy kancelarskych a OpenDocument souboru
+     * Returns the standard MIME types for office and OpenDocument files
      *
      * @return list<string>
      */

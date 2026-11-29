@@ -41,12 +41,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro module
+ * Handles HTTP requests for a module
  */
 final readonly class ModuleController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private AdminModuleRouteResolver $routes,
@@ -63,7 +63,7 @@ final readonly class ModuleController
     ) {}
 
     /**
-     * Vykresluje nebo vraci data pozadovane administracni stranky
+     * Retrieves or renders the data required by the administrative page
      */
     public function index(string $module, ServerRequestInterface $request): ResponseInterface
     {
@@ -85,7 +85,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Nacita a vykresluje editor pozadovaneho zaznamu
+     * Loads and renders the editor for the specified records
      */
     public function edit(string $module, int $id, ServerRequestInterface $request): ResponseInterface
     {
@@ -93,7 +93,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Vytvari novy zaznam z dat pozadavku
+     * Creates a new record from request data
      */
     public function create(string $module, ServerRequestInterface $request): ResponseInterface
     {
@@ -101,7 +101,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Uklada novy zaznam z dat pozadavku
+     * Stores a new record from the request data
      */
     public function store(string $module, ServerRequestInterface $request): ResponseInterface
     {
@@ -147,7 +147,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Uklada zmeny existujiciho zaznamu
+     * Saves changes to existing records
      */
     public function update(string $module, int $id, ServerRequestInterface $request): ResponseInterface
     {
@@ -201,7 +201,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Zpracovava krok editorpage v HTTP toku administrace
+     * Handles the editorPage step in the administration HTTP flow
      * @param array<string, string> $errors
      * @param array<string, mixed> $input
      */
@@ -253,7 +253,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Zpracovava krok createpage v HTTP toku administrace
+     * Handles the createPage step in the administration HTTP flow
      * @param array<string, string> $errors
      * @param array<string, mixed> $input
      */
@@ -285,7 +285,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Zpracovava krok module v HTTP toku administrace
+     * Handles the "module" step in the administration HTTP flow
      * @return array{0:string|null,1:string,2:bool}
      */
     private function module(string $segment, ServerRequestInterface $request): array
@@ -301,7 +301,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Zpracovava krok moduleindexdestination v HTTP toku administrace
+     * Handles the moduleindexdestination step in the administration HTTP flow
      */
     private function moduleIndexDestination(string $segment): string
     {
@@ -316,7 +316,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Urci route transportu podle ownershipu pozadovaneho modulu
+     * Determines the transport route based on the ownership of the requested module
      */
     private function routeName(string $segment, string $action): string
     {
@@ -324,7 +324,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Zpracovava krok render v HTTP toku administrace
+     * Handles the render step in the HTTP administration flow
      */
     private function render(ModulePage $page, ?int $status = null, ?string $activeModuleSegment = null): ResponseInterface
     {
@@ -338,7 +338,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Zpracovava krok safeinput v HTTP toku administrace
+     * Handles the safe input step in the administration HTTP flow
      * @return array<string, mixed>
      */
     private function safeInput(ServerRequestInterface $request): array
@@ -349,7 +349,7 @@ final readonly class ModuleController
     }
 
     /**
-     * Vrati flat editorova data z canonical action payloadu
+     * Returns the flattened editor data from the canonical action payload
      * @return array<string, mixed>
      */
     private function editorPayload(ServerRequestInterface $request): array

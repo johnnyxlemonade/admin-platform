@@ -18,17 +18,17 @@ use Lemonade\Admin\Editor\AdminEditor\Action\AdminEditorActionDefinition;
 use Lemonade\Admin\Editor\AdminEditor\Action\AdminEditorSaveBarDefinition;
 
 /**
- * Sklada spolecny save bar pro neulozene zmeny CMS editoru
+ * Creates a common save bar for unsaved changes in the CMS editor
  */
 final class CmsEditorSaveBar
 {
     /**
-     * Brani vytvareni instanci stateless presentation helperu
+     * Prevents the creation of a stateless presentation helper instance
      */
     private function __construct() {}
 
     /**
-     * Vytvori akce ulozeni a zahozeni zmen s upozornenim
+     * Creates save and discard actions with confirmation
      */
     public static function create(): AdminEditorSaveBarDefinition
     {

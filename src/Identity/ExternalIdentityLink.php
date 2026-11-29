@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Identity;
 
 /**
- * Nese canonical vazbu externi identity na uzivatele
+ * Maps the canonical external identity to the user
  */
 final readonly class ExternalIdentityLink
 {
     /**
-     * Vytvari vazbu s lokalnim uzivatelem
+     * Creates a link to a local user
      */
     public function __construct(
         private int $userId,
@@ -30,7 +30,7 @@ final readonly class ExternalIdentityLink
     ) {}
 
     /**
-     * Vraci lokalni identifikator uzivatele
+     * Returns the local user identifier
      */
     public function userId(): int
     {
@@ -38,7 +38,7 @@ final readonly class ExternalIdentityLink
     }
 
     /**
-     * Vraci technicky klic poskytovatele
+     * Returns the provider's technical key
      */
     public function providerKey(): string
     {
@@ -46,7 +46,7 @@ final readonly class ExternalIdentityLink
     }
 
     /**
-     * Vraci OIDC issuer
+     * Returns the OIDC issuer
      */
     public function issuer(): string
     {
@@ -54,7 +54,7 @@ final readonly class ExternalIdentityLink
     }
 
     /**
-     * Vraci OIDC subject
+     * Returns the OIDC subject
      */
     public function subject(): string
     {

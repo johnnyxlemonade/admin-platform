@@ -27,7 +27,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Poskytuje autorizovane asynchronni volby aktivnich prijemcu pro management editor
+ * Provides authorized asynchronous options for managing active recipients for the editor
  */
 final readonly class NotificationsAudienceOptionsController
 {
@@ -43,7 +43,7 @@ final readonly class NotificationsAudienceOptionsController
     ) {}
 
     /**
-     * Filtruje aktivni uzivatele podle cilove authorization a strankuje az schvalene volby
+     * Filters active users based on the target authorization and pagination, displaying only approved options
      */
     public function users(ServerRequestInterface $request): ResponseInterface
     {

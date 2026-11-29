@@ -29,12 +29,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada index a full-page editor pro presentation modulu roli
+ * Creates an index and a full-page editor for the presentation module role
  */
 final readonly class RolesModulePageProvider implements ModuleIndexPageProviderInterface, ModuleEditorPageProviderInterface
 {
     /**
-     * Nastavuje presentation zavislosti stranek roli
+     * Sets the page role dependencies
      */
     public function __construct(
         private RolesDataGrid $grid,
@@ -45,7 +45,7 @@ final readonly class RolesModulePageProvider implements ModuleIndexPageProviderI
     ) {}
 
     /**
-     * Urci permission potrebne pro otevreni indexu roli
+     * Determines the permission required to open the role index
      */
     public function indexPermission(): string
     {
@@ -53,7 +53,7 @@ final readonly class RolesModulePageProvider implements ModuleIndexPageProviderI
     }
 
     /**
-     * Sestavi DataGrid stranku s create akci, jejiz viditelnost nenahrazuje action authorization
+     * Builds a DataGrid page with a create action whose visibility does not grant permission to execute it
      */
     public function index(string $locale): ModulePage
     {
@@ -84,7 +84,7 @@ final readonly class RolesModulePageProvider implements ModuleIndexPageProviderI
     }
 
     /**
-     * Sestavi create variantu full-page editoru role
+     * Creates a full-page editor variant for a role
      *
      * @param array<string,string> $errors
      * @param array<string,mixed> $input
@@ -96,7 +96,7 @@ final readonly class RolesModulePageProvider implements ModuleIndexPageProviderI
     }
 
     /**
-     * Sestavi edit variantu full-page editoru role
+     * Creates a full-page editor variant for a role
      *
      * @param array<string,string> $errors
      * @param array<string,mixed> $input
@@ -108,7 +108,7 @@ final readonly class RolesModulePageProvider implements ModuleIndexPageProviderI
     }
 
     /**
-     * Sestavi editorovou stranku z nactenych dat a presentation flags
+     * Constructs the editor page from loaded data and presentation flags
      *
      * @param array<string,string> $errors
      * @param array<string,mixed> $input

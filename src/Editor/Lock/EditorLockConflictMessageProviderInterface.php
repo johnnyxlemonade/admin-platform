@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\Lock;
 
 /**
- * Urcuje operace, ktere muze editor vyzadovat od editorlockconflictmessageprovider
+ * Defines the operations that the editor may request from the editorlockconflictmessageprovider
  */
 interface EditorLockConflictMessageProviderInterface
 {
     /**
-     * Zpracovava hodnotu lockconflictmessage v konfiguraci editoru
+     * Handles the lockconflictmessage value in the editor configuration
      */
     public function editorOpenLockConflictMessage(int $entityId, EditorLockOwner $owner): ?EditorLockConflictMessage;
 }

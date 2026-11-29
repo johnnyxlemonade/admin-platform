@@ -31,12 +31,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro datagrid
+ * Handles HTTP requests for the data grid
  */
 final readonly class DataGridController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private AdminModuleRouteResolver $routes,
@@ -50,7 +50,7 @@ final readonly class DataGridController
     ) {}
 
     /**
-     * Vykresluje nebo vraci data pozadovane administracni stranky
+     * Retrieves or renders the data required by the administrative page
      */
     public function index(string $module, ServerRequestInterface $request): ResponseInterface
     {
@@ -102,7 +102,7 @@ final readonly class DataGridController
     }
 
     /**
-     * Vraci odpoved pro nenalezeny administracni cil
+     * Returns a response for a not found administrative target
      */
     private function notFound(AdminErrorCode $code, string $message): ResponseInterface
     {

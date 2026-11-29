@@ -25,12 +25,12 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * Kontroluje HTTP pozadavek pred zpracovanim administrace
+ * Verifies the HTTP request before processing within the administration context
  */
 final readonly class AdminLoginAjaxCsrfMiddleware implements MiddlewareInterface
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private CsrfViewHelper $csrf,
@@ -40,7 +40,7 @@ final readonly class AdminLoginAjaxCsrfMiddleware implements MiddlewareInterface
     ) {}
 
     /**
-     * Zpracovava krok process v HTTP toku administrace
+     * Handles the `process` step in the HTTP administration flow
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {

@@ -22,12 +22,12 @@ use Lemonade\Framework\Container\ContainerBuilderInterface;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Propojuje Composer dostupnost modulu a locale capability s CMS runtime porty
+ * Connects Composer module availability and locale capabilities with the CMS runtime ports
  */
 final readonly class AdminCmsServiceProvider implements ServiceProviderInterface
 {
     /**
-     * Zapisuje Admin implementace CMS runtime portu
+     * Registers the Admin CMS runtime port implementation
      */
     public function register(ContainerBuilderInterface $container): void
     {

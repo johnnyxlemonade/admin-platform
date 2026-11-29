@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Action;
 use Lemonade\Admin\Action\Presentation\ConfirmationDefinition;
 
 /**
- * Nastavuje parametry admin akce modulu
+ * Sets the parameters for the module's admin action
  */
 final readonly class ModuleActionDefinition
 {
     /**
-     * Vytvori akci s opravnenim, popiskem a volitelnym potvrzenim
+     * Creates an action with permissions, a label, and an optional confirmation
      */
     public function __construct(
         private string $key,
@@ -33,7 +33,7 @@ final readonly class ModuleActionDefinition
     ) {}
 
     /**
-     * Vrati unikatni klic akce
+     * Returns a unique action key
      */
     public function key(): string
     {
@@ -41,7 +41,7 @@ final readonly class ModuleActionDefinition
     }
 
     /**
-     * Vrati opravneni potrebne pro spusteni akce
+     * Returns the permissions required to execute the action
      */
     public function permission(): string
     {
@@ -49,7 +49,7 @@ final readonly class ModuleActionDefinition
     }
 
     /**
-     * Vrati prekladovy klic popisku akce
+     * Returns the translation key for the action label
      */
     public function labelKey(): string
     {
@@ -57,7 +57,7 @@ final readonly class ModuleActionDefinition
     }
 
     /**
-     * Vrati volitelne potvrzeni pred spustenim akce
+     * Returns an optional confirmation before executing the action
      */
     public function confirmation(): ?ConfirmationDefinition
     {
@@ -65,7 +65,7 @@ final readonly class ModuleActionDefinition
     }
 
     /**
-     * Urci zda se ma po akci obnovit tabulka
+     * Determines whether the table should be refreshed after the action
      */
     public function refreshGrid(): bool
     {

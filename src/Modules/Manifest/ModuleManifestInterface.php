@@ -17,22 +17,22 @@ namespace Lemonade\Admin\Modules\Manifest;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Popisuje manifest modulu
+ * Describes the module manifest
  */
 interface ModuleManifestInterface
 {
     /**
-     * Vrati kod modulu
+     * Returns the module code
      */
     public function code(): string;
 
     /**
-     * Vrati prekladovy klic nazvu modulu
+     * Returns the translation key for the module name
      */
     public function labelKey(): string;
 
     /**
-     * Vrati poskytovatele sluzeb modulu
+     * Returns the module service provider
      *
      * @return class-string<ServiceProviderInterface>
      */

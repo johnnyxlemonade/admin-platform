@@ -18,12 +18,12 @@ use Lemonade\Admin\Authorization\PermissionSection;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Popisuje navigacni a routovaci udaje administracniho modulu
+ * Describes the navigation and routing data for the administrative module
  */
 final readonly class AdminModuleMetadata
 {
     /**
-     * Nastavuje zavislosti potrebne pro praci s administracnimi moduly
+     * Configures the dependencies required for working with administrative modules
      */
     public function __construct(
         private string $nameKey,
@@ -41,7 +41,7 @@ final readonly class AdminModuleMetadata
     ) {}
 
     /**
-     * Vraci hodnotu namekey z metadat modulu
+     * Returns the nameKey value from the module's metadata
      */
     public function nameKey(): string
     {
@@ -49,7 +49,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci lokalizacni klic kratkeho popisu modulu
+     * Returns the localization key for the module's short description
      */
     public function descriptionKey(): ?string
     {
@@ -57,7 +57,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci hodnotu icon z metadat modulu
+     * Returns the icon value from the module metadata
      */
     public function icon(): AdminIcon
     {
@@ -65,7 +65,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci hodnotu navigationorder z metadat modulu
+     * Returns the navigationOrder value from the module's metadata
      */
     public function navigationOrder(): int
     {
@@ -73,7 +73,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci hodnotu routesegment z metadat modulu
+     * Returns the value of the route segment from the module's metadata
      */
     public function routeSegment(): string
     {
@@ -81,7 +81,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci hodnotu navigationpermission z metadat modulu
+     * Returns the navigationPermission value from the module's metadata
      */
     public function navigationPermission(): ?string
     {
@@ -89,7 +89,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci hodnotu superadminonly z metadat modulu
+     * Returns the value of superadminonly from the module's metadata
      */
     public function superAdminOnly(): bool
     {
@@ -97,7 +97,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci navigacni skupinu modulu
+     * Returns the navigation group for the module
      */
     public function navigationGroup(): AdminNavigationGroup
     {
@@ -105,7 +105,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci vlastni nazev modulu bez prekladu
+     * Returns the module's own name without translation
      */
     public function name(): ?string
     {
@@ -113,7 +113,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Urcuje viditelnost modulu v navigaci
+     * Determines whether the module is visible in the navigation
      */
     public function navigationVisible(): bool
     {
@@ -121,7 +121,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci sekci pro zobrazeni opravneni modulu
+     * Returns the section for displaying module permissions
      */
     public function permissionSection(): ?PermissionSection
     {
@@ -129,7 +129,7 @@ final readonly class AdminModuleMetadata
     }
 
     /**
-     * Vraci vlastni popis modulu bez prekladu
+     * Returns the module's own description without translation
      */
     public function description(): ?string
     {

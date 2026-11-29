@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Users\Actions;
 
 /**
- * Mapuje administracni akci na deaktivaci uzivatele
+ * Maps the administrative action to user deactivation
  */
 final class UsersDeactivateAction extends UsersSetActiveAction
 {

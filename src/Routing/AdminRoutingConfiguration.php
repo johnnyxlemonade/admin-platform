@@ -17,14 +17,14 @@ namespace Lemonade\Admin\Routing;
 use InvalidArgumentException;
 
 /**
- * Urcuje hostem zvolenou zakladni cestu administrace
+ * Specifies the base path for administration, chosen by the administrator
  */
 final readonly class AdminRoutingConfiguration
 {
     public string $basePath;
 
     /**
-     * Normalizuje zakladni cestu bez trailing slash a URL casti
+     * Normalizes the base path, removing trailing slashes and URL components
      */
     public function __construct(string $basePath = '/admin')
     {
@@ -37,7 +37,7 @@ final readonly class AdminRoutingConfiguration
     }
 
     /**
-     * Sklada admin cestu z relativniho segmentu routy
+     * Constructs an admin route from a relative route segment
      */
     public function path(string $path = ''): string
     {
@@ -50,7 +50,7 @@ final readonly class AdminRoutingConfiguration
     }
 
     /**
-     * Rozhoduje, zda cesta patri do admin namespace hosta
+     * Determines whether the route belongs to the admin namespace of the host application
      */
     public function contains(string $path): bool
     {

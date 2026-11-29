@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Authorization;
 
 /**
- * Sjednocuje individualni zmeny opravneni
+ * Normalizes individual permission changes
  */
 final readonly class PermissionOverrideNormalizer
 {

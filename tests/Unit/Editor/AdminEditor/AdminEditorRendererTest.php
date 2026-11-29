@@ -41,7 +41,7 @@ final class AdminEditorRendererTest extends TestCase
     }
 
     /**
-     * Overi explicitni selhani pro neznamy block kontrakt
+     * Verifies explicit failure for an unknown block contract
      */
     public function testUnknownBlockIsNotSilentlyIgnored(): void
     {

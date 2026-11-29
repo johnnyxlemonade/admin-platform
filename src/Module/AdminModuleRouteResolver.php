@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Module;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Vyhledava administracni modul podle URL segmentu
+ * Finds the administrative module based on the URL segment
  */
 final readonly class AdminModuleRouteResolver
 {
     /**
-     * Nastavuje zavislosti potrebne pro praci s administracnimi moduly
+     * Configures the dependencies required for working with administrative modules
      */
     public function __construct(private AdminModuleRegistry $adminModules) {}
 
     /**
-     * Vraci modul dostupny pro pozadovany URL segment
+     * Returns the module available for the requested URL segment
      */
     public function resolve(string $segment): AdminModuleDefinitionInterface
     {
@@ -37,7 +37,7 @@ final readonly class AdminModuleRouteResolver
     }
 
     /**
-     * Vraci metadata modulu pro pozadovany URL segment
+     * Returns the module metadata for the specified URL segment
      */
     public function metadata(string $segment): AdminModuleMetadata
     {
@@ -47,7 +47,7 @@ final readonly class AdminModuleRouteResolver
     }
 
     /**
-     * Vraci jmeno canonical management route podle navigation group modulu
+     * Returns the canonical management route name based on the navigation group of the module
      */
     public function managementRouteName(string $segment, string $action): string
     {
@@ -55,7 +55,7 @@ final readonly class AdminModuleRouteResolver
     }
 
     /**
-     * Vraci jmeno canonical management route podle stable kodu modulu
+     * Returns the canonical management route based on the module's stable code
      */
     public function managementRouteNameForModuleCode(string $moduleCode, string $action): string
     {
@@ -63,7 +63,7 @@ final readonly class AdminModuleRouteResolver
     }
 
     /**
-     * Vraci jmeno canonical management route podle metadat modulu
+     * Returns the canonical management route name based on module metadata
      */
     public function managementRouteNameForMetadata(AdminModuleMetadata $metadata, string $action): string
     {
@@ -71,7 +71,7 @@ final readonly class AdminModuleRouteResolver
     }
 
     /**
-     * Vraci globally unique Admin URL segment modulu podle jeho stableho kodu
+     * Returns a globally unique Admin URL segment for the module based on its stable code
      */
     public function segmentForModuleCode(string $moduleCode): string
     {

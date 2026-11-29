@@ -20,12 +20,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Popisuje chybu admin akce pro JSON odpoved
+ * Describes an admin action exception for a JSON response
  */
 final class ModuleActionException extends RuntimeException
 {
     /**
-     * Vytvori chybu se stavem odpovedi a kodem klienta
+     * Creates an exception with a status code and a client code
      */
     public function __construct(
         private readonly HttpStatusCode $status,
@@ -38,7 +38,7 @@ final class ModuleActionException extends RuntimeException
     }
 
     /**
-     * Vrati HTTP stav chyby jako cislo
+     * Returns the HTTP error status as a number
      */
     public function status(): int
     {
@@ -46,7 +46,7 @@ final class ModuleActionException extends RuntimeException
     }
 
     /**
-     * Vrati kod chyby pro admin klienta
+     * Returns the error code for the admin client
      */
     public function errorCode(): string
     {
@@ -54,7 +54,7 @@ final class ModuleActionException extends RuntimeException
     }
 
     /**
-     * Vrati HTTP stav chyby
+     * Returns the HTTP error status code
      */
     public function statusCode(): HttpStatusCode
     {
@@ -62,7 +62,7 @@ final class ModuleActionException extends RuntimeException
     }
 
     /**
-     * Vrati kod chyby pro admin klienta
+     * Returns the error code for the admin client
      */
     public function error(): AdminErrorCode
     {
@@ -70,7 +70,7 @@ final class ModuleActionException extends RuntimeException
     }
 
     /**
-     * Vrati vlastnika konfliktniho zamku pokud existuje
+     * Returns the owner of the conflicting lock if one exists
      */
     public function lockedBy(): ?EditorLockOwner
     {
@@ -78,7 +78,7 @@ final class ModuleActionException extends RuntimeException
     }
 
     /**
-     * Urci zda chyba oznacuje konflikt zaznamu
+     * Determines whether the error indicates a record conflict
      */
     public function isRecordConflict(): bool
     {

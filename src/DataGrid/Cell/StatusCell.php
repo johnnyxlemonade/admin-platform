@@ -17,12 +17,12 @@ namespace Lemonade\Admin\DataGrid\Cell;
 use InvalidArgumentException;
 
 /**
- * Zobrazuje stav v bunce tabulky
+ * Displays the status in the table cell
  */
 final readonly class StatusCell implements DataGridCell
 {
     /**
-     * Vytvori stavovou bunku s volitelnym prekladovym klicem
+     * Creates a status cell with an optional translation key
      */
     public function __construct(
         private string $value,
@@ -35,7 +35,7 @@ final readonly class StatusCell implements DataGridCell
     }
 
     /**
-     * Vrati text stavu
+     * Returns the status text
      */
     public function value(): string
     {
@@ -43,7 +43,7 @@ final readonly class StatusCell implements DataGridCell
     }
 
     /**
-     * Vrati vzhled stavu
+     * Returns the status cell's appearance
      */
     public function variant(): StatusVariant
     {
@@ -51,7 +51,7 @@ final readonly class StatusCell implements DataGridCell
     }
 
     /**
-     * Vrati volitelny prekladovy klic stavu
+     * Returns an optional translation key for the status
      */
     public function translationKey(): ?string
     {

@@ -22,12 +22,12 @@ use Lemonade\Framework\Routing\Router;
 use Lemonade\Framework\Security\Csrf\CsrfMiddleware;
 
 /**
- * Registruje routy potrebne pro instalaci aplikace
+ * Registers the routes required for application installation
  */
 final readonly class InstallRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Vraci stabilni identifikator registratoru rout
+     * Returns a stable identifier for the route registrators
      */
     public function id(): string
     {
@@ -35,7 +35,7 @@ final readonly class InstallRouteRegistrar implements AdminRouteRegistrarInterfa
     }
 
     /**
-     * Vraci poradi registrace instalacnich rout
+     * Returns the registration order
      */
     public function priority(): int
     {
@@ -43,7 +43,7 @@ final readonly class InstallRouteRegistrar implements AdminRouteRegistrarInterfa
     }
 
     /**
-     * Registruje HTTP routy instalace
+     * Registers installation HTTP routes
      */
     public function registerRoutes(Router $router): void
     {

@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Definuje checkbox nebo vizualni toggle se stejnym transportem
+ * Defines a checkbox or visual toggle with the same transport
  */
 final readonly class BooleanField extends AdminEditorInputFieldDefinition
 {
     /**
-     * Nastavi typ boolean prezentace
+     * Sets the boolean presentation type
      */
     private function __construct(
         AdminEditorFieldCommon $common,
@@ -31,7 +31,7 @@ final readonly class BooleanField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori boolean field z factory facade
+     * Creates a boolean field from a factory facade
      */
     public static function create(string $name, bool $toggle, string $label = '', ?string $labelKey = null): self
     {
@@ -39,7 +39,7 @@ final readonly class BooleanField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Rozhodne zda se checkbox vykresli jako switch
+     * Determine whether the checkbox is rendered as a toggle switch
      */
     public function isToggle(): bool
     {
@@ -47,7 +47,7 @@ final readonly class BooleanField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {
@@ -55,7 +55,7 @@ final readonly class BooleanField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novym vstupnim stavem
+     * Creates a field with a new input state
      */
     protected function withInputState(AdminEditorInputState $input): static
     {

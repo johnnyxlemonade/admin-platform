@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Definuje single nebo multiple select a jeho staticke options
+ * Defines a single or multiple select and its static options
  */
 final readonly class SelectField extends AdminEditorInputFieldDefinition
 {
     /**
-     * Nastavi select konfiguraci
+     * Sets the select configuration
      *
      * @param array<int|string, string> $options
      * @param array<int|string, string> $optionLabelKeys
@@ -36,7 +36,7 @@ final readonly class SelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori select z factory facade
+     * Creates a select element using a factory facade
      */
     public static function create(string $name, string $label = '', ?string $labelKey = null): self
     {
@@ -44,7 +44,7 @@ final readonly class SelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati select options
+     * Returns the list of options
      *
      * @return array<int|string, string>
      */
@@ -54,7 +54,7 @@ final readonly class SelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati prekladove klice select options
+     * Returns the translation keys for select options
      *
      * @return array<int|string, string>
      */
@@ -64,7 +64,7 @@ final readonly class SelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Rozhodne zda select prijima vice hodnot
+     * Determine whether the select element accepts multiple values
      */
     public function isMultiple(): bool
     {
@@ -72,7 +72,7 @@ final readonly class SelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi select options
+     * Sets the select options
      *
      * @param array<int|string, string> $options
      */
@@ -82,7 +82,7 @@ final readonly class SelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi prekladove klice select options
+     * Sets the translation keys for select options
      *
      * @param array<int|string, string> $keys
      */
@@ -92,7 +92,7 @@ final readonly class SelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi multiple transport selectu
+     * Sets the multiple selection option for the transport select
      */
     public function multiple(bool $multiple = true): self
     {
@@ -100,7 +100,7 @@ final readonly class SelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {
@@ -108,7 +108,7 @@ final readonly class SelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novym vstupnim stavem
+     * Creates a field with a new input state
      */
     protected function withInputState(AdminEditorInputState $input): static
     {

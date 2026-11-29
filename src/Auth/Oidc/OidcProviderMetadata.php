@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Auth\Oidc;
 use InvalidArgumentException;
 
 /**
- * Popisuje data prenosu identity pres OIDC
+ * Describes the identity data transfer process using OIDC
  */
 final readonly class OidcProviderMetadata
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      * @param list<string> $codeChallengeMethodsSupported
      */
     public function __construct(
@@ -39,7 +39,7 @@ final readonly class OidcProviderMetadata
     }
 
     /**
-     * Rozhoduje stav issuer
+     * Determines the issuer status
      */
     public function issuer(): string
     {
@@ -47,7 +47,7 @@ final readonly class OidcProviderMetadata
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu authorizationendpoint pro overeni identity
+     * Returns or processes the value of the authorization endpoint for identity verification
      */
     public function authorizationEndpoint(): string
     {
@@ -55,7 +55,7 @@ final readonly class OidcProviderMetadata
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu tokenendpoint pro overeni identity
+     * Returns or processes the value of the token endpoint for identity verification
      */
     public function tokenEndpoint(): string
     {
@@ -63,7 +63,7 @@ final readonly class OidcProviderMetadata
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu jwksuri pro overeni identity
+     * Returns or processes the value of jwksUri for identity verification
      */
     public function jwksUri(): string
     {
@@ -71,7 +71,7 @@ final readonly class OidcProviderMetadata
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu codechallengemethodssupported pro overeni identity
+     * Returns or processes the value of `codeChallengeMethodsSupported` for identity verification
      * @return list<string>
      */
     public function codeChallengeMethodsSupported(): array
@@ -80,7 +80,7 @@ final readonly class OidcProviderMetadata
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu endsessionendpoint pro overeni identity
+     * Returns or processes the endSessionEndpoint value for identity verification
      */
     public function endSessionEndpoint(): ?string
     {
@@ -88,7 +88,7 @@ final readonly class OidcProviderMetadata
     }
 
     /**
-     * Rozhoduje stav ishttpsuri
+     * Determines the value of isHttpsUri
      */
     private function isHttpsUri(string $uri): bool
     {

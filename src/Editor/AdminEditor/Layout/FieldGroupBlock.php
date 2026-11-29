@@ -18,12 +18,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\Editor\AdminEditor\AdminEditorBlock;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class FieldGroupBlock implements AdminEditorBlock
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param list<FieldColumn> $columns
      */
     public function __construct(private array $columns)
@@ -39,7 +39,7 @@ final readonly class FieldGroupBlock implements AdminEditorBlock
     }
 
     /**
-     * Zpracovava hodnotu columns v konfiguraci editoru
+     * Processes the `columns` value in the editor configuration
      * @return list<FieldColumn>
      */
     public function columns(): array

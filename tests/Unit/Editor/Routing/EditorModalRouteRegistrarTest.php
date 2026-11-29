@@ -25,7 +25,7 @@ use PHPUnit\Framework\TestCase;
 final class EditorModalRouteRegistrarTest extends TestCase
 {
     /**
-     * Overuje canonical create a edit URL shared modalniho transportu
+     * Verifies the canonical create and edit URL for the shared modal transport
      */
     public function testItRegistersGenericModalCreateAndEditRoutes(): void
     {
@@ -41,7 +41,7 @@ final class EditorModalRouteRegistrarTest extends TestCase
     }
 
     /**
-     * Overuje, ze legacy system modal route neni registrovana
+     * Verifies that the legacy system modal route is not registered
      */
     public function testItDoesNotRegisterLegacySystemModalRoutes(): void
     {
@@ -52,7 +52,7 @@ final class EditorModalRouteRegistrarTest extends TestCase
     }
 
     /**
-     * Registruje shared transport s fallbackem pro nezname Admin URL
+     * Registers a shared transport with a fallback for unknown Admin URLs
      */
     private function router(): Router
     {

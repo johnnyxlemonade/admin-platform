@@ -19,17 +19,17 @@ use Lemonade\Admin\Event\TransactionalEventCollector;
 use Lemonade\Cms\Content\CmsContentEvents;
 
 /**
- * Predava CMS udalosti standardnimu Admin auditnimu collectorovi
+ * Passes CMS events to the standard Admin audit collector
  */
 final readonly class CmsAdminEvents implements CmsContentEvents
 {
     /**
-     * Nastavuje collector aktualni auditovane transakce
+     * Sets the collector for currently audited transactions
      */
     public function __construct(private TransactionalEventCollector $events) {}
 
     /**
-     * Zaznamena CMS udalost se zachovanim identity modulu a entity
+     * Records the CMS event while preserving the module and entity identity
      *
      * @param array<string,mixed> $payload
      */
@@ -39,7 +39,7 @@ final readonly class CmsAdminEvents implements CmsContentEvents
     }
 
     /**
-     * Potvrdi, ze transakce neprovedla zadnou mutaci
+     * Confirms that the transaction has not made any changes
      */
     public function noOp(): void
     {

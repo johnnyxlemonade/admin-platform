@@ -19,7 +19,7 @@ use Lemonade\Admin\Action\ModuleActionRegistry;
 use Lemonade\Admin\Action\Presentation\ConfirmationDefinition;
 
 /**
- * Registruje management action transport pro editor a lifecycle oznameni
+ * Registers the management action transport for the editor and lifecycle notifications
  */
 final readonly class NotificationsActionRegistrar
 {
@@ -27,14 +27,14 @@ final readonly class NotificationsActionRegistrar
     public const string SAVE_HANDLER = 'admin.system.notifications.action.save';
 
     /**
-     * Nastavuje registry a handlery management action
+     * Configures and manages action registries and handlers
      */
     public function __construct(
         private ModuleActionRegistry $actions,
     ) {}
 
     /**
-     * Pripojuje editorove, jednotlive a hromadne lifecycle akce s jejich pravy
+     * Associates individual and bulk lifecycle actions with their corresponding permissions
      */
     public function register(): void
     {

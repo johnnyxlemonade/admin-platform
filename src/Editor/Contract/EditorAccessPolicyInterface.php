@@ -15,17 +15,17 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\Contract;
 
 /**
- * Urcuje operace, ktere muze editor vyzadovat od editoraccesspolicy
+ * Defines the operations that the editor may request from the editor access policy
  */
 interface EditorAccessPolicyInterface
 {
     /**
-     * Zpracovava hodnotu loadaccessdecision v konfiguraci editoru
+     * Processes the loadAccessDecision value in the editor configuration
      */
     public function loadAccessDecision(int $id): ?bool;
 
     /**
-     * Zpracovava hodnotu saveaccessdecision v konfiguraci editoru
+     * Handles the saveAccessDecision value in the editor configuration
      */
     public function saveAccessDecision(int $id): ?bool;
 }

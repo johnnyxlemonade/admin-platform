@@ -17,6 +17,6 @@ namespace Lemonade\Admin\Routing;
 use Lemonade\Framework\Routing\RouteRegistrarInterface;
 
 /**
- * Deklaruje relativni routy capability uvnitr admin namespace hosta
+ * Declares the capability for relative routes within the admin namespace of the host application
  */
 interface AdminRouteRegistrarInterface extends RouteRegistrarInterface {}

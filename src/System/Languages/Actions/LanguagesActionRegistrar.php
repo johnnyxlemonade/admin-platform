@@ -19,7 +19,7 @@ use Lemonade\Admin\Action\ModuleActionRegistry;
 use Lemonade\Admin\Action\Presentation\ConfirmationDefinition;
 
 /**
- * Registruje editorove a stavove akce systemovych jazyku
+ * Registers system language actions for editors and states
  */
 final readonly class LanguagesActionRegistrar
 {
@@ -33,7 +33,7 @@ final readonly class LanguagesActionRegistrar
     ) {}
 
     /**
-     * Prirazuje samostatna opravneni editoru, aktivace a zmeny vychoziho jazyka
+     * Assigns separate editor permissions, activation, and default language changes
      */
     public function register(): void
     {

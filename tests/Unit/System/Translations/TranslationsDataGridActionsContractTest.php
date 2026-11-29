@@ -40,12 +40,12 @@ use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 
 /**
- * Overuje modalni editaci a canonical selection contract gridu prekladu
+ * Verifies the modal editing and canonical selection contract for the translation grid
  */
 final class TranslationsDataGridActionsContractTest extends TestCase
 {
     /**
-     * Overuje, ze editace je dostupna i bez vlastni hodnoty a reset jen s ni
+     * Verifies that editing is always available and resetting requires an override
      */
     public function testRowActionsRespectOverrideStateAndEditPermission(): void
     {
@@ -72,7 +72,7 @@ final class TranslationsDataGridActionsContractTest extends TestCase
     }
 
     /**
-     * Overuje, ze hromadna akce aktivuje standardni vyber jen pro editujiciho uzivatele
+     * Verifies that the bulk action activates standard selection only for the user with edit permissions
      */
     public function testBulkResetEnablesCanonicalSelectionOnlyWithEditPermission(): void
     {
@@ -103,7 +103,7 @@ final class TranslationsDataGridActionsContractTest extends TestCase
     }
 
     /**
-     * Vraci serializovany radek s action presentation odpovidajici permission
+     * Returns a serialized row with the presentation action corresponding to the permission
      *
      * @return array<string,mixed>
      */
@@ -134,7 +134,7 @@ final class TranslationsDataGridActionsContractTest extends TestCase
     }
 
     /**
-     * Sestavuje grid s minimalnim source katalogem a daneho opravnenim
+     * Constructs a grid with a minimal source catalog and the specified permissions
      */
     private function grid(bool $canEdit): TranslationsDataGrid
     {
@@ -161,7 +161,7 @@ final class TranslationsDataGridActionsContractTest extends TestCase
     }
 
     /**
-     * Sestavuje autorizaci lokalniho uzivatele s volitelnym pravem editace
+     * Constructs a local user authorization with an optional edit permission
      */
     private function authorization(bool $canEdit): AuthorizationService
     {
@@ -184,7 +184,7 @@ final class TranslationsDataGridActionsContractTest extends TestCase
     }
 
     /**
-     * Sestavuje row reset action jen pro uzivatele s pravem editace
+     * Constructs the row reset action only for users with edit permissions
      */
     private function actionPresentation(bool $canEdit): ModuleActionPresentationFactory
     {
@@ -215,7 +215,7 @@ final class TranslationsDataGridActionsContractTest extends TestCase
     }
 
     /**
-     * Sestavuje URL generator pro modalni a hromadny action transport
+     * Generates URLs for modal and bulk action transport
      */
     private function urls(): UrlGenerator
     {

@@ -19,17 +19,17 @@ use Lemonade\Cms\Routing\Locale\PublicLocaleRegistryInterface;
 use Lemonade\Cms\Routing\Locale\PublicLocaleSnapshot;
 
 /**
- * Zpristupnuje systemovy katalog jazyku verejnemu CMS routovani
+ * Exposes the system language catalog to public CMS routing
  */
 final readonly class SystemPublicLocaleRegistry implements PublicLocaleRegistryInterface
 {
     /**
-     * Nastavuje canonical registry jazyku Admin platformy
+     * Configures the canonical language registry for the Admin platform
      */
     public function __construct(private readonly LanguageRegistry $languages) {}
 
     /**
-     * Vrati jeden cached snapshot systemovych jazyku pro public routing
+     * Returns a cached snapshot of the system languages for public routing
      */
     public function snapshot(): PublicLocaleSnapshot
     {

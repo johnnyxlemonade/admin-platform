@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Install;
 
 /**
- * Vymezuje vysledne stavy instalacniho kroku
+ * Defines the final state of the installation step
  */
 enum InstallStepStatus: string
 {

@@ -17,6 +17,6 @@ namespace Lemonade\Admin\System\Users\Exceptions;
 use RuntimeException;
 
 /**
- * Oznamuje, ze pozadovany uzivatel neni dostupny pro Users operaci
+ * Indicates that the requested user is not available for the Users operation
  */
 final class UserNotFoundException extends RuntimeException {}

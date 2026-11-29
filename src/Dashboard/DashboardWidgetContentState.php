@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Dashboard;
 
 /**
- * Rozlisuje pripraveny a prazdny obsah dashboardoveho widgetu
+ * Distinguishes between prepared and empty content of dashboard widgets
  */
 enum DashboardWidgetContentState: string
 {

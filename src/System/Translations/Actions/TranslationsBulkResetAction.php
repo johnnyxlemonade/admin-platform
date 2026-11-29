@@ -25,14 +25,14 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Obnovuje vybrane source preklady odstranenim jejich existujicich override hodnot
+ * Restores selected source translations by removing their existing override values
  */
 final readonly class TranslationsBulkResetAction implements ModuleActionHandlerInterface
 {
     private const int MAXIMUM_BATCH_SIZE = 100;
 
     /**
-     * Nastavuje source katalog a canonical service pro auditovane odstraneni hodnot
+     * Sets the source directory and canonical service for auditing the deletion of values
      */
     public function __construct(
         private TranslationsCatalog $catalog,
@@ -40,7 +40,7 @@ final readonly class TranslationsBulkResetAction implements ModuleActionHandlerI
     ) {}
 
     /**
-     * Overuje vyber a obnovuje jen identity s aktualne ulozenym override
+     * Verifies the selection and restores only the identities with the currently stored override
      *
      * @param array<string,mixed> $payload
      */
@@ -72,7 +72,7 @@ final readonly class TranslationsBulkResetAction implements ModuleActionHandlerI
     }
 
     /**
-     * Normalizuje jedinecny a omezeny vyber DataGridu
+     * Normalizes a unique and limited selection from the DataGrid
      *
      * @param array<string,mixed> $payload
      * @return list<int>

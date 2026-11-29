@@ -17,19 +17,19 @@ namespace Lemonade\Admin\Localization;
 use Lemonade\Framework\Localization\TranslatorInterface;
 
 /**
- * Sklada preklady administrace do hierarchie pro klientsky loader
+ * Organizes administrative translations into a hierarchical structure for the client loader
  */
 final readonly class ClientTranslationCatalog
 {
     /**
-     * Nastavuje prekladac, ktery poskytuje zdrojove skupiny
+     * Sets up the translator that provides source groups
      */
     public function __construct(
         private TranslatorInterface $translator,
     ) {}
 
     /**
-     * Prevadi plochou skupinu prekladu do hierarchie pro prohlizec
+     * Converts a flat translation group into a hierarchical structure for the viewer
      *
      * @return array<string, mixed>
      */
@@ -45,7 +45,7 @@ final readonly class ClientTranslationCatalog
     }
 
     /**
-     * Vklada hodnotu pod teckove rozdeleny klic do katalogu
+     * Adds a value to a key divided by a tilde in the catalog
      *
      * @param array<string, mixed> $catalog
      */

@@ -18,7 +18,7 @@ use Lemonade\Admin\Authorization\CurrentPrincipalProviderInterface;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Poskytuje aktualniho uzivatele administrace
+ * Provides the current administrator user
  */
 final class CurrentUserProvider implements CurrentPrincipalProviderInterface
 {
@@ -33,7 +33,7 @@ final class CurrentUserProvider implements CurrentPrincipalProviderInterface
     private ?AdminPrincipalInterface $resolvedCurrentPrincipal = null;
 
     /**
-     * Nastavi sluzby pro nacteni prihlaseneho uzivatele
+     * Configures the services for loading the logged-in user
      */
     public function __construct(
         private readonly AuthenticationService $authentication,
@@ -41,7 +41,7 @@ final class CurrentUserProvider implements CurrentPrincipalProviderInterface
     ) {}
 
     /**
-     * Vrati aktivniho uzivatele odpovidajiciho aktualni relaci
+     * Returns the active user corresponding to the current session
      */
     public function currentUser(): ?AuthenticatedUser
     {
@@ -74,7 +74,7 @@ final class CurrentUserProvider implements CurrentPrincipalProviderInterface
     }
 
     /**
-     * Vrati lokalni principal aktualniho uzivatele
+     * Returns the current user's principal
      */
     public function currentPrincipal(): ?AdminPrincipalInterface
     {
@@ -93,7 +93,7 @@ final class CurrentUserProvider implements CurrentPrincipalProviderInterface
     }
 
     /**
-     * Zahodi hodnoty ulozene pro aktualni relaci
+     * Clears the values stored for the current session
      */
     public function invalidate(): void
     {

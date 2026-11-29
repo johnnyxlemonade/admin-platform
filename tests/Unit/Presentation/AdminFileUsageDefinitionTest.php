@@ -22,12 +22,12 @@ use Lemonade\Framework\Upload\Config\ImageUploadProfileConfig;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje explicitni image profil pro polymorfni generic file usage
+ * Verifies the explicit image profile for polymorphic generic file usage
  */
 final class AdminFileUsageDefinitionTest extends TestCase
 {
     /**
-     * Overi ze generic usage muze deklarovat samostatny image profil
+     * Verifies that a generic usage definition can declare a separate image profile
      */
     public function testGenericUsageExposesOptionalImageProfile(): void
     {
@@ -45,7 +45,7 @@ final class AdminFileUsageDefinitionTest extends TestCase
     }
 
     /**
-     * Overi ze cisty image usage neprijima polymorfni image profil
+     * Verifies that a clean image usage definition does not accept a polymorphic image profile
      */
     public function testImageUsageRejectsPolymorphicImageProfile(): void
     {
@@ -63,7 +63,7 @@ final class AdminFileUsageDefinitionTest extends TestCase
     }
 
     /**
-     * Overi ze rich-text files zachovaji polymorfni attachment kontrakt
+     * Verifies that rich-text files preserve the polymorphic attachment contract
      */
     public function testRichTextFilesUseThePolymorphicGenericFileContract(): void
     {
@@ -78,7 +78,7 @@ final class AdminFileUsageDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje ze image attachment zvoli image profil uz pred chunk session
+     * Verifies that the image attachment selects the image pipeline before the chunk session
      */
     public function testFileUsageSelectsImagePipelineForAllowedImageExtension(): void
     {
@@ -89,7 +89,7 @@ final class AdminFileUsageDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje ze dokumentova priloha zustane v generic file pipeline
+     * Verifies that the document attachment remains within the generic file pipeline
      */
     public function testFileUsageKeepsGenericPipelineForDocumentExtension(): void
     {
@@ -100,7 +100,7 @@ final class AdminFileUsageDefinitionTest extends TestCase
     }
 
     /**
-     * Overuje stabilni profily thumbnailu, galerie a obou rich-text uploadu
+     * Verifies the stability of thumbnail profiles, galleries, and both rich-text uploads
      */
     public function testCmsCapabilitiesSelectTheirConfiguredPipelineBeforeChunkStart(): void
     {
@@ -136,7 +136,7 @@ final class AdminFileUsageDefinitionTest extends TestCase
     }
 
     /**
-     * Vytvori polymorfni attachment usage pouzivanou CMS moduly
+     * Creates a polymorphic attachment usage that is used by CMS modules
      */
     private function attachmentDefinition(): AdminFileUsageDefinition
     {
@@ -152,7 +152,7 @@ final class AdminFileUsageDefinitionTest extends TestCase
     }
 
     /**
-     * Vytvori aktualni admin image profil pro rozhodnuti pred chunk session
+     * Builds the current admin image profile for use before a chunk upload session starts
      */
     private function imageProfile(): ImageUploadProfileConfig
     {

@@ -22,7 +22,7 @@ use Lemonade\Admin\Module\AdminNavigationGroup;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Definuje centralni management katalogu sdilenych system_file zaznamu
+ * Defines the central management catalog for shared system_file records
  */
 final readonly class MediaModuleDefinition implements AdminModuleDefinitionInterface
 {
@@ -37,7 +37,7 @@ final readonly class MediaModuleDefinition implements AdminModuleDefinitionInter
     }
 
     /**
-     * Deklaruje prava pro cteni katalogu a upravu presentation metadat souboru
+     * Declares permissions for reading the catalog and editing file presentation metadata
      *
      * @return list<PermissionDefinition>
      */
@@ -55,7 +55,7 @@ final readonly class MediaModuleDefinition implements AdminModuleDefinitionInter
     }
 
     /**
-     * Shared file eventy patri skutecnemu ownerovi souboru, ne Media katalogu
+     * Shared file events belong to the actual file owner, not the Media catalog
      *
      * @return list<AuditEventDefinition>
      */

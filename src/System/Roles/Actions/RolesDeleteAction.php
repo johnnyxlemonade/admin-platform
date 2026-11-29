@@ -25,17 +25,17 @@ use Lemonade\Admin\System\Roles\Services\RoleService;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 
 /**
- * Prevadi soft delete role na shared action response
+ * Converts soft delete role to a shared action response
  */
 final readonly class RolesDeleteAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavuje sluzbu vlastnici deletion invarianty role
+     * Sets the deletion invariant service for the role owner
      */
     public function __construct(private readonly RoleService $roles) {}
 
     /**
-     * Deleguje soft delete do sluzby a prelozi domenove odmitnuti pro Admin transport
+     * Delegates soft delete to the service and translates the domain rejection for the Admin transport
      */
     public function execute(?int $id, array $payload): ModuleActionResult
     {

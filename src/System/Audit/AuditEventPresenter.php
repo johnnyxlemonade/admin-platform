@@ -19,7 +19,7 @@ use Lemonade\Admin\Icon\AdminIcon;
 use Lemonade\Framework\Localization\TranslatorInterface;
 
 /**
- * Prevadi auditni udalosti na lokalizovane texty, aktery a ikony pro administraci
+ * Translates audit events into localized text, actors, and icons for administration
  */
 final readonly class AuditEventPresenter
 {
@@ -29,7 +29,7 @@ final readonly class AuditEventPresenter
     ) {}
 
     /**
-     * Sklada lokalizovany popis udalosti z registrovane prezentace a payloadu
+     * Composes the localized event description from the registered presenter and payload
      *
      * @param array<string, mixed> $payload
      */
@@ -47,7 +47,7 @@ final readonly class AuditEventPresenter
     }
 
     /**
-     * Urci zobrazovane oznaceni aktera vcetne systemovych a externich udalosti
+     * Determines the displayed actor label, including system and external event information
      *
      * @param array{actor_email:string|null,actor_first_name:string|null,actor_last_name:string|null,actor_user_id:int|null,...} $event
      */
@@ -75,7 +75,7 @@ final readonly class AuditEventPresenter
     }
 
     /**
-     * Vybere ikonu registrovane udalosti nebo vychozi ikonu auditu
+     * Selects the icon for a registered event or the default audit icon
      */
     public function icon(string $eventCode): AdminIcon
     {
@@ -83,7 +83,7 @@ final readonly class AuditEventPresenter
     }
 
     /**
-     * Urci zobrazovany cil udalosti z prezentace, payloadu nebo klice entity
+     * Determines the target event from the presentation, payload, or entity key
      *
      * @param array<string, mixed> $payload
      */
@@ -108,7 +108,7 @@ final readonly class AuditEventPresenter
     }
 
     /**
-     * Lokalizuje nazev modulu, pokud ma registrovanou prezentaci
+     * Localizes the module name if its presentation is registered
      */
     public function moduleLabel(string $moduleCode): string
     {
@@ -118,7 +118,7 @@ final readonly class AuditEventPresenter
     }
 
     /**
-     * Ponecha z payloadu jen skalary pouzitelne jako parametry prekladu
+     * Keeps only scalars from the payload that can be used as translation parameters
      *
      * @param array<string, mixed> $payload
      * @return array<string, string>

@@ -23,7 +23,7 @@ use Lemonade\Admin\Module\AdminNavigationGroup;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Deklaruje navigaci a management prava systemovych oznameni
+ * Declares navigation and management of system notification permissions
  */
 final readonly class NotificationsModuleDefinition implements AdminModuleDefinitionInterface
 {
@@ -46,20 +46,20 @@ final readonly class NotificationsModuleDefinition implements AdminModuleDefinit
     }
 
     /**
-     * Deklaruje prava pro management editoru, lifecycle a zobrazeni prehledu
+     * Declares permissions for editor management, lifecycle, and overview display
      *
      * @return list<PermissionDefinition>
      */
     public function permissionDefinitions(): array
     {
         return [
-            // Umoznuje zobrazit prehled systemovych oznameni
+            // Displays an overview of system notifications
             new PermissionDefinition(
                 code: 'system.notifications.view',
                 moduleCode: $this->code(),
                 nameKey: 'notifications.permissions.view',
             ),
-            // Umoznuje publikovat a upravovat systemova oznameni
+            // Enables the publishing and modification of system notifications
             new PermissionDefinition(
                 code: 'system.notifications.publish',
                 moduleCode: $this->code(),
@@ -67,7 +67,7 @@ final readonly class NotificationsModuleDefinition implements AdminModuleDefinit
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.notifications.view'],
             ),
-            // Umoznuje aktivovat neaktivni oznameni
+            // Enables the activation of inactive notifications
             new PermissionDefinition(
                 code: 'system.notifications.activate',
                 moduleCode: $this->code(),
@@ -75,7 +75,7 @@ final readonly class NotificationsModuleDefinition implements AdminModuleDefinit
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.notifications.view'],
             ),
-            // Umoznuje deaktivovat aktivni oznameni
+            // Enables the deactivation of active notifications
             new PermissionDefinition(
                 code: 'system.notifications.deactivate',
                 moduleCode: $this->code(),
@@ -83,7 +83,7 @@ final readonly class NotificationsModuleDefinition implements AdminModuleDefinit
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.notifications.view'],
             ),
-            // Umoznuje presunout oznameni do kosu
+            // Allows moving notifications to the trash
             new PermissionDefinition(
                 code: 'system.notifications.delete',
                 moduleCode: $this->code(),
@@ -91,7 +91,7 @@ final readonly class NotificationsModuleDefinition implements AdminModuleDefinit
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.notifications.view'],
             ),
-            // Umoznuje obnovit oznameni z kosu
+            // Allows for the restoration of notifications from the trash
             new PermissionDefinition(
                 code: 'system.notifications.restore',
                 moduleCode: $this->code(),
@@ -99,7 +99,7 @@ final readonly class NotificationsModuleDefinition implements AdminModuleDefinit
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.notifications.view'],
             ),
-            // Umoznuje obnovit stav zobrazeni oznameni pro prijemce
+            // Allows restoring the notification display state for the recipient
             new PermissionDefinition(
                 code: 'system.notifications.reset_display',
                 moduleCode: $this->code(),
@@ -111,7 +111,7 @@ final readonly class NotificationsModuleDefinition implements AdminModuleDefinit
     }
 
     /**
-     * Deklaruje presentation udalosti publikovani a lifecycle oznameni
+     * Declares publication events and lifecycle notifications
      *
      * @return list<AuditEventDefinition>
      */

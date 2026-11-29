@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Auth\Oidc;
 use Lemonade\Admin\Auth\Oidc\Contract\OpenIdConnectClientInterface;
 
 /**
- * Ridi odhlaseni pres OIDC poskytovatele
+ * Handles logout via the OIDC provider
  */
 final readonly class OidcLogoutService
 {

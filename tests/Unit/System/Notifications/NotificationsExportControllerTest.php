@@ -36,12 +36,12 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 /**
- * Overuje HTTP kontrakt CSV exportu oznameni
+ * Verifies the HTTP contract for the notification export to CSV
  */
 final class NotificationsExportControllerTest extends TestCase
 {
     /**
-     * Overi CSV download hlavicky a iterovatelne telo odpovedi
+     * Verifies the CSV download header and the iterable body of the response
      */
     public function testExportReturnsCsvAttachmentForExistingSelection(): void
     {
@@ -85,7 +85,7 @@ final class NotificationsExportControllerTest extends TestCase
     }
 
     /**
-     * Vytvori autorizaci s opravnenim pro nacteni oznameni
+     * Creates an authorization with permission to load notifications
      */
     private function authorization(): AuthorizationService
     {
@@ -103,7 +103,7 @@ final class NotificationsExportControllerTest extends TestCase
     }
 
     /**
-     * Vytvori vysledek databazoveho dotazu z predanych radku
+     * Creates the result of a database query from the provided row
      *
      * @param list<array<string, int|string|null>> $rows
      */

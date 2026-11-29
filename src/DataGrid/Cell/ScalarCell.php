@@ -15,17 +15,17 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid\Cell;
 
 /**
- * Zobrazuje jednoduchou hodnotu bunky
+ * Displays a simple cell value
  */
 final readonly class ScalarCell implements DataGridCell
 {
     /**
-     * Vytvori skalarni hodnotu bunky
+     * Creates a scalar value for the cell
      */
     public function __construct(private string|int $value) {}
 
     /**
-     * Vrati skalarni hodnotu bunky
+     * Returns the scalar value of the cell
      */
     public function value(): string|int
     {

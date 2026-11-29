@@ -20,12 +20,12 @@ use Lemonade\Admin\Icon\AdminIcon;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje primary akci nad existujicim editor action formularem
+ * Verifies the primary action on an existing editor action form
  */
 final class DataGridPrimaryActionTest extends TestCase
 {
     /**
-     * Primary action drzi jeden canonical formular bez duplikace transportnich hodnot
+     * The primary action uses one canonical form without duplicating transport values
      */
     public function testActionUsesExistingEditorFormDefinition(): void
     {

@@ -15,6 +15,6 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid\Cell;
 
 /**
- * Definuje hodnotu bunky datove tabulky
+ * Defines the value of a data grid cell
  */
 interface DataGridCell {}

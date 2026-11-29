@@ -17,6 +17,6 @@ namespace Lemonade\Admin\Editor\Exception;
 use RuntimeException;
 
 /**
- * Oznamuje chybu pri editorentitynotfound
+ * Indicates an error when the specified editor entity is not found
  */
 final class EditorEntityNotFoundException extends RuntimeException {}

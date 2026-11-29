@@ -23,7 +23,7 @@ use Lemonade\Framework\Session\Flash\FlashBagInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Prevadi chyby autorizace na odpovedi administrace
+ * Converts authorization errors into administration responses
  */
 final readonly class AdminAuthorizationResponseHandler
 {
@@ -35,7 +35,7 @@ final readonly class AdminAuthorizationResponseHandler
     public const string RECORD_CONFLICT_MESSAGE_KEY = 'admin.editor.record_conflict';
 
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private HttpRequestInspector $requests,
@@ -43,7 +43,7 @@ final readonly class AdminAuthorizationResponseHandler
     ) {}
 
     /**
-     * Rozhoduje, zda plati podminka wantsjson
+     * Determines whether the "wantsJson" condition is met
      */
     public function wantsJson(ServerRequestInterface $request): bool
     {
@@ -57,7 +57,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok flashforbidden v HTTP toku administrace
+     * Handles the flashForbidden step in the administration HTTP flow
      */
     public function flashForbidden(FlashBagInterface $flash): void
     {
@@ -65,7 +65,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok flashrecordnotfound v HTTP toku administrace
+     * Handles the flashrecordnotfound step in the administration HTTP flow
      */
     public function flashRecordNotFound(FlashBagInterface $flash): void
     {
@@ -73,7 +73,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok flashrecordlocked v HTTP toku administrace
+     * Handles the flashrecordlocked step in the administration HTTP flow
      */
     public function flashRecordLocked(FlashBagInterface $flash, ?EditorLockOwner $owner = null, ?EditorLockConflictMessage $message = null): void
     {
@@ -87,7 +87,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok flashrecordconflict v HTTP toku administrace
+     * Handles the flashrecordconflict step in the administration HTTP flow
      */
     public function flashRecordConflict(FlashBagInterface $flash): void
     {
@@ -95,7 +95,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok forbiddenpayload v HTTP toku administrace
+     * Handles the forbiddenPayload step in the administration HTTP flow
      * @return array{success:false,error:array{code:string,messageKey:string},messageKey:string}
      */
     public function forbiddenPayload(AdminErrorCode $code = AdminErrorCode::PERMISSION_DENIED): array
@@ -108,7 +108,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok recordnotfoundpayload v HTTP toku administrace
+     * Handles the recordNotFoundPayload step in the administration HTTP flow
      * @return array{success:false,error:array{code:string,messageKey:string},messageKey:string}
      */
     public function recordNotFoundPayload(): array
@@ -121,7 +121,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok recordconflictpayload v HTTP toku administrace
+     * Handles the recordconflictpayload step in the administration HTTP flow
      * @return array{success:false,error:array{code:string,messageKey:string},messageKey:string}
      */
     public function recordConflictPayload(): array
@@ -134,7 +134,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok moduleactionconflictpayload v HTTP toku administrace
+     * Handles the moduleActionConflictPayload step in the administration HTTP flow
      * @return array{success:false,error:array{code:string,messageKey:string,lockedBy?:array{userId:int|null,displayName:string}|null},messageKey:string,messageParams?:array<string,string>}
      */
     public function moduleActionConflictPayload(ModuleActionException $exception): array
@@ -147,7 +147,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok recordlockedpayload v HTTP toku administrace
+     * Handles the recordLockedPayload step in the administration HTTP flow
      * @return array{success:false,error:array{code:string,messageKey:string,lockedBy:array{userId:int|null,displayName:string}|null},messageKey:string,messageParams:array<string,string>}
      */
     public function recordLockedPayload(?EditorLockOwner $owner = null, ?EditorLockConflictMessage $message = null): array
@@ -165,7 +165,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok lockconflictmessagekey v HTTP toku administrace
+     * Handles the lockconflictmessagekey step in the administration HTTP flow
      */
     private function lockConflictMessageKey(?EditorLockOwner $owner, ?EditorLockConflictMessage $message): string
     {
@@ -179,7 +179,7 @@ final readonly class AdminAuthorizationResponseHandler
     }
 
     /**
-     * Zpracovava krok lockconflictmessageparams v HTTP toku administrace
+     * Handles the lockConflictMessageParams step in the administration HTTP flow
      * @return array<string, string>
      */
     private function lockConflictMessageParams(?EditorLockOwner $owner, ?EditorLockConflictMessage $message): array

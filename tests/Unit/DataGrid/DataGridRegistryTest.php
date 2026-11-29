@@ -18,12 +18,12 @@ use Lemonade\Admin\DataGrid\DataGridRegistry;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje root-safe katalog datagrid provideru
+ * Verifies that the DataGrid provider catalog is safe to register in the root container
  */
 final class DataGridRegistryTest extends TestCase
 {
     /**
-     * Overuje registraci service ID bez runtime instance
+     * Verifies the registration of a service ID without a runtime instance
      */
     public function testItRegistersProviderServiceIdByStableModuleCode(): void
     {

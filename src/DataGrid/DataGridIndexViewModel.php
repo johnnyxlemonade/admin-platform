@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid;
 
 /**
- * Poskytuje data pro zobrazeni datove tabulky modulu
+ * Provides data for displaying the data table module
  */
 final readonly class DataGridIndexViewModel
 {
     /**
-     * Vytvori data stranky gridu s texty a volitelnou primarni akci
+     * Creates the data for the grid page, including text and an optional primary action
      */
     public function __construct(
         private string $moduleCode,
@@ -38,7 +38,7 @@ final readonly class DataGridIndexViewModel
     ) {}
 
     /**
-     * Vrati kod modulu gridu
+     * Returns the grid module code
      */
     public function moduleCode(): string
     {
@@ -46,7 +46,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vrati nadpis stranky gridu
+     * Returns the grid page title
      */
     public function title(): string
     {
@@ -54,7 +54,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vrati volitelny popis stranky gridu
+     * Returns an optional description for the grid page
      */
     public function description(): ?string
     {
@@ -62,7 +62,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vrati endpoint DataGrid transportu
+     * Returns the DataGrid transport endpoint
      */
     public function endpoint(): string
     {
@@ -70,7 +70,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vrati definici gridu
+     * Returns the grid definition
      */
     public function definition(): DataGridDefinition
     {
@@ -78,7 +78,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vrati volitelnou primarni akci stranky
+     * Returns the optional primary action for the page
      */
     public function primaryAction(): ?DataGridPrimaryAction
     {
@@ -86,7 +86,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vrati text nacitani gridu
+     * Returns the loading text for the grid
      */
     public function loadingText(): string
     {
@@ -94,7 +94,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vrati text prazdneho gridu
+     * Returns the text for an empty grid
      */
     public function emptyText(): string
     {
@@ -102,7 +102,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vrati text chyby gridu
+     * Returns the grid error text
      */
     public function errorText(): string
     {
@@ -110,7 +110,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vrati volitelnou CSS tridu gridu
+     * Returns an optional CSS class for the grid
      */
     public function gridClass(): ?string
     {
@@ -118,7 +118,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Vraci volitelnou prekladovou skupinu gridu
+     * Returns an optional translation group for the grid
      */
     public function translationGroup(): ?string
     {
@@ -126,7 +126,7 @@ final readonly class DataGridIndexViewModel
     }
 
     /**
-     * Urcuje zda se nadpis gridu preklada
+     * Determines whether the grid title is translated
      */
     public function translateTitle(): bool
     {

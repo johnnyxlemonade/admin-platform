@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\AdminEditor\Field;
 use InvalidArgumentException;
 
 /**
- * Definuje plain nebo rich-text textarea vcetne upload capabilities
+ * Defines a plain or rich-text textarea, including upload capabilities
  */
 final readonly class TextareaField extends AdminEditorInputFieldDefinition
 {
     /**
-     * Nastavi presne typovanou konfiguraci textarea
+     * Sets the precisely typed configuration for a textarea
      */
     private function __construct(
         AdminEditorFieldCommon $common,
@@ -37,7 +37,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori textarea z factory facade
+     * Creates a textarea using a factory facade
      */
     public static function create(string $name, string $label = '', ?string $labelKey = null): self
     {
@@ -45,7 +45,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati zalozni placeholder
+     * Returns the fallback placeholder text
      */
     public function placeholderText(): ?string
     {
@@ -53,7 +53,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati prekladovy klic placeholderu
+     * Returns the placeholder translation key
      */
     public function placeholderKey(): ?string
     {
@@ -61,7 +61,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Rozhodne zda textarea pouziva rich-text editor
+     * Determine whether the textarea uses a rich-text editor
      */
     public function isRichText(): bool
     {
@@ -69,7 +69,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Rozhodne zda rich-text povoluje image upload
+     * Determine whether rich text editing supports image uploads
      */
     public function hasImageUpload(): bool
     {
@@ -77,7 +77,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Rozhodne zda rich-text povoluje file upload
+     * Determine whether rich text editing allows file uploads
      */
     public function hasFileUpload(): bool
     {
@@ -85,7 +85,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi placeholder a jeho volitelny prekladovy klic
+     * Sets the placeholder and its optional translation key
      */
     public function placeholder(string $placeholder, ?string $key = null): self
     {
@@ -93,7 +93,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi rich-text a jeho upload capabilities v jednom kroku
+     * Configures rich text editing and upload capabilities in a single step
      */
     public function richText(bool $enabled = true, bool $imageUpload = false, bool $fileUpload = false): self
     {
@@ -109,7 +109,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi image upload jiz aktivniho rich-textu
+     * Enables image upload for an active rich-text editor
      */
     public function imageUpload(bool $enabled = true): self
     {
@@ -121,7 +121,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi file upload jiz aktivniho rich-textu
+     * Sets the file upload for the currently active rich-text editor
      */
     public function fileUpload(bool $enabled = true): self
     {
@@ -133,7 +133,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {
@@ -141,7 +141,7 @@ final readonly class TextareaField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novym vstupnim stavem
+     * Creates a field with a new input state
      */
     protected function withInputState(AdminEditorInputState $input): static
     {

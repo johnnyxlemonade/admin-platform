@@ -25,7 +25,7 @@ use Lemonade\Framework\Security\Csrf\CsrfTokenManager;
 use Lemonade\Framework\Session\Contract\SessionInterface;
 
 /**
- * Ridi prihlaseni a ukonceni relace administrace
+ * Handles administrator login and session termination
  */
 final readonly class AuthenticationService
 {
@@ -38,7 +38,7 @@ final readonly class AuthenticationService
     private const int IDLE_TIMEOUT_SECONDS = 1200;
 
     /**
-     * Nastavi zavislosti pro prihlaseni, odhlaseni a audit
+     * Configures dependencies for login, logout, and auditing
      */
     public function __construct(
         private LocalAuthenticationProvider $localAuthentication,
@@ -51,7 +51,7 @@ final readonly class AuthenticationService
     ) {}
 
     /**
-     * Overi lokalni prihlasovaci udaje
+     * Verifies local login credentials
      */
     public function authenticateLocal(string $identifier, string $password): AuthenticationAttempt
     {
@@ -59,7 +59,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Obnovi anonymni relaci po prvnim faktoru pred ulozenim MFA challenge
+     * Renews the anonymous session after the first factor and before storing the MFA challenge
      */
     public function beginMfaChallenge(): void
     {
@@ -69,7 +69,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Zalozi lokalni relaci uzivatele a zapise audit prihlaseni
+     * Establishes a local user session and records the login audit
      */
     public function login(AuthenticatedUser $user, bool $mfa = false): void
     {
@@ -91,7 +91,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Zalozi OIDC relaci uzivatele a zapise audit prihlaseni
+     * Establishes an OIDC user session and records the login audit
      */
     public function loginOidc(int $userId, string $providerKey, string $idToken, string $issuer = '', string $subject = ''): void
     {
@@ -121,7 +121,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Ukonci relaci a zapise audit odhlaseni prihlaseneho uzivatele
+     * Ends the session and records the user's logout audit
      */
     public function logout(): void
     {
@@ -144,7 +144,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Vrati identifikator uzivatele ulozeny v relaci
+     * Returns the user identifier stored in the session
      */
     public function sessionUserId(): ?int
     {
@@ -154,7 +154,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Overuje canonical idle a absolutni lifetime aktualni Admin relace
+     * Verifies the canonical idle and absolute lifetime of the current Admin session
      */
     public function hasActiveSession(): bool
     {
@@ -162,7 +162,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Vraci aktualni odvozeny stav administracni relace
+     * Returns the current derived state of the administrative session
      */
     public function sessionState(): AdminSessionState
     {
@@ -193,7 +193,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Posouva idle aktivitu pouze pro explicitni heartbeat platne relace
+     * Moves the idle activity only for explicit heartbeat valid sessions
      */
     public function heartbeat(): bool
     {
@@ -207,7 +207,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Obnovi pouze idle aktivitu uspesne znovu overene uzamcene relace
+     * Re-enables only idle, successfully re-authenticated, locked sessions
      */
     public function unlock(): bool
     {
@@ -221,7 +221,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Vrati OIDC souvislosti potrebne pro odhlaseni pokud jsou ulozene v relaci
+     * Returns the OIDC context required for logout if it is stored in the session
      *
      * @return array{kind:string,providerKey:string}|null
      */
@@ -241,7 +241,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Vrati ID token potrebny pro OIDC odhlaseni pokud je ulozeny v relaci
+     * Returns the ID token required for OIDC logout if it is stored in the session
      */
     public function oidcLogoutIdToken(): ?string
     {
@@ -251,7 +251,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Vraci identitu, kterou musi OIDC reautentizace potvrdit
+     * Returns the identity that must be re-authenticated by OIDC
      *
      * @return array{providerKey:string,issuer:string,subject:string}|null
      */
@@ -266,7 +266,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Aktualizuje token pouzivany pouze pro nasledne OIDC odhlaseni
+     * Updates the token used only for subsequent OIDC logout
      */
     public function replaceOidcLogoutIdToken(string $idToken): void
     {
@@ -274,7 +274,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Nastavuje shodny login cas pro absolutni i idle lifetime nove relace
+     * Sets the login time for both absolute and idle lifetime of new sessions to be the same
      */
     private function establishSessionLifetime(): void
     {
@@ -284,7 +284,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Odstranuje pouze identitu a casove udaje ukoncene Admin relace
+     * Removes only the identity and timestamp data associated with an authenticated session initiated by an administrator
      */
     private function clearAuthenticatedSession(): void
     {
@@ -297,7 +297,7 @@ final readonly class AuthenticationService
     }
 
     /**
-     * Vraci aktualni Unix timestamp z frameworkovych hodin nebo systemu
+     * Returns the current Unix timestamp from the framework's clock or system
      */
     private function nowTimestamp(): int
     {

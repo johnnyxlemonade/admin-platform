@@ -20,19 +20,19 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari katalog systemovych jazyku
+ * Creates a system language catalog
  */
 final readonly class CreateCoreLanguages implements MigrationInterface
 {
     /**
-     * Prijima pripojeni pro canonical seed jazyka
+     * Accepts a connection for the canonical seed language
      */
     public function __construct(
         private DatabaseDriverInterface $database,
     ) {}
 
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -40,7 +40,7 @@ final readonly class CreateCoreLanguages implements MigrationInterface
     }
 
     /**
-     * Vytvari katalog jazyku a seed vychozi cestiny
+     * Creates a language catalog and seeds the default Czech language
      */
     public function up(Schema $schema): void
     {

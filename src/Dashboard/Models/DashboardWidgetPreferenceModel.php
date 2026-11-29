@@ -18,7 +18,7 @@ use Lemonade\Admin\Dashboard\DashboardWidgetSize;
 use Lemonade\Framework\Database\Model;
 
 /**
- * Zprostredkuje ulozene preference widgetu
+ * Mediates stored widget preferences
  */
 final class DashboardWidgetPreferenceModel extends Model
 {
@@ -28,7 +28,7 @@ final class DashboardWidgetPreferenceModel extends Model
     protected array $allowedFields = ['user_id', 'owner_key', 'widget_code', 'personal_pinned', 'position', 'size'];
 
     /**
-     * Vrati ulozenou preferenci widgetu pro vlastnika
+     * Returns the saved widget preferences for the owner
      *
      * @return array<string, mixed>|null
      */
@@ -38,7 +38,7 @@ final class DashboardWidgetPreferenceModel extends Model
     }
 
     /**
-     * Vrati aktivni preference widgetu serazene pro rozlozeni
+     * Returns the active widget preferences, sorted by layout
      *
      * @return list<array<string, mixed>>
      */
@@ -48,7 +48,7 @@ final class DashboardWidgetPreferenceModel extends Model
     }
 
     /**
-     * Obnovi nebo vytvori osobni pripnuti widgetu
+     * Restores or creates a personal widget preference
      */
     public function restoreOrCreatePersonalPin(string $ownerKey, int|null $userId, string $widgetCode, int $position, DashboardWidgetSize $fallbackSize): int
     {
@@ -74,7 +74,7 @@ final class DashboardWidgetPreferenceModel extends Model
     }
 
     /**
-     * Obnovi nebo vytvori preferenci rozlozeni widgetu
+     * Restores or creates a widget layout preference
      */
     public function restoreOrCreateLayoutPreference(string $ownerKey, int|null $userId, string $widgetCode, int $position, DashboardWidgetSize $size): int
     {

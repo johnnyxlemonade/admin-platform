@@ -20,12 +20,12 @@ use Lemonade\Framework\Core\DependentServiceProviderInterface;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Pripravuje zavislosti builtin systemovych modulu
+ * Prepares the dependencies for the built-in system module
  */
 final readonly class SystemModuleServiceProvider implements ServiceProviderInterface, DependentServiceProviderInterface
 {
     /**
-     * Urcuje registry potrebne pro skupiny systemove navigace
+     * Specifies the registry required for system navigation groups
      *
      * @return list<class-string>
      */
@@ -35,7 +35,7 @@ final readonly class SystemModuleServiceProvider implements ServiceProviderInter
     }
 
     /**
-     * Nepridava runtime sluzby mimo deklarovane zavislosti modulu
+     * Does not add runtime services outside of the module's declared dependencies
      */
     public function register(ContainerBuilderInterface $container): void {}
 }

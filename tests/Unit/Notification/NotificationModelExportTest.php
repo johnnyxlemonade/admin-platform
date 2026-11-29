@@ -20,12 +20,12 @@ use Lemonade\Framework\Database\DatabaseResultInterface;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje davkovou reportni projekci oznameni
+ * Verifies the batch report projection of the notification
  */
 final class NotificationModelExportTest extends TestCase
 {
     /**
-     * Overi, ze export nacte radky a publikum tremi davkovymi dotazy
+     * Verifies that the export retrieves rows and the audience using three batch queries
      */
     public function testItStreamsSelectedRowsWithBatchAudienceSummaries(): void
     {
@@ -65,7 +65,7 @@ final class NotificationModelExportTest extends TestCase
     }
 
     /**
-     * Vytvori vysledek databazoveho dotazu z predanych radku
+     * Creates the result of a database query from the provided row
      *
      * @param list<array<string, int|string|null>> $rows
      */

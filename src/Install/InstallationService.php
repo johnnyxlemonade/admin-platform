@@ -32,7 +32,7 @@ use Lemonade\Framework\Session\Contract\SessionInterface;
 use Throwable;
 
 /**
- * Provadi jednotlive kroky instalace aplikace
+ * Runs installation and upgrade steps and manages the transition to normal operation
  */
 final readonly class InstallationService implements InstallationStateInterface
 {
@@ -41,9 +41,6 @@ final readonly class InstallationService implements InstallationStateInterface
     private const int AUTHORIZATION_TTL = 600;
     private const string LOCK_FILE = 'cache/installer.lock';
 
-    /**
-     * Nastavuje zavislosti potrebne pro instalacni tok
-     */
     public function __construct(
         private ContainerInterface $container,
         private ApplicationContext $context,
@@ -53,10 +50,57 @@ final readonly class InstallationService implements InstallationStateInterface
         private Filesystem $filesystem,
         private SessionInterface $session,
         private AdminAssetManifest $assets,
+        private InstallationCompletion $completion,
     ) {}
 
+    public function isInstalled(): bool
+    {
+        return $this->completion->isInstalled();
+    }
+
     /**
-     * Zjistuje stav databaze, schematu a root uctu
+     * Marks an existing installation complete after verifying its active root account
+     */
+    public function adoptExistingInstallation(): void
+    {
+        $this->locked(function (): void {
+            if ($this->isInstalled()) {
+                return;
+            }
+            if (!$this->hasActiveRoot()) {
+                throw new \RuntimeException('An active root account is required to adopt an existing installation.');
+            }
+            $this->completion->markInstalled();
+        });
+    }
+
+    /**
+     * Creates a replacement root account for a completed installation that has lost its last active root
+     */
+    public function recoverRoot(string $email, string $password): void
+    {
+        $this->locked(function () use ($email, $password): void {
+            if (!$this->isInstalled() || $this->hasActiveRoot()) {
+                throw new \RuntimeException('Recovery requires a completed installation without an active root account.');
+            }
+            $this->createActiveRoot($email, $password);
+        });
+    }
+
+    /**
+     * Verifies that root creation produced an active account before reporting success
+     */
+    private function createActiveRoot(string $email, string $password): void
+    {
+        $this->users()->createInitialRoot($email, $password);
+        if (!$this->hasActiveRoot()) {
+            throw new \RuntimeException('users.validation.email_taken');
+        }
+    }
+
+    /**
+     * Reports live database connectivity, user table readability and active root status
+     *
      * @return array{databaseConnected:bool,databaseSchema:bool,rootAccount:bool}
      */
     public function state(): array
@@ -66,40 +110,47 @@ final readonly class InstallationService implements InstallationStateInterface
         }
 
         try {
-            $this->database()->select('SELECT 1');
+            return ['databaseConnected' => true, 'databaseSchema' => true, 'rootAccount' => $this->hasActiveRoot()];
         } catch (Throwable) {
-            return ['databaseConnected' => false, 'databaseSchema' => false, 'rootAccount' => false];
+            // A partial schema may contain the user table before both role tables exist
         }
 
         try {
             $this->database()->select('SELECT 1 FROM system_user LIMIT 1');
+
+            return ['databaseConnected' => true, 'databaseSchema' => true, 'rootAccount' => false];
         } catch (Throwable) {
-            return ['databaseConnected' => true, 'databaseSchema' => false, 'rootAccount' => false];
+            // The connection probe distinguishes an unavailable database from a missing user table
         }
 
         try {
-            $root = $this->database()->select(
-                'SELECT 1 FROM system_user u INNER JOIN system_user_role ur ON ur.user_id = u.id INNER JOIN system_role r ON r.id = ur.role_id WHERE u.active = 1 AND u.deleted_at IS NULL AND r.code = ? AND r.is_super_admin = 1 AND r.deleted_at IS NULL LIMIT 1',
-                ['root'],
-            );
-        } catch (Throwable) {
-            $root = [];
-        }
+            $this->database()->select('SELECT 1');
 
-        return ['databaseConnected' => true, 'databaseSchema' => true, 'rootAccount' => $root !== []];
+            return ['databaseConnected' => true, 'databaseSchema' => false, 'rootAccount' => false];
+        } catch (Throwable) {
+            return ['databaseConnected' => false, 'databaseSchema' => false, 'rootAccount' => false];
+        }
     }
 
     /**
-     * Zpracovava krok authorizeinstall v instalaci aplikace
+     * Checks for an active user assigned to the canonical root super-admin role
+     */
+    private function hasActiveRoot(): bool
+    {
+        return $this->database()->select(
+            'SELECT 1 FROM system_user u INNER JOIN system_user_role ur ON ur.user_id = u.id INNER JOIN system_role r ON r.id = ur.role_id WHERE u.active = 1 AND u.deleted_at IS NULL AND r.code = ? AND r.is_super_admin = 1 AND r.deleted_at IS NULL LIMIT 1',
+            ['root'],
+        ) !== [];
+    }
+
+    /**
+     * Authorizes subsequent installer steps in the current session for ten minutes
      */
     public function authorizeInstall(): void
     {
         $this->session->set(self::SESSION_AUTHORIZED_AT, time());
     }
 
-    /**
-     * Zpracovava krok installisauthorized v instalaci aplikace
-     */
     public function installIsAuthorized(): bool
     {
         $authorizedAt = $this->session->get(self::SESSION_AUTHORIZED_AT);
@@ -108,7 +159,7 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Zpracovava krok clearinstallstate v instalaci aplikace
+     * Clears the session authorization and step history after the workflow finishes
      */
     public function clearInstallState(): void
     {
@@ -117,7 +168,8 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Zpracovava krok completedsteps v instalaci aplikace
+     * Returns the recognized steps recorded in the current session
+     *
      * @return list<InstallStep>
      */
     public function completedSteps(): array
@@ -142,8 +194,12 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Kontroluje podminky nutne pred spustenim instalace
-     * @return array{ready:bool,checks:list<array{key:string,ok:bool,status:string,detail:string}>}
+     * Checks the PHP environment, database connection, writable storage and required assets
+     *
+     * @return array{
+     *     ready: bool,
+     *     checks: list<array{key: string, ok: bool, status: string, detail: string}>,
+     * }
      */
     public function preflight(): array
     {
@@ -193,8 +249,15 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Zpracovava krok executestep v instalaci aplikace
-     * @return array{step:InstallStep,status:InstallStepStatus,messageKey:string,nextStep:InstallStep|null,rootCreated:bool}
+     * Runs one step under the installer lock and writes the completion marker on a successful initial root step
+     *
+     * @return array{
+     *     step: InstallStep,
+     *     status: InstallStepStatus,
+     *     messageKey: string,
+     *     nextStep: InstallStep|null,
+     *     rootCreated: bool,
+     * }
      */
     public function executeStep(InstallStep $step, bool $initialInstall, ?string $email = null, ?string $password = null): array
     {
@@ -209,7 +272,10 @@ final readonly class InstallationService implements InstallationStateInterface
 
         try {
             return $this->locked(function () use ($step, $initialInstall, $email, $password): array {
-                if ($this->isCompleted($step)) {
+                if ($initialInstall && $this->isInstalled()) {
+                    return $this->result($step, InstallStepStatus::Error, 'install.installErrors.already_installed');
+                }
+                if ($step !== InstallStep::Root && $this->isCompleted($step)) {
                     return $this->result($step, InstallStepStatus::Skipped, 'install.installSteps.skipped', $this->nextStepFor($step, $initialInstall));
                 }
                 if (!$this->priorStepsCompleted($step)) {
@@ -224,7 +290,11 @@ final readonly class InstallationService implements InstallationStateInterface
                 }
 
                 if ($step === InstallStep::Root) {
-                    $this->users()->createInitialRoot((string) $email, (string) $password);
+                    if ($this->hasActiveRoot()) {
+                        return $this->result($step, InstallStepStatus::Error, 'install.installErrors.already_installed');
+                    }
+                    $this->createActiveRoot((string) $email, (string) $password);
+                    $this->completion->markInstalled();
                     $this->markCompleted($step);
 
                     return $this->result(
@@ -263,8 +333,13 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Spousti pozadovany krok instalace
-     * @return array{success:bool,steps:list<array{key:string,ok:bool,error:string}>,rootCreated:bool}
+     * Runs migrations and permission sync, then creates the first root account for an initial installation
+     *
+     * @return array{
+     *     success: bool,
+     *     steps: list<array{key: string, ok: bool, error: string}>,
+     *     rootCreated: bool,
+     * }
      */
     public function run(bool $initialInstall, ?string $email = null, ?string $password = null): array
     {
@@ -301,7 +376,8 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Zpracovava krok stepstates v instalaci aplikace
+     * Builds the progress display from the current session and skips root creation during upgrades
+     *
      * @return list<array{step:string,status:InstallStepStatus,messageKey:string}>
      */
     public function stepStates(bool $initialInstall): array
@@ -323,8 +399,13 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Zpracovava krok steprecord v instalaci aplikace
-     * @param array{step:InstallStep,status:InstallStepStatus,messageKey:string,nextStep:InstallStep|null,rootCreated:bool} $result
+     * @param array{
+     *     step: InstallStep,
+     *     status: InstallStepStatus,
+     *     messageKey: string,
+     *     nextStep: InstallStep|null,
+     *     rootCreated: bool,
+     * } $result
      * @return array{key:string,ok:bool,error:string}
      */
     private function stepRecord(array $result): array
@@ -337,25 +418,24 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Zpracovava krok result v instalaci aplikace
-     * @return array{step:InstallStep,status:InstallStepStatus,messageKey:string,nextStep:InstallStep|null,rootCreated:bool}
+     * @return array{
+     *     step: InstallStep,
+     *     status: InstallStepStatus,
+     *     messageKey: string,
+     *     nextStep: InstallStep|null,
+     *     rootCreated: bool,
+     * }
      */
     private function result(InstallStep $step, InstallStepStatus $status, string $messageKey, ?InstallStep $nextStep = null, bool $rootCreated = false): array
     {
         return ['step' => $step, 'status' => $status, 'messageKey' => $messageKey, 'nextStep' => $nextStep, 'rootCreated' => $rootCreated];
     }
 
-    /**
-     * Rozhoduje, zda plati podminka iscompleted
-     */
     private function isCompleted(InstallStep $step): bool
     {
         return in_array($step, $this->completedSteps(), true);
     }
 
-    /**
-     * Zpracovava krok priorstepscompleted v instalaci aplikace
-     */
     private function priorStepsCompleted(InstallStep $step): bool
     {
         $completed = $this->completedSteps();
@@ -371,9 +451,6 @@ final readonly class InstallationService implements InstallationStateInterface
         return true;
     }
 
-    /**
-     * Zpracovava krok nextstepfor v instalaci aplikace
-     */
     private function nextStepFor(InstallStep $step, bool $initialInstall): ?InstallStep
     {
         $next = $step->next();
@@ -384,9 +461,6 @@ final readonly class InstallationService implements InstallationStateInterface
         return $next;
     }
 
-    /**
-     * Zpracovava krok markcompleted v instalaci aplikace
-     */
     private function markCompleted(InstallStep $step): void
     {
         $steps = $this->completedSteps();
@@ -397,7 +471,6 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Zpracovava krok check v instalaci aplikace
      * @return array{key:string,ok:bool,status:string,detail:string}
      */
     private function check(string $key, bool $ok, string $detail, string $status = 'success'): array
@@ -405,9 +478,6 @@ final readonly class InstallationService implements InstallationStateInterface
         return ['key' => $key, 'ok' => $ok, 'status' => $status === 'skipped' ? 'skipped' : ($ok ? 'success' : 'error'), 'detail' => $detail];
     }
 
-    /**
-     * Zpracovava krok databaseconfigurationerror v instalaci aplikace
-     */
     private function databaseConfigurationError(): ?string
     {
         $errorCode = $this->databaseConfiguration->errorCode($this->databaseConfig);
@@ -419,56 +489,39 @@ final readonly class InstallationService implements InstallationStateInterface
         return null;
     }
 
-    /**
-     * Zpracovava krok database v instalaci aplikace
-     */
     private function database(): Database
     {
         return $this->container->get(Database::class);
     }
 
-    /**
-     * Zpracovava krok migrationstate v instalaci aplikace
-     */
     private function migrationState(): MigrationStateRepository
     {
         return $this->container->get(MigrationStateRepository::class);
     }
 
-    /**
-     * Zpracovava krok schema v instalaci aplikace
-     */
     private function schema(): Schema
     {
         return $this->container->get(Schema::class);
     }
 
-    /**
-     * Zpracovava krok permissions v instalaci aplikace
-     */
     private function permissions(): PermissionSyncService
     {
         return $this->container->get(PermissionSyncService::class);
     }
 
-    /**
-     * Zpracovava krok users v instalaci aplikace
-     */
     private function users(): UserService
     {
         return $this->container->get(UserService::class);
     }
 
-    /**
-     * Zpracovava krok roles v instalaci aplikace
-     */
     private function roles(): UserRoleModel
     {
         return $this->container->get(UserRoleModel::class);
     }
 
     /**
-     * Zpracovava krok locked v instalaci aplikace
+     * Serializes installation, adoption and root recovery against the same storage lock
+     *
      * @param Closure(): mixed $action
      */
     private function locked(Closure $action): mixed
@@ -477,7 +530,7 @@ final readonly class InstallationService implements InstallationStateInterface
     }
 
     /**
-     * Zpracovava krok safeerror v instalaci aplikace
+     * Redacts connection details and credentials before reporting an installer failure
      */
     private function safeError(Throwable $exception): string
     {

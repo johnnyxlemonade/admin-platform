@@ -18,12 +18,12 @@ use Lemonade\Admin\Action\Presentation\ConfirmationDefinition;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Nastavuje akci dostupnou na radku datove tabulky
+ * Defines the action available on a data grid row
  */
 final readonly class DataGridRowActionDefinition
 {
     /**
-     * Vytvori akci radku s volitelnym potvrzenim a zobrazenim
+     * Creates a row action with an optional confirmation and display
      */
     public function __construct(
         private string $key,
@@ -42,7 +42,7 @@ final readonly class DataGridRowActionDefinition
     ) {}
 
     /**
-     * Vrati akci s pristupnym popiskem
+     * Returns an action with an accessible label
      */
     public function withAriaLabel(string $ariaLabel): self
     {
@@ -64,7 +64,7 @@ final readonly class DataGridRowActionDefinition
     }
 
     /**
-     * Vrati akci s ikonou
+     * Returns an action with an icon
      */
     public function withIcon(AdminIcon $icon): self
     {
@@ -86,7 +86,7 @@ final readonly class DataGridRowActionDefinition
     }
 
     /**
-     * Vrati akci ve formatu DataGrid JSON transportu
+     * Returns the action in the format of a DataGrid JSON transport
      *
      * @return array{key:string,label:string,url:string,method:string,confirm:string|null,confirmTitle?:string,ariaLabel?:string,icon?:string,modalUrl?:string,modalSize?:string|null,kind?:string,placement?:string,risk?:string,refresh?:bool}
      */

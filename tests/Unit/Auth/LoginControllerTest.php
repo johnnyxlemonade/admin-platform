@@ -53,7 +53,7 @@ use ReflectionObject;
 final class LoginControllerTest extends TestCase
 {
     /**
-     * Overuje zobrazeni zaokrouhleneho retry casu v JSON throttle odpovedi
+     * Verifies the display of the rounded retry time in the JSON throttle response
      */
     #[DataProvider('retryTimeCases')]
     public function testThrottledLoginReturnsLocalizedRetryTime(int $retryAfterSeconds, string $message): void

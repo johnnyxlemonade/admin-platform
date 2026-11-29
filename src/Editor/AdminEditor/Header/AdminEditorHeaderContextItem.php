@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Header;
 
 /**
- * Popisuje jednu navigacni volbu kontextu v hlavicce editoru
+ * Describes a navigation option within the editor header context
  */
 final readonly class AdminEditorHeaderContextItem
 {
     /**
-     * Nastavuje navigaci, aktivni stav a doplnkovy text volby
+     * Sets the navigation, active state, and supplementary text for the selection
      */
     public function __construct(
         private string $label,
@@ -32,7 +32,7 @@ final readonly class AdminEditorHeaderContextItem
     ) {}
 
     /**
-     * Vrati zobrazovany nazev volby
+     * Returns the label for the option
      */
     public function label(): string
     {
@@ -40,7 +40,7 @@ final readonly class AdminEditorHeaderContextItem
     }
 
     /**
-     * Vrati interni cil navigace volby
+     * Returns the internal navigation selection target
      */
     public function href(): string
     {
@@ -48,7 +48,7 @@ final readonly class AdminEditorHeaderContextItem
     }
 
     /**
-     * Urci aktivni volbu kontextu
+     * Determines the active context item
      */
     public function active(): bool
     {
@@ -56,7 +56,7 @@ final readonly class AdminEditorHeaderContextItem
     }
 
     /**
-     * Vrati volitelny doplnkovy stav volby
+     * Returns an optional secondary state for the selection
      */
     public function secondary(): ?string
     {
@@ -64,7 +64,7 @@ final readonly class AdminEditorHeaderContextItem
     }
 
     /**
-     * Vrati kratky kod zobrazovaneho jazyka
+     * Returns the short code for the displayed language
      */
     public function code(): ?string
     {
@@ -72,7 +72,7 @@ final readonly class AdminEditorHeaderContextItem
     }
 
     /**
-     * Urci, zda ma jazyk jiz ulozenou content mutaci
+     * Determines whether the language already has a saved content variation
      */
     public function translationExists(): ?bool
     {

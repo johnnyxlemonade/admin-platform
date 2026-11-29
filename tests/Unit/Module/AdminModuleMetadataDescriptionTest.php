@@ -26,12 +26,12 @@ use Lemonade\Admin\System\Users\UsersModuleDefinition;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje lokalizovane popisy pro metadata systemovych Admin modulu
+ * Verifies localized descriptions for the system Admin module metadata
  */
 final class AdminModuleMetadataDescriptionTest extends TestCase
 {
     /**
-     * Kazdy systemovy modul deklaruje popis dostupny v ceskem i anglickem katalogu
+     * Each system module declares a description available in both the Czech and English catalogs
      */
     public function testSystemModuleMetadataDescriptionKeysExistInBothLocales(): void
     {
@@ -63,7 +63,7 @@ final class AdminModuleMetadataDescriptionTest extends TestCase
     }
 
     /**
-     * Vraci preklad podle namespacovaneho klice modulu
+     * Returns the translation based on the namespace key of the module
      */
     private function translation(string $scope, string $locale, string $key): mixed
     {

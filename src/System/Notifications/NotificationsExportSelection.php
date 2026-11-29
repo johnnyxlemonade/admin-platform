@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Notifications;
 
 /**
- * Nese overeny vyber management zaznamu pro jeden exportni pozadavek
+ * Carries a verified selection of management records for a single export request
  */
 final readonly class NotificationsExportSelection
 {
@@ -29,7 +29,7 @@ final readonly class NotificationsExportSelection
     ) {}
 
     /**
-     * Prijima pouze neprazdny seznam kladnych celoiselnych ID bez duplicit
+     * Accepts only a non-empty list of positive integer IDs, with no duplicates
      */
     public static function fromInput(mixed $input): ?self
     {
@@ -53,7 +53,7 @@ final readonly class NotificationsExportSelection
     }
 
     /**
-     * Zpristupnuje unikatni ID ve formularovem poradi
+     * Provides unique IDs in the form order
      *
      * @return list<int>
      */

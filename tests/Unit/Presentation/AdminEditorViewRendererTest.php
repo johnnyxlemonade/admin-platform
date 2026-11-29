@@ -22,12 +22,12 @@ use Psr\Http\Message\ResponseInterface;
 use ReflectionClass;
 
 /**
- * Overuje requestove doplneni editoroveho rendereru do view dat
+ * Verifies that the editor renderer receives all the necessary data from the request
  */
 final class AdminEditorViewRendererTest extends TestCase
 {
     /**
-     * Overuje vychozi doplneni pro render i content
+     * Verifies the default rendering and content addition
      */
     public function testItAddsScopedFieldRendererToBothRenderingPaths(): void
     {
@@ -43,7 +43,7 @@ final class AdminEditorViewRendererTest extends TestCase
     }
 
     /**
-     * Overuje autoritu explicitne predanych view dat
+     * Verifies the authority of explicitly passed view data
      */
     public function testExplicitFieldRendererIsNotOverwritten(): void
     {

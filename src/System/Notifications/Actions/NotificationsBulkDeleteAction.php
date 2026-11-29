@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Notifications\Actions;
 
 /**
- * Deleguje soft delete vybranych management oznameni
+ * Delegates the soft deletion of selected management notifications
  */
 final class NotificationsBulkDeleteAction extends NotificationBulkAction
 {
     /**
-     * Predava vyber lifecycle operaci soft delete
+     * Passes the selection to the soft delete lifecycle operation
      *
      * @param list<int> $ids
      */
@@ -30,7 +30,7 @@ final class NotificationsBulkDeleteAction extends NotificationBulkAction
     }
 
     /**
-     * Urci vysledek hromadneho soft delete
+     * Determines the result of the bulk soft delete
      */
     protected function messageKey(): string
     {

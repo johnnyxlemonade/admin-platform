@@ -26,12 +26,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sestavuje autorizovane akce pro radky datove tabulky
+ * Constructs authorized actions for data table rows
  */
 class ModuleActionPresentationFactory
 {
     /**
-     * Nastavi sluzby pro sestaveni akce radku
+     * Sets up the action for a row
      */
     public function __construct(
         private readonly ModuleActionRegistry $actions,
@@ -42,7 +42,7 @@ class ModuleActionPresentationFactory
     ) {}
 
     /**
-     * Vrati akci radku pokud ma uzivatel potrebne opravneni
+     * Returns the row action if the user has the necessary permissions
      */
     public function rowAction(
         string $moduleCode,

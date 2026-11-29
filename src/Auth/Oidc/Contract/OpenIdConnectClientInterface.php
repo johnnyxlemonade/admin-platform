@@ -20,17 +20,17 @@ use Lemonade\Admin\Auth\Oidc\OidcProviderMetadata;
 use Lemonade\Admin\Auth\Oidc\OidcVerifiedLogin;
 
 /**
- * Urcuje kontrakt pro overeni nebo poskytnuti identity
+ * Defines the contract for authenticating or providing identity
  */
 interface OpenIdConnectClientInterface
 {
     /**
-     * Nacita metadata OIDC poskytovatele
+     * Loads OIDC provider metadata
      */
     public function discover(OidcProviderConfiguration $configuration): OidcProviderMetadata;
 
     /**
-     * Vraci nebo zpracovava hodnotu createauthorizationrequest pro overeni identity
+     * Returns or processes the value of createAuthorizationRequest for identity verification
      */
     public function createAuthorizationRequest(
         OidcProviderConfiguration $configuration,
@@ -42,7 +42,7 @@ interface OpenIdConnectClientInterface
     ): string;
 
     /**
-     * Vraci nebo zpracovava hodnotu exchangeandverify pro overeni identity
+     * Returns or processes the exchangeandverify value for identity verification
      */
     public function exchangeAndVerify(
         OidcProviderConfiguration $configuration,

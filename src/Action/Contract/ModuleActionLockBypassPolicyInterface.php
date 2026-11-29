@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Action\Contract;
 
 /**
- * Umoznuje akci obejit zamek zaznamu vlastneny jinym uzivatelem
+ * Allows an action to bypass the lock on a record owned by another user
  */
 interface ModuleActionLockBypassPolicyInterface
 {
     /**
-     * Urci zda muze akce obejit cizi zamek
+     * Determines whether the action can bypass a foreign lock
      *
      * @param array<string, mixed> $payload
      */

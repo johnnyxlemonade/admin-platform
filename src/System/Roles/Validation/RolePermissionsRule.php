@@ -18,17 +18,17 @@ use Lemonade\Admin\Authorization\PermissionCatalogRegistry;
 use Lemonade\Framework\Validation\Rule\ValidationRuleInterface;
 
 /**
- * Overuje serializaci vybranych opravneni proti canonical katalogu
+ * Verifies the serialization of selected permissions against the canonical catalog
  */
 final readonly class RolePermissionsRule implements ValidationRuleInterface
 {
     /**
-     * Nastavuje katalog povolenych kodu opravneni
+     * Sets the list of allowed code permissions
      */
     public function __construct(private readonly PermissionCatalogRegistry $catalog) {}
 
     /**
-     * Odmitne nezname nebo chybne serializovane hodnoty editoru pred mutaci role
+     * Rejects unknown or incorrectly serialized editor values before role mutation
      */
     public function validate(mixed $value, ?string $param, array $data): bool
     {

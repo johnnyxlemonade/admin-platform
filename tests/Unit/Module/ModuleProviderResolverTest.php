@@ -40,12 +40,12 @@ use Lemonade\Framework\Validation\ValidationSchema;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje requestove vlastnictvi modulovych runtime provideru
+ * Verifies the ownership of module runtime providers in the request
  */
 final class ModuleProviderResolverTest extends TestCase
 {
     /**
-     * Jedna factory oddeluje runtime podle modulu a akce a zachova request cache
+     * A single factory isolates runtime state by module and action and preserves the request cache
      */
     public function testExplicitFactoryReceivesModuleAndActionContext(): void
     {
@@ -54,7 +54,7 @@ final class ModuleProviderResolverTest extends TestCase
             private array $calls = [];
 
             /**
-             * Vraci zaznamenane pozadavky na vytvoreni provideru
+             * Returns the recorded requests for provider creation
              *
              * @return list<array{string,class-string,string|null}>
              */
@@ -91,7 +91,7 @@ final class ModuleProviderResolverTest extends TestCase
     }
 
     /**
-     * Overuje canonical identitu v requestu a izolaci mezi requesty
+     * Verifies the canonical identity within the request and isolates between requests
      */
     public function testProvidersAreMaterializedAndCachedOnlyInCurrentRequestScope(): void
     {
@@ -143,7 +143,7 @@ final class ModuleProviderResolverTest extends TestCase
 }
 
 /**
- * Poskytuje vsechny modulove runtime contracty pro scope test
+ * Provides all module runtime contracts for the scope test
  */
 final class ScopedModuleProviderStub implements DataGridProviderInterface, EditorProviderInterface
 {
@@ -199,7 +199,7 @@ final class ScopedModuleProviderStub implements DataGridProviderInterface, Edito
 }
 
 /**
- * Poskytuje page contracty pro scope test
+ * Provides page contracts for scope testing
  */
 final class ScopedPageProviderStub implements ModuleIndexPageProviderInterface, ModuleEditorPageProviderInterface, ModuleModalEditorPageProviderInterface
 {
@@ -235,7 +235,7 @@ final class ScopedPageProviderStub implements ModuleIndexPageProviderInterface, 
 }
 
 /**
- * Poskytuje action handler pro scope test
+ * Provides an action handler for scope testing
  */
 final class ScopedActionHandlerStub implements ModuleActionHandlerInterface
 {

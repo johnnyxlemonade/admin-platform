@@ -23,7 +23,7 @@ use Lemonade\Admin\Module\AdminNavigationGroup;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Definuje metadata modulu roli a management permissions oddelene od prirazovani roli uzivatelum
+ * Defines the metadata for a role and management permissions, separate from user role assignment
  */
 final readonly class RolesModuleDefinition implements AdminModuleDefinitionInterface
 {
@@ -46,20 +46,20 @@ final readonly class RolesModuleDefinition implements AdminModuleDefinitionInter
     }
 
     /**
-     * Deklaruje view, create, edit, delete a restore permissions zavisle na view
+     * Declares views, create, edit, and delete permissions dependent on the view
      *
      * @return list<PermissionDefinition>
      */
     public function permissionDefinitions(): array
     {
         return [
-            // Umoznuje zobrazit spravu administracnich roli
+            // Enables the display of administrative role management
             new PermissionDefinition(
                 code: 'system.roles.view',
                 moduleCode: $this->code(),
                 nameKey: 'roles.permissions.view',
             ),
-            // Umoznuje vytvorit novou administracni roli
+            // Enables the creation of a new administrative role
             new PermissionDefinition(
                 code: 'system.roles.create',
                 moduleCode: $this->code(),
@@ -67,7 +67,7 @@ final readonly class RolesModuleDefinition implements AdminModuleDefinitionInter
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.roles.view'],
             ),
-            // Umoznuje upravit existujici administracni roli
+            // Allows modification of an existing administrative role
             new PermissionDefinition(
                 code: 'system.roles.edit',
                 moduleCode: $this->code(),
@@ -75,7 +75,7 @@ final readonly class RolesModuleDefinition implements AdminModuleDefinitionInter
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.roles.view'],
             ),
-            // Umoznuje presunout administracni roli do kosu
+            // Allows moving an administrative role to the trash
             new PermissionDefinition(
                 code: 'system.roles.delete',
                 moduleCode: $this->code(),
@@ -83,7 +83,7 @@ final readonly class RolesModuleDefinition implements AdminModuleDefinitionInter
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.roles.view'],
             ),
-            // Umoznuje obnovit administracni roli z kosu
+            // Allows restoring an administrator role from the recycle bin
             new PermissionDefinition(
                 code: 'system.roles.restore',
                 moduleCode: $this->code(),
@@ -95,7 +95,7 @@ final readonly class RolesModuleDefinition implements AdminModuleDefinitionInter
     }
 
     /**
-     * Deklaruje presentation udalosti skutecnych mutaci roli
+     * Declares presentation events for actual role mutations
      *
      * @return list<AuditEventDefinition>
      */

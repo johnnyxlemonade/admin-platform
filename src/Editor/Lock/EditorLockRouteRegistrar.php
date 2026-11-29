@@ -21,12 +21,12 @@ use Lemonade\Framework\Routing\Router;
 use Lemonade\Framework\Security\Csrf\CsrfMiddleware;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class EditorLockRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Zpracovava hodnotu id v konfiguraci editoru
+     * Processes the value of 'id' in the editor configuration
      */
     public function id(): string
     {
@@ -34,7 +34,7 @@ final readonly class EditorLockRouteRegistrar implements AdminRouteRegistrarInte
     }
 
     /**
-     * Zpracovava hodnotu priority v konfiguraci editoru
+     * Handles the priority value in the editor configuration
      */
     public function priority(): int
     {
@@ -42,7 +42,7 @@ final readonly class EditorLockRouteRegistrar implements AdminRouteRegistrarInte
     }
 
     /**
-     * Zpracovava hodnotu registerroutes v konfiguraci editoru
+     * Processes the `registerroutes` value in the editor configuration
      */
     public function registerRoutes(Router $router): void
     {

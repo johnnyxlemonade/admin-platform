@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid\Action;
 
 /**
- * Určuje vizuální umístění řádkové akce DataGridu.
+ * Specifies the visual placement of the DataGrid row action
  */
 enum DataGridRowActionPlacement: string
 {

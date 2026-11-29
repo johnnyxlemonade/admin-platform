@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Page;
 
 /**
- * Popisuje data administracni stranky modulu
+ * Describes the data for the administrative module page
  */
 final readonly class ModulePage
 {
     /**
-     * Nastavuje hodnoty administracni stranky
+     * Sets the values for the administration page
      * @param array<string, mixed> $data
      */
     public function __construct(
@@ -30,7 +30,7 @@ final readonly class ModulePage
     ) {}
 
     /**
-     * Vraci sablonu administracni stranky
+     * Returns the administrative page template
      */
     public function view(): string
     {
@@ -38,7 +38,7 @@ final readonly class ModulePage
     }
 
     /**
-     * Vraci nadpis administracni stranky
+     * Returns the title of the administrative page
      */
     public function title(): string
     {
@@ -46,7 +46,7 @@ final readonly class ModulePage
     }
 
     /**
-     * Vraci data predana sablone stranky
+     * Returns the data passed to the page template
      * @return array<string, mixed>
      */
     public function data(): array

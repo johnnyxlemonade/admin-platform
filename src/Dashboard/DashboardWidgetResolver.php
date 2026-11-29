@@ -20,7 +20,7 @@ use Lemonade\Framework\Container\ContainerInterface;
 use RuntimeException;
 
 /**
- * Materializuje dashboardove providery z aktualniho request scope
+ * Creates dashboard providers from the current request scope
  */
 final class DashboardWidgetResolver
 {
@@ -28,7 +28,7 @@ final class DashboardWidgetResolver
     private array|null $registrations = null;
 
     /**
-     * Nastavuje root katalog a aktualni scoped container
+     * Sets the root directory and the current scoped container
      */
     public function __construct(
         private readonly DashboardWidgetRegistry $registry,
@@ -36,7 +36,7 @@ final class DashboardWidgetResolver
     ) {}
 
     /**
-     * Vraci registraci widgetu podle kodu
+     * Returns the registration of widgets based on the code
      */
     public function registration(string $widgetCode): DashboardWidgetRegistration|null
     {
@@ -44,7 +44,7 @@ final class DashboardWidgetResolver
     }
 
     /**
-     * Vraci vsechny registrace serazene podle vychoziho rozlozeni
+     * Returns all registrations sorted according to the default layout
      *
      * @return list<DashboardWidgetRegistration>
      */
@@ -66,7 +66,7 @@ final class DashboardWidgetResolver
     }
 
     /**
-     * Materializuje registrace pouze uvnitr aktualniho scope
+     * Registers only within the current scope
      *
      * @return array<string, DashboardWidgetRegistration>
      */

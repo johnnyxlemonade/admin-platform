@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Action\Contract;
 
 /**
- * Umoznuje akci rozhodnout o pristupu k zaznamu
+ * Allows an action to determine access to records
  */
 interface ModuleActionAccessPolicyInterface
 {
     /**
-     * Vrati rozhodnuti o pristupu nebo prenecha kontrolu opravneni dispeceru
+     * Returns an access decision or delegates authorization control to a dispatcher
      */
     public function accessDecision(?int $id): ?bool;
 }

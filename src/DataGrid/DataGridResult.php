@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid;
 
 /**
- * Poskytuje strankovany vysledek dotazu datove tabulky
+ * Provides a paginated result of a data table query
  */
 final readonly class DataGridResult
 {
     /**
-     * Vytvori strankovany vysledek s radky a poctem zaznamu
+     * Creates a paginated result with rows and the number of records
      *
      * @param list<DataGridRowDefinition> $items
      */
@@ -32,7 +32,7 @@ final readonly class DataGridResult
     ) {}
 
     /**
-     * Vrati radky aktualni stranky
+     * Returns the rows of the current page
      *
      * @return list<DataGridRowDefinition>
      */
@@ -42,7 +42,7 @@ final readonly class DataGridResult
     }
 
     /**
-     * Vrati cislo aktualni stranky
+     * Returns the current page number
      */
     public function page(): int
     {
@@ -50,7 +50,7 @@ final readonly class DataGridResult
     }
 
     /**
-     * Vrati pocet radku na stranku
+     * Returns the number of rows per page
      */
     public function perPage(): int
     {
@@ -58,7 +58,7 @@ final readonly class DataGridResult
     }
 
     /**
-     * Vrati celkovy pocet zaznamu
+     * Returns the total number of records
      */
     public function total(): int
     {

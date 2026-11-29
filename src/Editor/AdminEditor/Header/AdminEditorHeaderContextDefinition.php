@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\AdminEditor\Header;
 use InvalidArgumentException;
 
 /**
- * Popisuje prepinani kontextu v hlavicce administracniho editoru
+ * Describes context switching in the administrative editor header
  */
 final readonly class AdminEditorHeaderContextDefinition
 {
     /**
-     * Nastavuje nazev prepinace a dostupne navigacni volby
+     * Sets the switch name and available navigation options
      *
      * @param list<AdminEditorHeaderContextItem> $items
      */
@@ -44,7 +44,7 @@ final readonly class AdminEditorHeaderContextDefinition
     }
 
     /**
-     * Vrati nazev prepinaneho kontextu
+     * Returns the name of the selected context
      */
     public function label(): string
     {
@@ -52,7 +52,7 @@ final readonly class AdminEditorHeaderContextDefinition
     }
 
     /**
-     * Vrati navigacni volby prepinace
+     * Returns the navigation options for the switch
      *
      * @return list<AdminEditorHeaderContextItem>
      */
@@ -62,7 +62,7 @@ final readonly class AdminEditorHeaderContextDefinition
     }
 
     /**
-     * Vrati pomer existujicich mutaci, pokud jej poskytuji vsechny volby
+     * Returns the ratio of existing mutations if all options are provided
      *
      * @return array{existing:int,total:int}|null
      */

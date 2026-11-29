@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Auth;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Poskytuje data potrebna pro overeni identity
+ * Provides the data required for user authentication
  */
 final readonly class LocalAuthenticationProvider
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     public function __construct(private readonly Database $database) {}
 
     /**
-     * Overuje prihlasovaci udaje a vraci vysledek pokusu
+     * Verifies login credentials and returns the result of the attempt
      */
     public function authenticate(string $identifier, string $password): AuthenticationAttempt
     {
@@ -64,7 +64,7 @@ final readonly class LocalAuthenticationProvider
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu normalizeemail pro overeni identity
+     * Returns or processes the normalizeEmail value for identity verification
      */
     public static function normalizeEmail(string $email): string
     {
@@ -72,7 +72,7 @@ final readonly class LocalAuthenticationProvider
     }
 
     /**
-     * Rozhoduje stav hashpassword
+     * Determines the password hash status
      */
     public static function hashPassword(string $password): string
     {

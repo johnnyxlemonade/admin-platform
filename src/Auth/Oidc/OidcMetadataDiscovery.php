@@ -19,17 +19,17 @@ use Nyholm\Psr7\Request;
 use Psr\Http\Client\ClientInterface;
 
 /**
- * Zpracovava overenou identitu uzivatele
+ * Handles the authenticated user identity
  */
 final readonly class OidcMetadataDiscovery
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     public function __construct(private readonly ClientInterface $http) {}
 
     /**
-     * Nacita metadata OIDC poskytovatele
+     * Loads OIDC provider metadata
      */
     public function discover(OidcProviderConfiguration $configuration): OidcProviderMetadata
     {
@@ -61,7 +61,7 @@ final readonly class OidcMetadataDiscovery
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu string pro overeni identity
+     * Returns or processes a string value for identity verification
      * @param array<string, mixed> $metadata
      */
     private function string(array $metadata, string $key): string
@@ -75,7 +75,7 @@ final readonly class OidcMetadataDiscovery
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu nullablestring pro overeni identity
+     * Returns or processes a nullable string value for identity verification
      * @param array<string, mixed> $metadata
      */
     private function nullableString(array $metadata, string $key): ?string
@@ -86,7 +86,7 @@ final readonly class OidcMetadataDiscovery
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu strings pro overeni identity
+     * Returns or processes the strings for identity verification
      * @return list<string>
      */
     private function strings(mixed $value): array

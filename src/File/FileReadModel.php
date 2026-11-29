@@ -18,14 +18,14 @@ use Lemonade\Framework\Database\Model;
 use Lemonade\Framework\Database\QueryBuilder;
 
 /**
- * Nacita typovana metadata z canonical katalogu system_file
+ * Loads typed metadata from the canonical file catalog system_file
  */
 final class FileReadModel extends Model
 {
     protected string $table = 'system_file';
 
     /**
-     * Vrati nejnovejsi soubor jednoho owner usage
+     * Returns the most recent file belonging to a specific user
      */
     public function findForEntity(
         string $moduleCode,
@@ -41,7 +41,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Vrati soubor podle jeho stabilni identity
+     * Returns the file based on its stable identity
      */
     public function findFile(int $fileId, ?string $kind = null): ?FileMetadata
     {
@@ -55,7 +55,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Vrati soubor podle verejne identity a vlastniciho modulu
+     * Returns the file based on its public identifier and owning module
      */
     public function findById(string $moduleCode, int $fileId, ?string $kind = null): ?FileMetadata
     {
@@ -71,7 +71,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Vrati nejnovnejsi soubor stejneho usage pro vice entit jednim dotazem
+     * Returns the most recent file with the same usage for multiple entities in a single query
      *
      * @param list<int> $entityIds
      * @return array<int,FileMetadata>
@@ -109,7 +109,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Vrati soubory jednoho owner usage v canonical poradi
+     * Returns the files belonging to a specific user, sorted in canonical order
      *
      * @return list<FileMetadata>
      */
@@ -128,7 +128,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Vrati soubory vice usage jednoho vlastnika jednim dotazem
+     * Returns files belonging to a single owner in a single query
      *
      * @param list<string> $usages
      * @return list<FileMetadata>
@@ -159,7 +159,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Nacte vice kolekci vice vlastniku jednim dotazem
+     * Retrieves multiple collections of multiple owners in a single query
      *
      * @param list<int> $entityIds
      * @param list<string> $usages
@@ -176,7 +176,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Vrati soubor jen pokud patri explicitnimu owner usage targetu
+     * Returns the file only if it belongs to the specified owner usage target
      */
     public function findForTarget(
         string $moduleCode,
@@ -195,7 +195,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Sestavi zaklad dotazu pro jedno owner usage
+     * Constructs the base query for a single owner's usage
      */
     private function forEntityUsage(
         string $moduleCode,
@@ -212,7 +212,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Prevede databazovy radek na sdilena typovana metadata
+     * Converts a database row into shared, typed metadata
      *
      * @param array<string,mixed> $row
      */
@@ -243,7 +243,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Prevede databazove radky na serazeny seznam metadat
+     * Converts database rows into a sorted list of metadata
      *
      * @param list<array<string,mixed>> $rows
      * @return list<FileMetadata>
@@ -254,7 +254,7 @@ final class FileReadModel extends Model
     }
 
     /**
-     * Zachova nullable textovou hodnotu databazoveho radku
+     * Preserves the nullable string value of a database row
      */
     private function nullableString(mixed $value): ?string
     {

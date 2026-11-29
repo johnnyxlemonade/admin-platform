@@ -28,12 +28,12 @@ use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje compatibility bypass limiteru pred aplikovanim Admin rate-limit migrace
+ * Verifies compatibility with the rate limiter before applying the Admin rate limit migration
  */
 final class AuthenticationThrottlerCompatibilityTest extends TestCase
 {
     /**
-     * Overuje, ze chybejici limiter schema neblokuje login status, hit ani clear
+     * Verifies that a missing limiter schema does not block login status, hit, or clear operations
      */
     public function testMissingSchemaBypassesAllLoginLimiterOperations(): void
     {
@@ -55,7 +55,7 @@ final class AuthenticationThrottlerCompatibilityTest extends TestCase
     }
 
     /**
-     * Overuje, ze chybejici limiter schema neblokuje MFA status, hit ani clear
+     * Verifies that a missing schema does not block MFA status, hit, or clear operations
      */
     public function testMissingSchemaBypassesAllMfaLimiterOperations(): void
     {
@@ -77,7 +77,7 @@ final class AuthenticationThrottlerCompatibilityTest extends TestCase
     }
 
     /**
-     * Overuje, ze vypnuty throttling necita schema ani nepouziva limiter
+     * Verifies that disabled throttling does not read the schema or use a limiter
      */
     public function testDisabledThrottlingBypassesAllOperationsWithoutStorageDependencies(): void
     {
@@ -98,7 +98,7 @@ final class AuthenticationThrottlerCompatibilityTest extends TestCase
     }
 
     /**
-     * Overuje, ze po migraci Auth policy pouziva limiter pro login i MFA flow
+     * Verifies that after migrating the Auth policy, a limiter is used for both login and MFA flows
      */
     public function testPresentSchemaUsesLimiterForLoginAndMfaOperations(): void
     {
@@ -146,7 +146,7 @@ final class AuthenticationThrottlerCompatibilityTest extends TestCase
     }
 
     /**
-     * Overuje, ze provozni chyba limiter storage nezmeni fail-closed chovani
+     * Verifies that a runtime limiter error does not change the fail-closed behavior
      */
     public function testStorageFailureForExistingSchemaIsNotBypassed(): void
     {
@@ -163,7 +163,7 @@ final class AuthenticationThrottlerCompatibilityTest extends TestCase
     }
 
     /**
-     * Overuje, ze selhani kontroly schema zustane provozni chybou
+     * Verifies that a schema validation failure remains a runtime error
      */
     public function testTableAvailabilityFailureIsNotBypassed(): void
     {
@@ -185,7 +185,7 @@ final class AuthenticationThrottlerCompatibilityTest extends TestCase
     }
 
     /**
-     * Vytvari throttler se stejnymi policy jako hostem deklarovana vychozi konfigurace
+     * Creates a throttler with the same default configuration as the host application
      */
     private function throttler(RateLimiterInterface $limiter, bool $tableExists = true): AuthenticationThrottler
     {
@@ -198,7 +198,7 @@ final class AuthenticationThrottlerCompatibilityTest extends TestCase
     }
 
     /**
-     * Vytvari database adapter s predem urcenou dostupnosti limiter tabulky
+     * Creates a database adapter with a pre-defined table availability limiter
      */
     private function database(bool $tableExists): Database
     {
@@ -212,7 +212,7 @@ final class AuthenticationThrottlerCompatibilityTest extends TestCase
     }
 
     /**
-     * Vytvari canonical Admin policy pro limiter testy
+     * Creates the canonical Admin policy for the limiter test
      */
     private function configuration(): AdminAuthenticationThrottleConfiguration
     {

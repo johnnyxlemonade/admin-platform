@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Editor\Lock;
 use Lemonade\Admin\Auth\AuthenticatedUser;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class EditorLockIdentity
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     private function __construct(private string $key, private int $localUserId) {}
 
     /**
-     * Zpracovava hodnotu local v konfiguraci editoru
+     * Processes the value of `local` in the editor configuration
      */
     public static function local(AuthenticatedUser $user): self
     {
@@ -35,7 +35,7 @@ final readonly class EditorLockIdentity
     }
 
     /**
-     * Zpracovava hodnotu key v konfiguraci editoru
+     * Processes the value of the key in the editor configuration
      */
     public function key(): string
     {
@@ -43,7 +43,7 @@ final readonly class EditorLockIdentity
     }
 
     /**
-     * Zpracovava hodnotu localuserid v konfiguraci editoru
+     * Processes the localUserId value in the editor configuration
      */
     public function localUserId(): int
     {

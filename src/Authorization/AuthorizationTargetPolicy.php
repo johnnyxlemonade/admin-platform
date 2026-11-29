@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Authorization;
 use Lemonade\Admin\Auth\AuthenticatedUser;
 
 /**
- * Urcuje hranice pristupu k cizim uzivatelskym zaznamum
+ * Defines the access boundaries for external user records
  */
 final readonly class AuthorizationTargetPolicy
 {

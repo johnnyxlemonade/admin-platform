@@ -36,12 +36,12 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 /**
- * Overuje typove bezpecny a immutable verejny Field API
+ * Verifies that the public Field API is type-safe and immutable
  */
 final class AdminEditorFieldDefinitionTest extends TestCase
 {
     /**
-     * Overi vsechny factory a jejich konkretni navratove typy
+     * Verifies all factories and their specific return types
      *
      * @param Closure(): AdminEditorFieldDefinition $factory
      * @param class-string<AdminEditorFieldDefinition> $expectedClass
@@ -56,7 +56,7 @@ final class AdminEditorFieldDefinitionTest extends TestCase
     }
 
     /**
-     * Poskytne vsechny verejne Field factory
+     * Provides all public field factories
      *
      * @return iterable<string, array{Closure(): AdminEditorFieldDefinition, class-string<AdminEditorFieldDefinition>}>
      */
@@ -80,7 +80,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         yield 'URL segment' => [static fn(): UrlSegmentField => Field::urlSegment('field_name'), UrlSegmentField::class];
     }
 
-    /** Overi deklarovane input typy sdilene jednou rodinou */
+    /**
+     * Verifies that the declared input types are consistent across a shared family
+     */
     public function testInputFactoriesKeepTheirDeclaredTypes(): void
     {
         self::assertSame(NativeInputType::Text, Field::text('field')->inputType());
@@ -91,7 +93,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         self::assertSame(NativeInputType::DatetimeLocal, Field::datetimeLocal('field')->inputType());
     }
 
-    /** Overi immutable chaining spolecne a vstupni konfigurace */
+    /**
+     * Verifies immutable chaining for both common and input configuration
+     */
     public function testCommonAndInputFluentMethodsReturnConfiguredCopies(): void
     {
         $original = Field::text('title');
@@ -125,7 +129,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         self::assertSame(['maxlength' => 180], $configured->inputAttributes());
     }
 
-    /** Overi capability pouze na rodinach kterym patri */
+    /**
+     * Verifies the capability only for families to which the user belongs
+     */
     public function testConcreteFamiliesExposeOnlyRelevantCapabilities(): void
     {
         $text = new ReflectionClass(TextInputField::class);
@@ -148,7 +154,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         self::assertFalse($text->hasMethod('span'));
     }
 
-    /** Overi type-specific immutable konfiguraci selectu, rich-textu a URL */
+    /**
+     * Verifies the type-specific, immutable configuration of the select, rich-text, and URL fields
+     */
     public function testTypeSpecificCapabilitiesRemainImmutableAndTyped(): void
     {
         $select = Field::select('tags')->options(['a' => 'A'])->optionLabelKeys(['a' => 'tags.a'])->multiple();
@@ -169,7 +177,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         self::assertSame('admin.url_segment.save', $url->actionTranslationKey());
     }
 
-    /** Overi defaults specialnich prezentacnich fieldu */
+    /**
+     * Verifies the default values of special presentation fields
+     */
     public function testPresentationFieldDefaultsRemainStable(): void
     {
         $status = Field::statusDisplay('status');
@@ -184,7 +194,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         self::assertSame('admin.url_segment.help', $url->helpTranslationKey());
     }
 
-    /** Overi final readonly konkretni objekty a abstraktni readonly baze */
+    /**
+     * Verifies the final readonly state of specific objects and the abstract readonly base
+     */
     public function testFieldHierarchyKeepsItsReadonlyContract(): void
     {
         foreach ([
@@ -210,7 +222,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         self::assertTrue((new ReflectionClass(AdminEditorInputFieldDefinition::class))->isReadOnly());
     }
 
-    /** Overi invariant prazdneho transportniho nazvu */
+    /**
+     * Verifies the invariant that the transport name cannot be empty
+     */
     public function testFieldNameMustNotBeEmpty(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -219,7 +233,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         Field::text('  ');
     }
 
-    /** Overi invariant neprazdneho autocomplete */
+    /**
+     * Verifies the invariant of a non-empty autocomplete
+     */
     public function testAutocompleteMustNotBeEmpty(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -229,7 +245,7 @@ final class AdminEditorFieldDefinitionTest extends TestCase
     }
 
     /**
-     * Overi upload capability az po aktivaci rich-textu
+     * Verifies the upload capability after rich-text activation
      *
      * @param Closure(): void $enableUpload
      */
@@ -243,7 +259,7 @@ final class AdminEditorFieldDefinitionTest extends TestCase
     }
 
     /**
-     * Poskytne neplatne aktivace rich-text upload capabilities
+     * Provides the ability to upload rich text content, but with invalid activation
      *
      * @return iterable<string, array{Closure(): void, string}>
      */
@@ -257,7 +273,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         }, 'Only rich text textarea fields may enable file upload.'];
     }
 
-    /** Overi neprazdne URL source pole */
+    /**
+     * Verifies that the URL source field is not empty
+     */
     public function testUrlSourceFieldMustNotBeEmpty(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -266,7 +284,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         Field::urlSegment('slug')->source('  ');
     }
 
-    /** Overi neprazdny klic URL action */
+    /**
+     * Verifies that the URL action key is not empty
+     */
     public function testUrlActionKeyMustNotBeEmpty(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -275,7 +295,9 @@ final class AdminEditorFieldDefinitionTest extends TestCase
         Field::urlSegment('slug')->action('  ');
     }
 
-    /** Overi dostupnost labelu URL action */
+    /**
+     * Verifies that the URL action requires a label or key
+     */
     public function testUrlActionRequiresLabelOrKey(): void
     {
         $this->expectException(InvalidArgumentException::class);

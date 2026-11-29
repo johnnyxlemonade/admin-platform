@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\AdminEditor\Field;
 use InvalidArgumentException;
 
 /**
- * Definuje single select s explicitni samostatnou module action
+ * Defines a single select with a separate module action
  */
 final readonly class ActionSelectField extends AdminEditorInputFieldDefinition
 {
     /**
-     * Nastavi options a samostatny action transport
+     * Sets options and a separate action transport
      *
      * @param array<int|string, string> $options
      */
@@ -38,7 +38,7 @@ final readonly class ActionSelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori action select z factory facade
+     * Creates an action select using a factory facade
      */
     public static function create(
         string $name,
@@ -66,7 +66,7 @@ final readonly class ActionSelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati select options
+     * Returns the list of options
      *
      * @return array<int|string, string>
      */
@@ -76,7 +76,7 @@ final readonly class ActionSelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati klic samostatne akce
+     * Returns the key for the specific action
      */
     public function actionKey(): string
     {
@@ -84,7 +84,7 @@ final readonly class ActionSelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati zalozni text akce
+     * Returns the backup text for the action
      */
     public function actionText(): string
     {
@@ -92,7 +92,7 @@ final readonly class ActionSelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati prekladovy klic akce
+     * Returns the action translation key
      */
     public function actionTranslationKey(): ?string
     {
@@ -100,7 +100,7 @@ final readonly class ActionSelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi select options
+     * Sets the select options
      *
      * @param array<int|string, string> $options
      */
@@ -117,7 +117,7 @@ final readonly class ActionSelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {
@@ -132,7 +132,7 @@ final readonly class ActionSelectField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novym vstupnim stavem
+     * Creates a field with a new input state
      */
     protected function withInputState(AdminEditorInputState $input): static
     {

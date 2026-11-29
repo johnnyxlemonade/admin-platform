@@ -35,12 +35,12 @@ use Lemonade\Framework\View\ViewHelpers;
 use Lemonade\Framework\View\ViewRendererInterface;
 
 /**
- * Registruje sdileny editor protocol, zamky a jejich HTTP endpointy
+ * Registers the shared editor protocol, locks, and their HTTP endpoints
  */
 final readonly class AdminEditorServiceProvider implements ServiceProviderInterface, DependentServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Urcuje sdilenou infrastrukturu potrebnou pro editory modulu
+     * Defines the shared infrastructure required for the editor module
      *
      * @return list<class-string>
      */
@@ -54,7 +54,7 @@ final readonly class AdminEditorServiceProvider implements ServiceProviderInterf
     }
 
     /**
-     * Zapisuje editor registry, dispatching, zamky a route registrar
+     * Registers the editor, dispatches events, manages locks, and registers routes
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -82,7 +82,7 @@ final readonly class AdminEditorServiceProvider implements ServiceProviderInterf
     }
 
     /**
-     * Registruje editor routy po container freeze
+     * Registers editor routes after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

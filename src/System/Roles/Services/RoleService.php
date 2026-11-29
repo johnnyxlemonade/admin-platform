@@ -33,12 +33,12 @@ use Lemonade\Admin\System\Roles\Models\RoleModel;
 use RuntimeException;
 
 /**
- * Ridi autorizovane mutace roli, jejich permission set a ochranu proti eskalaci
+ * Manages authorized role variations, their permission sets, and protection against privilege escalation
  */
 final readonly class RoleService
 {
     /**
-     * Nastavuje persistenci, authorization, delegaci a auditovanou transakci mutaci
+     * Configures persistence, authorization, delegation, and audited transaction mutations
      */
     public function __construct(
         private RoleModel $roles,
@@ -52,7 +52,7 @@ final readonly class RoleService
     ) {}
 
     /**
-     * Nacita roli projection pro DataGrid
+     * Loads the role projection for the data grid
      *
      * @return QueryPage<array{id:int,code:string,name:string,description:string|null,is_system:int,is_super_admin:int,deleted_at:string|null,user_count:int}>
      */
@@ -62,7 +62,7 @@ final readonly class RoleService
     }
 
     /**
-     * Nacita roli s jeji efektivni permission mnozinou
+     * Loads a role along with its associated permission set
      *
      * @return array{id:int,code:string,name:string,description:string|null,is_system:int,is_super_admin:int,permissions:list<string>}
      */
@@ -77,7 +77,7 @@ final readonly class RoleService
     }
 
     /**
-     * Vytvari vlastni roli s katalogove platnym delegovatelnym permission closure a auditem
+     * Creates a custom role with a catalog-valid, delegatable permission closure and audit trail
      *
      * @param list<string> $permissions
      */
@@ -110,7 +110,7 @@ final readonly class RoleService
     }
 
     /**
-     * Uklada roli s ochranou root role, delegace a vlastniho efektivniho prava editace
+     * Saves a role with root role protection, delegation, and custom effective edit permission
      *
      * @param list<string> $permissions
      */
@@ -167,7 +167,7 @@ final readonly class RoleService
     }
 
     /**
-     * Soft-deleteuje jen nesystemovou neroot roli v auditovane transakci
+     * Soft-deletes only a non-system, non-root role in an audited transaction
      */
     public function delete(int $id): void
     {
@@ -189,7 +189,7 @@ final readonly class RoleService
     }
 
     /**
-     * Obnovuje jen smazanou nesystemovou neroot roli v auditovane transakci
+     * Restores only a deleted, non-root role that is part of an audited transaction
      */
     public function restore(int $id): void
     {
@@ -214,7 +214,7 @@ final readonly class RoleService
     }
 
     /**
-     * Overuje katalog a rozsiruje vyber o permission dependency closure
+     * Verifies the catalog and extends the selection based on permission dependency closure
      *
      * @param list<string> $permissions
      * @return list<string>
@@ -232,7 +232,7 @@ final readonly class RoleService
     }
 
     /**
-     * Poskytuje editoru jen permission, ktera aktualni aktor muze delegovat
+     * Provides the editor with only the permissions that the current actor can delegate
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */
@@ -250,7 +250,7 @@ final readonly class RoleService
     }
 
     /**
-     * Vyzaduje lokalniho aktora s konkretnim management opravnenim pro mutaci role
+     * Requires a local actor with specific management permissions for role modification
      */
     private function authorizedActor(string $permission): AuthenticatedUser
     {
@@ -263,7 +263,7 @@ final readonly class RoleService
     }
 
     /**
-     * Odmita create vyber mimo delegacni rozsah aktora
+     * Rejects the creation of a selection outside the scope of the actor's delegation
      *
      * @param list<string> $permissions
      */
@@ -275,7 +275,7 @@ final readonly class RoleService
     }
 
     /**
-     * Simuluje efektivni prava aktora po zmene vlastni role a chrani pravo editace
+     * Simulates effective actor permissions after changing their own role and protects the edit permission
      *
      * @param list<string> $permissions
      */
@@ -296,7 +296,7 @@ final readonly class RoleService
     }
 
     /**
-     * Zachovava nedelegovatelna existujici prava a odmita jejich nove pridani
+     * Preserves existing, non-delegable permissions and rejects the addition of new ones
      *
      * @param list<string> $previousPermissions
      * @param list<string> $requestedPermissions

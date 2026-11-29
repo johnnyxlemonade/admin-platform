@@ -18,7 +18,7 @@ use Lemonade\Admin\Module\AdminModuleContributionLoader;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Synchronizuje dostupny permission katalog bez automatickeho prideleni
+ * Synchronizes the available permission catalog without automatic assignment
  */
 final readonly class PermissionSyncService
 {
@@ -29,7 +29,7 @@ final readonly class PermissionSyncService
     ) {}
 
     /**
-     * Zapise nove definice a vrati nedostupne ulozene kody bez mazani dat
+     * Writes new definitions and returns any existing, unavailable codes without deleting data
      */
     public function sync(): PermissionSyncReport
     {
@@ -39,7 +39,7 @@ final readonly class PermissionSyncService
     }
 
     /**
-     * Zapise explicitni prispevek katalogu v transakci jeho vlastnika bez prideleni prav
+     * Writes the explicit catalog entry in a transaction, without assigning any permissions
      *
      * @param list<PermissionDefinition> $definitions
      */

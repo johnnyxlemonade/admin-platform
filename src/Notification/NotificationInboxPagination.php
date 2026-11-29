@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Notification;
 
 /**
- * Popisuje data administracniho oznameni
+ * Describes the data for the administrative notification
  */
 final readonly class NotificationInboxPagination
 {

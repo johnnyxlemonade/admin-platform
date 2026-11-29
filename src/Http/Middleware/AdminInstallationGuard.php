@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Lemonade\Admin\Http\Middleware;
 
-use Lemonade\Admin\Install\InstallationStateInterface;
+use Lemonade\Admin\Install\InstallationCompletion;
 use Lemonade\Admin\Routing\AdminRoutingConfiguration;
 use Lemonade\Cms\Routing\Locale\PublicLocaleRoutingMiddleware;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
@@ -26,22 +26,19 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * Zpracovava HTTP podporu administrace
+ * Guards public and Admin requests until the installation completion marker exists
  */
 final readonly class AdminInstallationGuard implements MiddlewareInterface
 {
-    /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
-     */
     public function __construct(
-        private InstallationStateInterface $installation,
+        private InstallationCompletion $installation,
         private Router $router,
         private Psr17Factory $responses,
         private AdminRoutingConfiguration $routing,
     ) {}
 
     /**
-     * Zpracovava krok process v HTTP toku administrace
+     * Passes installer requests through without public locale routing and directs other requests to setup when required
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -49,7 +46,7 @@ final readonly class AdminInstallationGuard implements MiddlewareInterface
         if ($this->isInstallerPath($path)) {
             return $handler->handle($request->withAttribute(PublicLocaleRoutingMiddleware::BYPASS_ATTRIBUTE, true));
         }
-        if ($this->installation->state()['rootAccount']) {
+        if ($this->installation->isInstalled()) {
             return $handler->handle($request);
         }
 
@@ -62,7 +59,7 @@ final readonly class AdminInstallationGuard implements MiddlewareInterface
     }
 
     /**
-     * Zpracovava krok jsonrequiredresponse v HTTP toku administrace
+     * Returns the installer URL with HTTP 503 for structured requests
      */
     private function jsonRequiredResponse(string $installerUrl): ResponseInterface
     {
@@ -79,17 +76,11 @@ final readonly class AdminInstallationGuard implements MiddlewareInterface
             ], JSON_THROW_ON_ERROR)));
     }
 
-    /**
-     * Rozhoduje, zda plati podminka isinstallerpath
-     */
     private function isInstallerPath(string $path): bool
     {
         return $path === $this->routing->path('/install') || str_starts_with($path, $this->routing->path('/install/'));
     }
 
-    /**
-     * Rozhoduje, zda plati podminka isstructuredrequest
-     */
     private function isStructuredRequest(ServerRequestInterface $request): bool
     {
         $method = strtoupper($request->getMethod());

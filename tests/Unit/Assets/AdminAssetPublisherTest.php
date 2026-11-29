@@ -23,12 +23,12 @@ use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 /**
- * Overuje publikaci package-owned Admin distribuce do izolovaneho host public rootu
+ * Verifies the publication of package-owned Admin distributions to the isolated host public root
  */
 final class AdminAssetPublisherTest extends TestCase
 {
     /**
-     * Prenese manifest a assety, odstrani stale soubory a nezasahne Frontend destination
+     * Transfers the manifest and assets, removes any remaining files, and does not affect the frontend destination
      */
     public function testItPublishesTheDistributionAndKeepsFrontendAssetsUntouched(): void
     {
@@ -87,7 +87,7 @@ final class AdminAssetPublisherTest extends TestCase
     }
 
     /**
-     * Odmitne chybejici package manifest pred zasahem do host public destination
+     * Rejects a missing package manifest before modifying the host public destination
      */
     public function testItRejectsADistributionWithoutManifest(): void
     {
@@ -104,7 +104,7 @@ final class AdminAssetPublisherTest extends TestCase
     }
 
     /**
-     * Zachovava hostem zvolenou public URL bez zavislosti na default hostu
+     * Preserves the public URL chosen by the host, independently of default host URLs
      */
     public function testItUsesTheConfiguredPublicBaseUrl(): void
     {
@@ -115,7 +115,7 @@ final class AdminAssetPublisherTest extends TestCase
     }
 
     /**
-     * Degraduje renderovani bez assetu, zatimco installer muze stav vyhodnotit jako chybu
+     * Degrades rendering without an asset, while the installer may evaluate the state as an error
      */
     public function testItReturnsNoEntriesWhenThePublishedManifestIsMissing(): void
     {
@@ -129,7 +129,7 @@ final class AdminAssetPublisherTest extends TestCase
     }
 
     /**
-     * Vytvari izolovany filesystem root pro DB-free publishing contract
+     * Creates an isolated file system root for the DB-free publishing contract
      */
     private function temporaryDirectory(): string
     {

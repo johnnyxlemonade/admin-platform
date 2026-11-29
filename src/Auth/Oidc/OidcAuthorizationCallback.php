@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Auth\Oidc;
 
 /**
- * Popisuje data prenosu identity pres OIDC
+ * Describes the identity data transfer process using OIDC
  */
 final readonly class OidcAuthorizationCallback
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     private function __construct(
         private ?string $code,
@@ -29,7 +29,7 @@ final readonly class OidcAuthorizationCallback
     ) {}
 
     /**
-     * Vraci nebo zpracovava hodnotu fromquery pro overeni identity
+     * Returns or processes the value of fromQuery for identity verification
      * @param array<string, mixed> $query
      */
     public static function fromQuery(array $query): self
@@ -42,7 +42,7 @@ final readonly class OidcAuthorizationCallback
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu code pro overeni identity
+     * Returns or processes the 'code' value for identity verification
      */
     public function code(): ?string
     {
@@ -50,7 +50,7 @@ final readonly class OidcAuthorizationCallback
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu state pro overeni identity
+     * Returns or processes the state value for identity verification
      */
     public function state(): ?string
     {
@@ -58,7 +58,7 @@ final readonly class OidcAuthorizationCallback
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu error pro overeni identity
+     * Returns or processes the error value for identity verification
      */
     public function error(): ?string
     {
@@ -66,7 +66,7 @@ final readonly class OidcAuthorizationCallback
     }
 
     /**
-     * Rozhoduje stav haserror
+     * Determines if an error occurred
      */
     public function hasError(): bool
     {
@@ -74,7 +74,7 @@ final readonly class OidcAuthorizationCallback
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu value pro overeni identity
+     * Returns or processes the value for identity verification
      * @param array<string, mixed> $query
      */
     private static function value(array $query, string $key): ?string

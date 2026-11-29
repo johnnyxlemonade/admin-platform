@@ -17,6 +17,6 @@ namespace Lemonade\Admin\System\Roles\Exceptions;
 use RuntimeException;
 
 /**
- * Oznamuje chybejici cilovou roli pri CRUD operaci
+ * Indicates a missing target role during CRUD operations
  */
 final class RoleNotFoundException extends RuntimeException {}

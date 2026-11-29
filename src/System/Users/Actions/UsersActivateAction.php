@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Users\Actions;
 
 /**
- * Mapuje administracni akci na aktivaci uzivatele
+ * Maps the administrative action to user activation
  */
 final class UsersActivateAction extends UsersSetActiveAction
 {

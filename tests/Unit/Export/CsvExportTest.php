@@ -20,12 +20,12 @@ use PHPUnit\Framework\TestCase;
 use Traversable;
 
 /**
- * Overuje CSV stream pro administracni exporty
+ * Verifies the CSV stream for administrative exports
  */
 final class CsvExportTest extends TestCase
 {
     /**
-     * Overi format hlavicky, oddelovac a ukonceni radku
+     * Verifies the header format, delimiter, and row termination
      */
     public function testStreamWritesBomHeaderAndCrLfDelimitedRows(): void
     {
@@ -40,7 +40,7 @@ final class CsvExportTest extends TestCase
     }
 
     /**
-     * Overi neutralizaci hodnot, ktere tabulkovy editor vyhodnocuje jako vzorec
+     * Verifies that values evaluated as formulas by the spreadsheet editor are neutralized
      */
     public function testStreamNeutralizesSpreadsheetFormulas(): void
     {
@@ -58,7 +58,7 @@ final class CsvExportTest extends TestCase
     }
 
     /**
-     * Overi, ze zdroj radku zacne bezet az po hlavicce
+     * Verifies that the data row starts after the header row
      */
     public function testStreamReadsRowsLazily(): void
     {
@@ -86,7 +86,7 @@ final class CsvExportTest extends TestCase
     }
 
     /**
-     * Overi download hlavicky pro privatni CSV soubor
+     * Verifies the download of headers for the private CSV file
      */
     public function testDownloadHeadersUseAttachmentAndPrivateCache(): void
     {

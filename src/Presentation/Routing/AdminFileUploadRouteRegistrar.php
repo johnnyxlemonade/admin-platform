@@ -22,12 +22,12 @@ use Lemonade\Framework\Routing\Router;
 use Lemonade\Framework\Security\Csrf\CsrfMiddleware;
 
 /**
- * Registruje shared mutacni endpointy image upload komponenty
+ * Registers shared mutation endpoints for the image upload component
  */
 final readonly class AdminFileUploadRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Vraci stabilni identifikator shared image upload rout
+     * Returns a stable identifier for the shared image upload route
      */
     public function id(): string
     {
@@ -35,7 +35,7 @@ final readonly class AdminFileUploadRouteRegistrar implements AdminRouteRegistra
     }
 
     /**
-     * Vraci prioritu pred obecnym module transportem
+     * Returns a priority value that is higher than the default transport module priority
      */
     public function priority(): int
     {
@@ -43,7 +43,7 @@ final readonly class AdminFileUploadRouteRegistrar implements AdminRouteRegistra
     }
 
     /**
-     * Pridava autentizovane a CSRF chranene mutace image originalu
+     * Adds authenticated and CSRF-protected variations of the original image
      */
     public function registerRoutes(Router $router): void
     {

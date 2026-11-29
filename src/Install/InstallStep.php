@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Install;
 
 /**
- * Vymezuje kroky instalace aplikace
+ * Defines the installation steps for the application
  */
 enum InstallStep: string
 {
@@ -24,7 +24,7 @@ enum InstallStep: string
     case Root = 'root';
 
     /**
-     * Vraci serazene kroky cele instalace
+     * Returns the steps of the entire installation, sorted in order
      * @return list<self>
      */
     public static function pipeline(): array
@@ -33,7 +33,7 @@ enum InstallStep: string
     }
 
     /**
-     * Vraci nasledujici krok instalacni posloupnosti
+     * Returns the next step in the installation sequence
      */
     public function next(): ?self
     {

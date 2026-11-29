@@ -32,12 +32,12 @@ use Lemonade\Framework\Localization\TranslationResourceRegistry;
 use Lemonade\Framework\View\ViewResourceRegistry;
 
 /**
- * Registruje read-only auditni modul, jeho DataGrid a dashboardove widgety
+ * Registers a read-only audit module, its DataGrid, and dashboard widgets
  */
 final readonly class AuditModuleProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Registruje sluzby, grid a widgety modulu auditu
+     * Registers audit module services, grids, and widgets
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -45,7 +45,7 @@ final readonly class AuditModuleProvider implements ServiceProviderInterface, Bo
     }
 
     /**
-     * Pripoji auditni resources a registry contributions po container freeze
+     * Connects to audit resources and registry contributions after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Install;
 
 /**
- * Zpristupnuje canonical stav instalace pro HTTP lifecycle
+ * Provides the canonical installation state for the HTTP lifecycle
  */
 interface InstallationStateInterface
 {
     /**
-     * Zjistuje stav databaze, schematu a root uctu
+     * Determines the database status, schema, and root account
      *
      * @return array{databaseConnected:bool,databaseSchema:bool,rootAccount:bool}
      */

@@ -20,12 +20,12 @@ use Lemonade\Admin\Audit\AuditModulePresentation;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Registruje prezentacni metadata auditnich udalosti dashboardu
+ * Registers presentation metadata for audit events on the dashboard
  */
 final readonly class DashboardAuditPresentationRegistrar
 {
     /**
-     * Definuje auditni udalosti dashboardu a jejich prezentaci
+     * Defines the dashboard audit events and their presentation
      *
      * @var array<string, array{translation: string, icon: AdminIcon}>
      */
@@ -53,14 +53,14 @@ final readonly class DashboardAuditPresentationRegistrar
     ];
 
     /**
-     * Nastavuje registry zobrazeni auditnich udalosti dashboardu
+     * Configures the audit event display registry for the dashboard
      */
     public function __construct(
         private AuditEventPresentationRegistry $presentations,
     ) {}
 
     /**
-     * Zaregistruje modul dashboardu a vsechny jeho auditni udalosti
+     * Registers the dashboard module and all its audit events
      */
     public function register(): void
     {

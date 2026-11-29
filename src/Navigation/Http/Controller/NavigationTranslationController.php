@@ -27,12 +27,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Poskytuje prelozene popisky aktualni navigace pro klienta
+ * Provides translated labels for the current navigation for the client
  */
 final readonly class NavigationTranslationController
 {
     /**
-     * Nastavi lokalizaci, katalog, navigaci a JSON odpovedi
+     * Sets the localization, directory, navigation, and JSON response
      */
     public function __construct(
         private AdminUiLocale $uiLocale,
@@ -42,7 +42,7 @@ final readonly class NavigationTranslationController
     ) {}
 
     /**
-     * Vrati prelozene skupiny a polozky dostupne aktualnimu uzivateli
+     * Returns the translated groups and items available to the current user
      */
     public function index(ServerRequestInterface $request): ResponseInterface
     {
@@ -80,7 +80,7 @@ final readonly class NavigationTranslationController
     }
 
     /**
-     * Vrati prelozeny popisek podle lokalizacniho klice
+     * Returns the translated label based on the localization key
      */
     private function label(string $key, string $locale): string
     {

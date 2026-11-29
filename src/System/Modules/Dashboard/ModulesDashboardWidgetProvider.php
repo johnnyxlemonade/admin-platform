@@ -30,12 +30,12 @@ use Lemonade\Admin\Navigation\AdminNavigationGroup;
 use Lemonade\Admin\Navigation\AdminNavigationItem;
 
 /**
- * Poskytuje dashboardovy widget z jiz autorizovane Admin navigace
+ * Provides a dashboard widget from the already authorized Admin navigation
  */
 final readonly class ModulesDashboardWidgetProvider implements DashboardWidgetProviderInterface
 {
     /**
-     * Nastavuje autorizovanou navigaci a registr se sdilenym clenenim modulu
+     * Configures authorized navigation and registration with shared module membership
      */
     public function __construct(
         private AdminNavigation $navigation,
@@ -43,7 +43,7 @@ final readonly class ModulesDashboardWidgetProvider implements DashboardWidgetPr
     ) {}
 
     /**
-     * Deklaruje widget odkazu na dostupne administracni moduly
+     * Declares a link widget to available administrative modules
      *
      * @return iterable<DashboardWidgetDefinition>
      */
@@ -70,7 +70,7 @@ final readonly class ModulesDashboardWidgetProvider implements DashboardWidgetPr
     }
 
     /**
-     * Promita pouze jiz autorizovane modulove polozky navigace do obsahu widgetu
+     * Displays only authorized module navigation items in widget content
      */
     public function load(
         DashboardWidgetContext $context,

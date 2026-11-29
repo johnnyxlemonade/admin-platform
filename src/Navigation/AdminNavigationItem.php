@@ -19,12 +19,12 @@ use Lemonade\Admin\Module\AdminModuleMetadata;
 use Lemonade\Admin\Module\AdminNavigationGroup;
 
 /**
- * Predstavuje jednu odkazovou polozku navigace
+ * Represents a navigation link item
  */
 final readonly class AdminNavigationItem implements AdminNavigationEntryInterface
 {
     /**
-     * Nastavuje hodnoty potrebne pro zobrazeni navigace
+     * Sets the values required for displaying the navigation
      * @param array<string, bool|float|int|string|null> $routeParameters
      */
     public function __construct(
@@ -42,7 +42,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     ) {}
 
     /**
-     * Vraci stabilni klic polozky navigace
+     * Returns a stable navigation entry key
      */
     public function key(): string
     {
@@ -50,7 +50,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     }
 
     /**
-     * Vraci poradi polozky nebo skupiny navigace
+     * Returns the order of the navigation item or group
      */
     public function order(): int
     {
@@ -58,7 +58,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     }
 
     /**
-     * Vraci zobrazeny popisek navigace
+     * Returns the displayed navigation label
      */
     public function label(): string
     {
@@ -66,7 +66,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     }
 
     /**
-     * Vraci lokalizacni klic popisku navigace
+     * Returns the translation key for the navigation label
      */
     public function labelKey(): ?string
     {
@@ -74,7 +74,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     }
 
     /**
-     * Vraci pojmenovanou routu cilove stranky
+     * Returns the named route for the target page
      */
     public function route(): string
     {
@@ -82,7 +82,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     }
 
     /**
-     * Vraci parametry predane cilove rou te
+     * Returns the parameters passed to the target route
      * @return array<string, bool|float|int|string|null>
      */
     public function routeParameters(): array
@@ -91,7 +91,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     }
 
     /**
-     * Rozhoduje, zda odkaz pouziva prefix routy modulu
+     * Determines whether the link uses the module route prefix
      */
     public function routePrefix(): bool
     {
@@ -99,7 +99,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     }
 
     /**
-     * Vraci ikonu pouzitou v navigaci
+     * Returns the icon used in the navigation
      */
     public function icon(): ?AdminIcon
     {
@@ -107,7 +107,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     }
 
     /**
-     * Vraci kod modulu vlastniciho polozku
+     * Returns the code of the module that owns the item
      */
     public function moduleCode(): ?string
     {
@@ -115,7 +115,7 @@ final readonly class AdminNavigationItem implements AdminNavigationEntryInterfac
     }
 
     /**
-     * Rozhoduje, zda polozka patri aktualne otevrenemu standardnimu modulu
+     * Determines whether the item belongs to the currently open standard module
      */
     public function isActiveFor(?AdminModuleMetadata $metadata): bool
     {

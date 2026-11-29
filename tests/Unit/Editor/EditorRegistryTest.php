@@ -18,12 +18,12 @@ use Lemonade\Admin\Editor\EditorRegistry;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje root-safe katalog editor provideru
+ * Verifies that the editor provider catalog is safe to register in the root container
  */
 final class EditorRegistryTest extends TestCase
 {
     /**
-     * Overuje registraci service ID bez runtime instance
+     * Verifies the registration of a service ID without a runtime instance
      */
     public function testItRegistersProviderServiceIdByStableModuleCode(): void
     {

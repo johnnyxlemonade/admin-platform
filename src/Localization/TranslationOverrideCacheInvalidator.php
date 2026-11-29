@@ -18,17 +18,17 @@ use Lemonade\Admin\Event\DomainEvent;
 use Lemonade\Admin\Event\DomainEventListenerInterface;
 
 /**
- * Po commitu invaliduje cache zmenene translation override skupiny
+ * Invalidates the affected translation override group's cache after commit
  */
 final readonly class TranslationOverrideCacheInvalidator implements DomainEventListenerInterface
 {
     /**
-     * Nastavuje cache s hodnotami a revizemi explicitnich overrides
+     * Sets a cache with values and revisions for explicit overrides
      */
     public function __construct(private readonly TranslationOverrideCache $cache) {}
 
     /**
-     * Reaguje jen na uspesne zapsane zmeny explicitnich override hodnot
+     * Responds only to successfully saved changes to explicit override values
      */
     public function handle(DomainEvent $event): void
     {

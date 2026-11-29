@@ -24,12 +24,12 @@ use Lemonade\Framework\Database\DatabaseDriverInterface;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje provisioning volitelne vychozi OIDC role
+ * Verifies the provisioning of optional default OIDC roles
  */
 final class OidcShadowUserProvisionerTest extends TestCase
 {
     /**
-     * Overuje zachovani existujici role linked OIDC uzivatele
+     * Verifies that the existing role of an OIDC user remains unchanged after login
      */
     public function testExistingUserRoleRemainsUnchanged(): void
     {
@@ -45,7 +45,7 @@ final class OidcShadowUserProvisionerTest extends TestCase
     }
 
     /**
-     * Overuje prirazeni configured role linked uzivateli bez assignmentu
+     * Verifies that a user without an assigned role receives the default role
      */
     public function testExistingUserWithoutRoleReceivesDefaultRole(): void
     {
@@ -60,7 +60,7 @@ final class OidcShadowUserProvisionerTest extends TestCase
     }
 
     /**
-     * Overuje prirazeni configured role novemu shadow uzivateli
+     * Verifies the assignment of the configured role to the new shadow user
      */
     public function testNewShadowUserReceivesDefaultRole(): void
     {
@@ -72,7 +72,7 @@ final class OidcShadowUserProvisionerTest extends TestCase
     }
 
     /**
-     * Overuje explicitni selhani pro chybejici configured roli
+     * Verifies explicit failure when a configured role is missing
      */
     public function testMissingConfiguredRoleFailsExplicitly(): void
     {
@@ -85,7 +85,7 @@ final class OidcShadowUserProvisionerTest extends TestCase
     }
 
     /**
-     * Overuje absenci automaticke role bez configured hodnoty
+     * Verifies the absence of a default role when no configured values are present
      */
     public function testUnsetDefaultRoleDoesNotAssignRole(): void
     {
@@ -97,7 +97,7 @@ final class OidcShadowUserProvisionerTest extends TestCase
     }
 
     /**
-     * Overuje idempotentni assignment pri opakovanem OIDC loginu
+     * Verifies idempotent assignment during repeated OIDC login
      */
     public function testRepeatedLoginDoesNotDuplicateOrChangeRole(): void
     {
@@ -114,7 +114,7 @@ final class OidcShadowUserProvisionerTest extends TestCase
     }
 
     /**
-     * Vytvori provisioner s pametovym DB contractem
+     * Creates a provisioner with an in-memory database contract
      *
      * @param array<string, int> $identities
      * @param array<string, int> $roles
@@ -188,7 +188,7 @@ final class OidcShadowUserProvisionerTest extends TestCase
     }
 
     /**
-     * Vraci overenou externi identitu pro provisioning test
+     * Returns a verified external identity for provisioning testing
      */
     private function identity(): VerifiedExternalIdentity
     {
@@ -196,7 +196,7 @@ final class OidcShadowUserProvisionerTest extends TestCase
     }
 
     /**
-     * Vraci canonical klic testovaci OIDC identity
+     * Returns the canonical OIDC identity key
      */
     private function identityKey(): string
     {

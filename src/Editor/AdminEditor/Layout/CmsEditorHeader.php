@@ -19,17 +19,17 @@ use Lemonade\Admin\Editor\AdminEditor\Header\AdminEditorHeaderContextDefinition;
 use Lemonade\Admin\Editor\AdminEditor\Header\AdminEditorHeaderDefinition;
 
 /**
- * Sklada hlavicku CMS editoru s navigaci a volitelnym jazykovym kontextem
+ * Renders the CMS editor header with navigation and an optional language context
  */
 final class CmsEditorHeader
 {
     /**
-     * Brani vytvareni instanci stateless presentation helperu
+     * Prevents the creation of a stateless presentation helper instance
      */
     private function __construct() {}
 
     /**
-     * Vytvori hlavicku s breadcrumbs, akcemi a kontextem editoru
+     * Creates a header with breadcrumbs, actions, and editor context
      */
     public static function create(string $module, string $indexUrl, ?AdminEditorHeaderContextDefinition $context, ?string $moduleName = null): AdminEditorHeaderDefinition
     {

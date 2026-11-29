@@ -20,17 +20,17 @@ use Lemonade\Framework\Core\ServiceProviderInterface;
 use RuntimeException;
 
 /**
- * Sestavuje katalog Composer modulu dostupnych aplikaci
+ * Assembles a catalog of Composer modules containing available applications
  */
 final readonly class ModuleManifestDiscovery
 {
     /**
-     * Nastavuje cesty aplikace pro Composer discovery
+     * Sets the application paths for Composer discovery
      */
     public function __construct(private readonly ApplicationContext $context) {}
 
     /**
-     * Najde a overi moduly deklarovane Composer metadata
+     * Finds and verifies modules declared in Composer metadata
      *
      * @return list<AvailableModule>
      */

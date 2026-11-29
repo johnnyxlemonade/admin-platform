@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Authorization;
 
 /**
- * Urcuje rezim predavani opravneni
+ * Specifies the permission delegation mode
  */
 enum PermissionDelegation: string
 {

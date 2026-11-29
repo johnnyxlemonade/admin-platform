@@ -18,14 +18,14 @@ use Generator;
 use RuntimeException;
 
 /**
- * Prevadi tabulkova data na bezpecny UTF-8 CSV stream
+ * Converts tabular data into a secure UTF-8 CSV stream
  */
 final readonly class CsvExport
 {
     public const string CONTENT_TYPE = 'text/csv; charset=UTF-8';
 
     /**
-     * Vytvari CSV chunky s hlavickou a jednotlivymi radky
+     * Creates CSV files with a header and individual rows
      *
      * @param list<string> $header
      * @param iterable<array<int, bool|float|int|string|null>> $rows
@@ -42,7 +42,7 @@ final readonly class CsvExport
     }
 
     /**
-     * Vrati hlavicky pro privatni CSV download
+     * Returns the headers for a private CSV download
      *
      * @return array<string, string>
      */
@@ -57,7 +57,7 @@ final readonly class CsvExport
     }
 
     /**
-     * Zapise jeden CSV radek bez sdileneho bufferu celeho exportu
+     * Writes a single CSV row without using a shared buffer for the entire export
      *
      * @param array<int, bool|float|int|string|null> $values
      */
@@ -94,7 +94,7 @@ final readonly class CsvExport
     }
 
     /**
-     * Neutralizuje hodnotu, kterou by tabulkovy editor mohl vyhodnotit jako vzorec
+     * Neutralizes the value that a spreadsheet editor might interpret as a formula
      */
     private function escapeFormula(bool|float|int|string|null $value): string
     {

@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\AdminEditor\Field;
 use InvalidArgumentException;
 
 /**
- * Definuje canonical URL segment a jeho samostatny action transport
+ * Defines the canonical URL segment and its associated action transport
  */
 final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
 {
     /**
-     * Nastavi URL metadata a action transport
+     * Sets URL metadata and action transport
      */
     private function __construct(
         AdminEditorFieldCommon $common,
@@ -38,7 +38,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori URL segment z factory facade
+     * Creates a URL segment from a factory facade
      */
     public static function create(string $name, string $label = '', ?string $labelKey = 'admin.url_segment.label'): self
     {
@@ -46,7 +46,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati needitovatelny prefix canonical cesty
+     * Returns the canonical path prefix that needs to be added
      */
     public function pathPrefix(): ?string
     {
@@ -54,7 +54,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati zdrojove pole automatickeho segmentu
+     * Returns the source field of the automatic segment
      */
     public function sourceField(): ?string
     {
@@ -62,7 +62,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Rozhodne zda prazdny segment sleduje zdrojove pole
+     * Determine whether a null URL segment follows the source field
      */
     public function autoGenerates(): bool
     {
@@ -70,7 +70,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati klic samostatne URL akce
+     * Returns the key for the individual URL action
      */
     public function actionKey(): ?string
     {
@@ -78,7 +78,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati zalozni text URL akce
+     * Returns the backup URL text for the action
      */
     public function actionText(): ?string
     {
@@ -86,7 +86,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati prekladovy klic URL akce
+     * Returns the translation key for the URL action
      */
     public function actionTranslationKey(): ?string
     {
@@ -94,7 +94,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi needitovatelny prefix canonical cesty
+     * Sets the required prefix for the canonical path
      */
     public function prefix(?string $prefix): self
     {
@@ -102,7 +102,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi zdrojove pole a automaticke generovani
+     * Sets the source field and automatic generation
      */
     public function source(string $field, bool $autoGenerate = false): self
     {
@@ -114,7 +114,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi samostatnou module action pro zmenu URL
+     * Sets a separate module action for changing the URL
      */
     public function action(
         string $key,
@@ -132,7 +132,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {
@@ -140,7 +140,7 @@ final readonly class UrlSegmentField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novym vstupnim stavem
+     * Creates a field with a new input state
      */
     protected function withInputState(AdminEditorInputState $input): static
     {

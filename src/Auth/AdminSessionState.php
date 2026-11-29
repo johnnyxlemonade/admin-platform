@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Auth;
 
 /**
- * Vymezuje serverem odvozeny stav administracni relace
+ * Defines the server-derived state of the administrative session
  */
 enum AdminSessionState: string
 {

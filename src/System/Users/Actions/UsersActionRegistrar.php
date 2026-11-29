@@ -19,19 +19,19 @@ use Lemonade\Admin\Action\ModuleActionRegistry;
 use Lemonade\Admin\Action\Presentation\ConfirmationDefinition;
 
 /**
- * Registruje action transport s oddelenymi pravy mutace, lifecycle a permission preview
+ * Registers an action with separate mutation, lifecycle, and permission preview
  */
 final readonly class UsersActionRegistrar
 {
     /**
-     * Nastavuje registry a handlery vsech mutaci modulu uzivatelu
+     * Configures the registry and handlers for all user module mutation events
      */
     public function __construct(
         private ModuleActionRegistry $actions,
     ) {}
 
     /**
-     * Prirazuje action handlerum canonical permission a refresh metadata
+     * Assigns canonical permissions and refreshes metadata to action handlers
      */
     public function register(): void
     {

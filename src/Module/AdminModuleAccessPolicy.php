@@ -19,12 +19,12 @@ use Lemonade\Admin\Authorization\CurrentPrincipalProviderInterface;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Rozhoduje pristup k administracnimu modulu
+ * Determines access to the administrative module
  */
 final readonly class AdminModuleAccessPolicy
 {
     /**
-     * Nastavuje zavislosti potrebne pro praci s administracnimi moduly
+     * Configures the dependencies required for working with administrative modules
      */
     public function __construct(
         private AuthorizationService $authorization,
@@ -32,7 +32,7 @@ final readonly class AdminModuleAccessPolicy
     ) {}
 
     /**
-     * Rozhoduje, zda aktualni principal muze otevrit modul
+     * Determines whether the current administrator can open the module
      */
     public function canAccess(AdminModuleDefinitionInterface $module): bool
     {

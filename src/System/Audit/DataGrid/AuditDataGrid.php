@@ -29,7 +29,7 @@ use Lemonade\Admin\System\Audit\AuditEventPresenter;
 use Lemonade\Admin\System\Audit\Models\AuditLogModel;
 
 /**
- * Poskytuje read-only DataGrid nad historii systemoveho auditu
+ * Provides a read-only DataGrid over the system audit history
  */
 final readonly class AuditDataGrid implements DataGridProviderInterface
 {
@@ -39,7 +39,7 @@ final readonly class AuditDataGrid implements DataGridProviderInterface
     ) {}
 
     /**
-     * Deklaruje sloupce, filtr modulu a razeni auditniho prehledu
+     * Declares columns, the audit log filtering module, and the audit log sorting
      */
     public function dataGridDefinition(): DataGridDefinition
     {
@@ -94,7 +94,7 @@ final readonly class AuditDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Prevede stranku auditnich zaznamu na typed radky DataGridu
+     * Converts the audit log page into typed DataGrid rows
      */
     public function execute(DataGridQuery $query): DataGridResult
     {
@@ -109,7 +109,7 @@ final readonly class AuditDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Zjistuje kody modulu dostupne pro filtr prehledu
+     * Retrieves the module codes available for the overview filter
      *
      * @return list<string>
      */
@@ -119,7 +119,7 @@ final readonly class AuditDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada lokalizovane volby filtru z modulu zaznamenanych v auditu
+     * Composes localized filter options from the audit module
      *
      * @return list<SelectOptionDefinition>
      */
@@ -135,7 +135,7 @@ final readonly class AuditDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Prevadi auditni zaznamy na zobrazitelne radky DataGridu
+     * Converts audit records into displayable rows for the DataGrid
      *
      * @param list<array{actor_email:string|null,actor_first_name:string|null,actor_last_name:string|null,actor_user_id:int|null,actor_key:string,actor_type:string,created_at:string,entity_key:string,entity_type:string,event_code:string,id:int,module_code:string,payload:array<string,mixed>}> $events
      * @return list<DataGridRowDefinition>
@@ -160,7 +160,7 @@ final readonly class AuditDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Deleguje lokalizaci nazvu modulu na centralni presenter auditu
+     * Delegates the module name localization to the central audit presenter
      */
     private function moduleLabel(string $moduleCode): string
     {

@@ -105,7 +105,7 @@ final class LocalAuthenticationProviderTest extends TestCase
     }
 
     /**
-     * Vytvari provider nad kontrolovanym databazovym spojenim
+     * Creates a provider that operates on a controlled database connection
      */
     private function provider(ConnectionInterface $connection): LocalAuthenticationProvider
     {

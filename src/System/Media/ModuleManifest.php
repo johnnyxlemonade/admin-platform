@@ -17,7 +17,7 @@ namespace Lemonade\Admin\System\Media;
 use Lemonade\Admin\Modules\Manifest\ModuleManifestDefinition;
 
 /**
- * Deklaruje systemovy Media modul pro discovery katalog
+ * Declares the System Media module for the discovery catalog
  */
 final class ModuleManifest extends ModuleManifestDefinition
 {

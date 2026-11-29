@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Install;
 use Lemonade\Framework\Database\Connection\DatabaseConfig;
 
 /**
- * Overuje nastaveni databaze pred instalaci
+ * Validates database settings before installation
  */
 final readonly class DatabaseConfigurationValidator
 {

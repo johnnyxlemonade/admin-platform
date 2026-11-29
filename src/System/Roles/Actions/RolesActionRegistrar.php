@@ -19,7 +19,7 @@ use Lemonade\Admin\Action\ModuleActionRegistry;
 use Lemonade\Admin\Action\Presentation\ConfirmationDefinition;
 
 /**
- * Registruje CRUD action transport s oddelenymi management permissions roli
+ * Registers a CRUD action transport with separate management permissions role
  */
 final readonly class RolesActionRegistrar
 {
@@ -27,12 +27,12 @@ final readonly class RolesActionRegistrar
     public const string CREATE_HANDLER = 'admin.system.roles.action.create';
 
     /**
-     * Nastavuje registry a handlery action transportu roli
+     * Configures role and action transport handlers
      */
     public function __construct(private ModuleActionRegistry $actions) {}
 
     /**
-     * Pripoji create, save, delete a restore akce s jejich vlastnimi permissions
+     * Connects the create, save, delete, and restore actions with their respective permissions
      */
     public function register(): void
     {

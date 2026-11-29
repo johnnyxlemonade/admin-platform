@@ -18,12 +18,12 @@ use Lemonade\Admin\Notification\Contract\NotificationInboxRepositoryInterface;
 use Lemonade\Framework\Localization\TranslatorInterface;
 
 /**
- * Poskytuje osobni inbox a stav neprectenych administracnich oznameni
+ * Provides a personal inbox for administrative notifications and displays the status of unread notifications
  */
 final readonly class NotificationService
 {
     /**
-     * Nastavuje zdroje inboxu, identity prijemce a presentation dat
+     * Configures inbox resources, recipient identities, and data presentation
      */
     public function __construct(
         private NotificationInboxRepositoryInterface $notifications,
@@ -33,7 +33,7 @@ final readonly class NotificationService
     ) {}
 
     /**
-     * Vrati stranku osobniho inboxu vcetne poctu neprectenych oznameni
+     * Returns the personal inbox page, including the number of unread notifications
      *
      * @return array{items:list<array{id:int,type:string,title:string,message:string,author:string,icon:string,createdAt:string,read:bool}>,unread:int,pagination:array{page:int,perPage:int,hasMore:bool}}
      */
@@ -81,7 +81,7 @@ final readonly class NotificationService
     }
 
     /**
-     * Overi, zda ma aktualni prijemce alespon jedno neprectene oznameni
+     * Verifies whether the current recipient has at least one unread notification
      */
     public function hasUnread(): bool
     {
@@ -91,7 +91,7 @@ final readonly class NotificationService
     }
 
     /**
-     * Oznaci viditelne oznameni aktualniho prijemce jako prectene
+     * Marks the visible notification as read for the current recipient
      */
     public function markRead(int $id): bool
     {
@@ -100,7 +100,7 @@ final readonly class NotificationService
     }
 
     /**
-     * Oznaci vsechna viditelna oznameni aktualniho prijemce jako prectena
+     * Marks all visible notifications for the current recipient as read
      */
     public function markAllRead(): int
     {

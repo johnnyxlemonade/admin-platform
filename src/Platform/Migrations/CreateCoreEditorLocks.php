@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari vlastnicke zamky editoru
+ * Creates editor ownership locks
  */
 final readonly class CreateCoreEditorLocks implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateCoreEditorLocks implements MigrationInterface
     }
 
     /**
-     * Vytvari tabulku vlastnickych zamku editoru
+     * Creates the editor ownership lock table
      */
     public function up(Schema $schema): void
     {

@@ -18,17 +18,17 @@ use Lemonade\Admin\Auth\CurrentUserProvider;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Popisuje data administracniho oznameni
+ * Describes the data for the administrative notification
  */
 class NotificationRecipientIdentityResolver
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani oznameni
+     * Configures the dependencies required for notification processing
      */
     public function __construct(private readonly CurrentUserProvider $current, private readonly Database $database) {}
 
     /**
-     * Zpracovava hodnotu current pro oznameni
+     * Processes the current value for notifications
      */
     public function current(): ?NotificationRecipientIdentity
     {

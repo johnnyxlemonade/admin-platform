@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Editor\AdminEditor\Layout;
 use Lemonade\Admin\Editor\AdminEditor\Field\Field;
 
 /**
- * Sklada auditni metadata a autorizovanou spravu vlastnika
+ * Collects audit metadata and authorized ownership management
  */
 final class CmsOwnershipSection
 {
     /**
-     * Brani vytvareni instanci stateless presentation helperu
+     * Prevents the creation of a stateless presentation helper instance
      */
     private function __construct() {}
 
     /**
-     * Vytvori panel vlastnictvi s volitelnou akci zmeny vlastnika
+     * Creates an ownership panel with an optional action to change the owner
      *
      * @param array<string,mixed> $content
      * @param array<int,string> $ownerOptions

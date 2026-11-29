@@ -18,12 +18,12 @@ use JsonException;
 use RuntimeException;
 
 /**
- * Cte deklarace modulu z Composer installed metadata
+ * Reads the module declaration from the Composer installed metadata
  */
 final readonly class ComposerModuleManifestMetadata
 {
     /**
-     * Vrati manifest classy a zobrazitelna metadata jejich Composer balicku
+     * Returns the manifest class and the visible metadata for the Composer package
      *
      * @return list<array{
      *     manifestClass: class-string,
@@ -63,7 +63,7 @@ final readonly class ComposerModuleManifestMetadata
     }
 
     /**
-     * Vybere moduly z Composer package metadata
+     * Selects modules from the Composer package metadata
      *
      * @param array<mixed> $installedMetadata
      * @return list<array{

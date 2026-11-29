@@ -29,17 +29,17 @@ use Lemonade\Admin\Editor\AdminEditor\Layout\SectionBlock;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada full-page AdminEditor pro mutaci role a jejiho permission setu
+ * Creates a full-page AdminEditor for modifying roles and their permission sets
  */
 final readonly class RolesAdminEditorDefinitionFactory
 {
     /**
-     * Nastavuje generator canonical Admin routes
+     * Configures the Admin routes generator
      */
     public function __construct(private readonly UrlGenerator $urls) {}
 
     /**
-     * Vytvari definici editoru, kde rootProtected omezuje pouze presentation
+     * Creates an editor definition, where `rootProtected` restricts only the presentation layer
      *
      * @param array<string,mixed> $role
      * @param list<array<string, mixed>> $permissionGroups

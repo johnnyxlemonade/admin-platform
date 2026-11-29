@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Rendering;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class AdminEditorRenderContext
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param array<string, mixed> $values
      * @param array<string, mixed> $oldInput
      * @param array<string, string|list<string>> $errors
@@ -45,7 +45,7 @@ final readonly class AdminEditorRenderContext
     }
 
     /**
-     * Zpracovava hodnotu values v konfiguraci editoru
+     * Processes the `values` within the editor configuration
      * @return array<string, mixed>
      */
     public function values(): array
@@ -54,7 +54,7 @@ final readonly class AdminEditorRenderContext
     }
 
     /**
-     * Zpracovava hodnotu oldinput v konfiguraci editoru
+     * Handles the oldInput value in the editor configuration
      * @return array<string, mixed>
      */
     public function oldInput(): array
@@ -63,7 +63,7 @@ final readonly class AdminEditorRenderContext
     }
 
     /**
-     * Zpracovava hodnotu errors v konfiguraci editoru
+     * Handles the `errors` value in the editor configuration
      * @return array<string, string|list<string>>
      */
     public function errors(): array
@@ -72,7 +72,7 @@ final readonly class AdminEditorRenderContext
     }
 
     /**
-     * Zpracovava hodnotu mode v konfiguraci editoru
+     * Handles the value of the 'mode' setting in the editor configuration
      */
     public function mode(): string
     {
@@ -80,7 +80,7 @@ final readonly class AdminEditorRenderContext
     }
 
     /**
-     * Vraci modul vlastnici renderovany entity context
+     * Returns the module that owns the rendered entity context
      */
     public function moduleCode(): ?string
     {
@@ -88,7 +88,7 @@ final readonly class AdminEditorRenderContext
     }
 
     /**
-     * Vraci identitu renderovane entity pro modulove capability
+     * Returns the ID of the rendered entity for the module capability
      */
     public function entityId(): ?int
     {
@@ -96,7 +96,7 @@ final readonly class AdminEditorRenderContext
     }
 
     /**
-     * Zpracovava hodnotu errorsfor v konfiguraci editoru
+     * Processes the value of errorsfor in the editor configuration
      * @return list<string>
      */
     public function errorsFor(string $field): array

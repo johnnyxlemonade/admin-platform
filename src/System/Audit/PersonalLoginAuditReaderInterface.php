@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Audit;
 
 /**
- * Zpristupnuje osobni historii prihlaseni bez zavislosti na auditnim modelu
+ * Provides access to personal login history without relying on the audit model
  */
 interface PersonalLoginAuditReaderInterface
 {
     /**
-     * Nacita posledni udalosti prihlaseni dane identity
+     * Retrieves the most recent login events for a specific user
      *
      * @return list<array{created_at:string,payload:array<string,mixed>}>
      */

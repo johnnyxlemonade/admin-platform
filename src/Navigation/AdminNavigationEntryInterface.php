@@ -15,17 +15,17 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Navigation;
 
 /**
- * Urcuje spolecny kontrakt polozky navigace administrace
+ * Defines the common contract for an administration navigation item
  */
 interface AdminNavigationEntryInterface
 {
     /**
-     * Vraci stabilni klic polozky navigace
+     * Returns a stable navigation entry key
      */
     public function key(): string;
 
     /**
-     * Vraci poradi polozky nebo skupiny navigace
+     * Returns the order of the navigation item or group
      */
     public function order(): int;
 }

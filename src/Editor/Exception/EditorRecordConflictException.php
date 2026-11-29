@@ -17,6 +17,6 @@ namespace Lemonade\Admin\Editor\Exception;
 use RuntimeException;
 
 /**
- * Oznamuje chybu pri editorrecordconflict
+ * Indicates an error when a conflict occurs during editor record creation
  */
 final class EditorRecordConflictException extends RuntimeException {}

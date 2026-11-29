@@ -19,12 +19,12 @@ use Lemonade\Framework\Container\ContainerBuilderInterface;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Registruje auditni zapis a post-commit zpracovani domenovych udalosti
+ * Registers an audit record and domain event processing after commit
  */
 final readonly class CoreAuditEventServiceProvider implements ServiceProviderInterface
 {
     /**
-     * Zapisuje celou transakcni pipeline pro auditovane mutace
+     * Records the entire transaction pipeline for audited mutations
      */
     public function register(ContainerBuilderInterface $container): void
     {

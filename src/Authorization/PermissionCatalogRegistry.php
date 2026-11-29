@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Authorization;
 
 /**
- * Drzi katalog dostupnych opravneni
+ * Holds the catalog of available permissions
  */
 final class PermissionCatalogRegistry
 {

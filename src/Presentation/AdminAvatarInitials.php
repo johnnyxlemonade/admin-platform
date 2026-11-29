@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Presentation;
 use Lemonade\Admin\Auth\AuthenticatedUser;
 
 /**
- * Sklada kratke inicialy pro avatar prihlaseneho uzivatele
+ * Generates short initials for the logged-in user's avatar
  */
 final readonly class AdminAvatarInitials
 {
     /**
-     * Vraci inicialy z dostupnych udaju prihlaseneho uzivatele
+     * Returns the initials from the available data of the logged-in user
      */
     public static function resolve(?AuthenticatedUser $user): string
     {
@@ -35,7 +35,7 @@ final readonly class AdminAvatarInitials
     }
 
     /**
-     * Vybere inicialy ze jmena, zobrazeneho jmena nebo e-mailu
+     * Selects initials from the name, displayed name, or email address
      */
     public static function fromValues(?string $firstName, ?string $lastName, ?string $displayName, ?string $email): string
     {
@@ -71,7 +71,7 @@ final readonly class AdminAvatarInitials
     }
 
     /**
-     * Rozdeli normalizovane zobrazene jmeno na slova
+     * Splits the normalized displayed name into words
      *
      * @return list<string>
      */
@@ -88,7 +88,7 @@ final readonly class AdminAvatarInitials
     }
 
     /**
-     * Odstrani okrajove mezery z volitelne hodnoty
+     * Removes whitespace from the optional value
      */
     private static function normalize(?string $value): string
     {
@@ -96,7 +96,7 @@ final readonly class AdminAvatarInitials
     }
 
     /**
-     * Vraci prvni znak prevedeny na velke pismeno
+     * Returns the first character in uppercase
      */
     private static function initial(string $value): string
     {

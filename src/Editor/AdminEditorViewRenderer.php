@@ -19,12 +19,12 @@ use Lemonade\Framework\View\ViewRendererInterface;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * Doplni requestovy renderer o scoped renderer editorovych poli
+ * Adds a scoped renderer for editor fields to the request renderer
  */
 final readonly class AdminEditorViewRenderer implements ViewRendererInterface
 {
     /**
-     * Nastavuje vnitrni renderer a scoped editorovy renderer
+     * Sets the internal renderer and scoped editor renderer
      */
     public function __construct(
         private ViewRendererInterface $inner,
@@ -42,7 +42,7 @@ final readonly class AdminEditorViewRenderer implements ViewRendererInterface
     }
 
     /**
-     * Doplni vychozi data bez prepsani explicitni hodnoty
+     * Populates default data without overwriting explicit values
      *
      * @param array<string, mixed> $data
      * @return array<string, mixed>

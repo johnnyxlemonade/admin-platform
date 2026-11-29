@@ -18,17 +18,17 @@ use Lemonade\Admin\Editor\EditorLoaded;
 use Lemonade\Admin\Page\ModulePage;
 
 /**
- * Vytvari modalni create a edit presentation poskytovanou admin modulem
+ * Creates a modal presentation for creating and editing presentations, provided by the admin module
  */
 interface ModuleModalEditorPageProviderInterface
 {
     /**
-     * Vytvari modalni create presentation z pripravenych editorovych dat
+     * Creates a modal presentation from the prepared editor data
      */
     public function modalCreate(EditorLoaded $editor, string $locale): ModulePage;
 
     /**
-     * Vytvari modalni edit presentation z nactenych editorovych dat
+     * Creates a modal edit presentation from the loaded editor data
      */
     public function modalEdit(EditorLoaded $editor, string $locale): ModulePage;
 }

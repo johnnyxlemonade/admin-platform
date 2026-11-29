@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Auth\Oidc;
 
 /**
- * Overuje, zda muze OIDC ucet do administrace
+ * Verifies whether an OIDC account is authorized to access the administration
  */
 final readonly class OidcAdmissionPolicy
 {

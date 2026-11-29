@@ -21,12 +21,12 @@ use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje oddelene HTTP vstupy initial instalace a upgrade workflow
+ * Verifies the separate HTTP inputs during the initial installation and upgrade workflow
  */
 final class InstallRouteRegistrarTest extends TestCase
 {
     /**
-     * Overuje, ze installer a upgrade maji samostatne route names a controllery
+     * Verifies that the installer and upgrade processes have separate route names and controllers
      */
     public function testItRegistersSeparateInitialInstallAndUpgradeFlows(): void
     {

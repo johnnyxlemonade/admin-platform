@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Dashboard;
 
 /**
- * Nastavuje akci zobrazovanou v zapati widgetu
+ * Sets the action displayed in the widget footer
  */
 final readonly class DashboardWidgetFooterAction
 {
     /**
-     * Vytvori akci s prekladovym klicem a cilovou routou
+     * Creates an action with a translation key and target route
      *
      * @param array<string, bool|float|int|string|null> $routeParameters
      */
@@ -31,7 +31,7 @@ final readonly class DashboardWidgetFooterAction
     ) {}
 
     /**
-     * Vrati prekladovy klic popisku akce
+     * Returns the translation key for the action label
      */
     public function labelKey(): string
     {
@@ -39,7 +39,7 @@ final readonly class DashboardWidgetFooterAction
     }
 
     /**
-     * Vrati nazev cilove routy
+     * Returns the name of the target route
      */
     public function routeName(): string
     {
@@ -47,7 +47,7 @@ final readonly class DashboardWidgetFooterAction
     }
 
     /**
-     * Vrati parametry cilove routy
+     * Returns the target route parameters
      *
      * @return array<string, bool|float|int|string|null>
      */

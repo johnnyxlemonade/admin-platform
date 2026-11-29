@@ -23,7 +23,7 @@ use Lemonade\Framework\Routing\Router;
 use Lemonade\Framework\Security\Csrf\CsrfMiddleware;
 
 /**
- * Registruje management routy exportu a voleb publika
+ * Registers export and audience election routes
  */
 final readonly class NotificationsRouteRegistrar implements AdminRouteRegistrarInterface
 {
@@ -38,7 +38,7 @@ final readonly class NotificationsRouteRegistrar implements AdminRouteRegistrarI
     }
 
     /**
-     * Pridava autentizovane endpointy a CSRF ochranu mutacniho exportu
+     * Adds authenticated endpoints and CSRF protection for the mutation export
      */
     public function registerRoutes(Router $router): void
     {

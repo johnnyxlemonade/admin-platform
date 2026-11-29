@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Assets;
 use Lemonade\Framework\Cli\CommandInterface;
 
 /**
- * Publikuje predpripravene Admin assety do public rootu aktualniho hosta
+ * Publishes pre-prepared admin assets to the public root of the current host application
  */
 final readonly class AdminAssetsPublishCommand implements CommandInterface
 {
     /**
-     * Nastavuje publisher Admin distribuce
+     * Configures the admin distribution publisher
      */
     public function __construct(private readonly AdminAssetPublisher $publisher) {}
 
     /**
-     * Vraci stabilni nazev deploy prikazu
+     * Returns a stable deploy command name
      */
     public function name(): string
     {
@@ -35,7 +35,7 @@ final readonly class AdminAssetsPublishCommand implements CommandInterface
     }
 
     /**
-     * Vraci popis zobrazovany v konzolovem seznamu prikazu
+     * Returns the description displayed in the console list for the command
      */
     public function description(): string
     {
@@ -43,7 +43,7 @@ final readonly class AdminAssetsPublishCommand implements CommandInterface
     }
 
     /**
-     * Publikuje assety bez spousteni Node nebo Vite buildu
+     * Publishes assets without triggering Node or Vite build
      *
      * @param list<string> $args
      */

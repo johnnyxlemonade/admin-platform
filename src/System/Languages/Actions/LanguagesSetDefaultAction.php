@@ -23,14 +23,14 @@ use Lemonade\Admin\System\Languages\Services\LanguageService;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 
 /**
- * Predava zmenu vychoziho jazyka do service a mapuje jeji odmitnuti na action response
+ * Passes the change of the default language to the service and maps its failure to an action response
  */
 final readonly class LanguagesSetDefaultAction implements ModuleActionHandlerInterface
 {
     public function __construct(private readonly LanguageService $languages) {}
 
     /**
-     * Vyzaduje cilovy zaznam a propaguje validacni nebo local-actor odmitnuti
+     * Requires a target record and propagates validation or local-actor rejection
      */
     public function execute(?int $id, array $payload): ModuleActionResult
     {

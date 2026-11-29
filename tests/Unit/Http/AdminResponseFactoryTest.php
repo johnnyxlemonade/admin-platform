@@ -33,12 +33,12 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 /**
- * Overuje JSON odpovedi pro AJAX konflikty administrace
+ * Verifies JSON responses for administrative AJAX conflicts
  */
 final class AdminResponseFactoryTest extends TestCase
 {
     /**
-     * Vraci vlastnika zamku jako canonical JSON payload AJAX akce
+     * Returns the owner's payload as a canonical JSON payload for the AJAX action
      */
     public function testRecordLockedJsonRequestReturnsOwnerPayloadWithoutRedirect(): void
     {
@@ -65,7 +65,7 @@ final class AdminResponseFactoryTest extends TestCase
     }
 
     /**
-     * Vraci zpravu o soubezne zmene jako canonical JSON payload AJAX akce
+     * Returns a JSON payload representing a concurrent modification as the canonical payload for an AJAX action
      */
     public function testRecordConflictJsonRequestReturnsPayloadWithoutRedirect(): void
     {
@@ -89,7 +89,7 @@ final class AdminResponseFactoryTest extends TestCase
     }
 
     /**
-     * Vytvari JSON HTTP pozadavek administrace
+     * Creates a JSON HTTP request for the admin interface
      */
     private function jsonRequest(): ServerRequest
     {
@@ -98,7 +98,7 @@ final class AdminResponseFactoryTest extends TestCase
     }
 
     /**
-     * Vytvari response factory s realnym flash handlerem a HTTP response builderem
+     * Creates a response factory with a real flash handler and an HTTP response builder
      *
      * @param FlashBagInterface&MockObject $flash
      */

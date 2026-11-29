@@ -18,12 +18,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Nastavuje obsah a zobrazeni dashboardoveho widgetu
+ * Configures the content and display of dashboard widgets
  */
 final readonly class DashboardWidgetPresentation
 {
     /**
-     * Vytvori zobrazeni widgetu s preklady, sablonou a volitelnou ikonou
+     * Creates a widget display with translations, a template, and an optional icon
      */
     public function __construct(
         private string $translationGroup,
@@ -48,7 +48,7 @@ final readonly class DashboardWidgetPresentation
     }
 
     /**
-     * Vrati skupinu klientskych prekladu widgetu
+     * Returns a group of client-side widget translations
      */
     public function translationGroup(): string
     {
@@ -56,7 +56,7 @@ final readonly class DashboardWidgetPresentation
     }
 
     /**
-     * Vrati prekladovy klic nadpisu widgetu
+     * Returns the translation key for the widget title
      */
     public function titleKey(): string
     {
@@ -64,7 +64,7 @@ final readonly class DashboardWidgetPresentation
     }
 
     /**
-     * Vrati volitelny prekladovy klic popisu widgetu
+     * Returns the optional translation key for the widget description
      */
     public function descriptionKey(): string|null
     {
@@ -72,7 +72,7 @@ final readonly class DashboardWidgetPresentation
     }
 
     /**
-     * Vrati volitelnou ikonu widgetu
+     * Returns an optional widget icon
      */
     public function icon(): AdminIcon|null
     {
@@ -80,7 +80,7 @@ final readonly class DashboardWidgetPresentation
     }
 
     /**
-     * Vrati sablonu obsahu widgetu
+     * Returns the content template for widgets
      */
     public function contentView(): string
     {
@@ -88,7 +88,7 @@ final readonly class DashboardWidgetPresentation
     }
 
     /**
-     * Vrati volitelny prekladovy klic prazdneho stavu
+     * Returns an optional key for translating the empty state message
      */
     public function emptyMessageKey(): string|null
     {
@@ -96,7 +96,7 @@ final readonly class DashboardWidgetPresentation
     }
 
     /**
-     * Vrati loading skeleton widgetu
+     * Returns the loading skeleton widgets
      */
     public function skeleton(): DashboardWidgetSkeleton
     {

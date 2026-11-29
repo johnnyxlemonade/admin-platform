@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\AdminEditor\Header;
 use Lemonade\Admin\Editor\AdminEditor\Action\AdminEditorActionDefinition;
 
 /**
- * Popisuje nemennou konfiguraci admineditorheader
+ * Describes the immutable configuration of the admin editor header
  */
 final readonly class AdminEditorHeaderDefinition
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param list<array{label:string,labelKey?:string,href?:string,current?:bool}> $breadcrumbs
      * @param list<AdminEditorActionDefinition> $actions
      * @param list<string> $metadata
@@ -39,7 +39,7 @@ final readonly class AdminEditorHeaderDefinition
     ) {}
 
     /**
-     * Zpracovava hodnotu title v konfiguraci editoru
+     * Processes the value of the title in the editor configuration
      */
     public function title(): string
     {
@@ -47,7 +47,7 @@ final readonly class AdminEditorHeaderDefinition
     }
 
     /**
-     * Zpracovava hodnotu titlekey v konfiguraci editoru
+     * Handles the value of the titleKey in the editor configuration
      */
     public function titleKey(): ?string
     {
@@ -55,7 +55,7 @@ final readonly class AdminEditorHeaderDefinition
     }
 
     /**
-     * Zpracovava hodnotu description v konfiguraci editoru
+     * Processes the value of the description in the editor configuration
      */
     public function description(): ?string
     {
@@ -63,7 +63,7 @@ final readonly class AdminEditorHeaderDefinition
     }
 
     /**
-     * Zpracovava hodnotu descriptionkey v konfiguraci editoru
+     * Handles the descriptionKey value in the editor configuration
      */
     public function descriptionKey(): ?string
     {
@@ -71,7 +71,7 @@ final readonly class AdminEditorHeaderDefinition
     }
 
     /**
-     * Zpracovava hodnotu breadcrumbs v konfiguraci editoru
+     * Handles the breadcrumb value in the editor configuration
      * @return list<array{label:string,labelKey?:string,href?:string,current?:bool}>
      */
     public function breadcrumbs(): array
@@ -80,7 +80,7 @@ final readonly class AdminEditorHeaderDefinition
     }
 
     /**
-     * Zpracovava hodnotu actions v konfiguraci editoru
+     * Processes the `actions` value in the editor configuration
      * @return list<AdminEditorActionDefinition>
      */
     public function actions(): array
@@ -89,7 +89,7 @@ final readonly class AdminEditorHeaderDefinition
     }
 
     /**
-     * Zpracovava hodnotu metadata v konfiguraci editoru
+     * Processes the metadata value in the editor configuration
      * @return list<string>
      */
     public function metadata(): array
@@ -98,7 +98,7 @@ final readonly class AdminEditorHeaderDefinition
     }
 
     /**
-     * Vrati volitelne prepinani kontextu hlavicky
+     * Returns an optional context switch for the header
      */
     public function context(): ?AdminEditorHeaderContextDefinition
     {

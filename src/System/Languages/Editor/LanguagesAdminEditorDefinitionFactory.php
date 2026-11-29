@@ -26,14 +26,14 @@ use Lemonade\Admin\System\Languages\Models\LanguageRecord;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada modalni AdminEditor pro zalozeni a upravu systemoveho jazyka
+ * Creates a modal AdminEditor for creating and modifying the system language
  */
 final readonly class LanguagesAdminEditorDefinitionFactory
 {
     public function __construct(private readonly UrlGenerator $urls) {}
 
     /**
-     * Definuje create formular s editovatelnym business klicem code
+     * Defines a form for creating a business key with editable code
      */
     public function modalCreate(): AdminEditorDefinition
     {
@@ -90,7 +90,7 @@ final readonly class LanguagesAdminEditorDefinitionFactory
     }
 
     /**
-     * Definuje edit formular, kde code a stav zustavaji pouze informativni
+     * Defines the edit form, where code and state are only for informational purposes
      */
     public function modal(LanguageRecord $language): AdminEditorDefinition
     {

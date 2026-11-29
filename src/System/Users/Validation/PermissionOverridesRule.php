@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Users\Validation;
 use Lemonade\Framework\Validation\Rule\ValidationRuleInterface;
 
 /**
- * Overuje tvar pozadovanych allow a deny permission overrides
+ * Verifies the requested allow and deny permission overrides
  */
 final readonly class PermissionOverridesRule implements ValidationRuleInterface
 {
     /**
-     * Prijme pouze mapu permission kodu na editorove boolean hodnoty
+     * Accepts only a map from permission codes to boolean editor values
      *
      * @param array<string, mixed> $data
      */

@@ -26,17 +26,17 @@ use Lemonade\Admin\Notification\Models\NotificationModel;
 use RuntimeException;
 
 /**
- * Zpracovava zivotni cyklus nebo doruceni administracnich oznameni
+ * Handles the lifecycle or delivery of administrative notifications
  */
 final readonly class NotificationPublicationService
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani oznameni
+     * Configures the dependencies required for notification processing
      */
     public function __construct(private readonly NotificationModel $notifications, private readonly AuthorizationService $authorization, private readonly AuthorizationDelegationPolicy $delegation, private readonly AuthorizationTargetPolicy $targets, private readonly TransactionalEventProcessor $events) {}
 
     /**
-     * Publikuje oznameni pro vybrane prijemce
+     * Publishes a notification for the selected recipients
      * @param array<int, int|string> $roleIds
      * @param array<int, int|string> $userIds
      */
@@ -61,7 +61,7 @@ final readonly class NotificationPublicationService
     }
 
     /**
-     * Zpracovava hodnotu update pro oznameni
+     * Processes the update value for the notification
      * @param array<int, int|string> $roleIds
      * @param array<int, int|string> $userIds
      */
@@ -97,7 +97,7 @@ final readonly class NotificationPublicationService
     }
 
     /**
-     * Porovnava editovatelne hodnoty a kanonicke publikum pred mutation
+     * Compares editable values and the canonical audience before mutation
      *
      * @param array{id:int,type:string,title:string,message:string,active:int,deleted_at:string|null,role_ids:list<int>,user_ids:list<int>,audience_users:list<array{id:int,email:string}>} $notification
      * @param list<array{id:int,code:string,name:string}> $roles
@@ -126,7 +126,7 @@ final readonly class NotificationPublicationService
     }
 
     /**
-     * Zpracovava hodnotu audience pro oznameni
+     * Handles the audience value for notifications
      * @param array<int, int|string> $roleIds
      * @param array<int, int|string> $userIds
      * @return array{0:list<array{id:int,code:string,name:string}>,1:list<array{id:int,email:string}>}
@@ -170,7 +170,7 @@ final readonly class NotificationPublicationService
     }
 
     /**
-     * Zpracovava hodnotu ids pro oznameni
+     * Processes the `ids` value for notifications
      * @param array<int, int|string> $ids
      * @return list<int>
      */

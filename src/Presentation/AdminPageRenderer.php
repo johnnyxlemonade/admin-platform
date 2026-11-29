@@ -24,12 +24,12 @@ use Lemonade\Framework\View\ViewRendererInterface;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * Vykresluje administracni stranky se sdilenym layoutem a navigaci
+ * Renders administrative pages with a shared layout and navigation
  */
 final readonly class AdminPageRenderer
 {
     /**
-     * Nastavuje renderer, navigaci, aktualniho uzivatele a verzi prekladu
+     * Sets the renderer, navigation, current user, and translation version
      */
     public function __construct(
         private ViewRendererInterface $views,
@@ -44,7 +44,7 @@ final readonly class AdminPageRenderer
     ) {}
 
     /**
-     * Vykresluje obsah stranky do administracniho layoutu
+     * Renders the page content into administrative layouts
      *
      * @param array<string, mixed> $data
      */
@@ -81,7 +81,7 @@ final readonly class AdminPageRenderer
     }
 
     /**
-     * Vytvari topbar avatar z aktivniho shared file zaznamu nebo initials fallbacku
+     * Generates a topbar avatar from active shared file records or initials fallback
      */
     private function avatar(int $userId, string $fallback): AdminThumbnail
     {

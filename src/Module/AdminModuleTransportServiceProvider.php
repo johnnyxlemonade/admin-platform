@@ -29,12 +29,12 @@ use Lemonade\Framework\Core\DependentServiceProviderInterface;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Registruje sdileny HTTP transport a registry, do nichz prispivaji admin moduly
+ * Registers a shared HTTP transport and registry, to which admin modules contribute
  */
 final readonly class AdminModuleTransportServiceProvider implements ServiceProviderInterface, DependentServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Urcuje sdilenou infrastrukturu potrebnou pro transport admin modulu
+     * Defines the shared infrastructure required for the transport of the admin module
      *
      * @return list<class-string>
      */
@@ -44,7 +44,7 @@ final readonly class AdminModuleTransportServiceProvider implements ServiceProvi
     }
 
     /**
-     * Zapisuje DataGrid, action a page registry se sdilenymi controllery modulu
+     * Stores the DataGrid, action, and page registry with shared controllers for the module
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -57,7 +57,7 @@ final readonly class AdminModuleTransportServiceProvider implements ServiceProvi
     }
 
     /**
-     * Registruje sdilenou module transport routu po container freeze
+     * Registers a shared module transport route after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

@@ -18,17 +18,17 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Validation\ValidationSchema;
 
 /**
- * Sestavuje vstupni validaci create a update editoru roli
+ * Constructs the input validation schema for creating and updating an editor role
  */
 final readonly class RolesEditorValidationSchema
 {
     /**
-     * Nastavuje preklady validacnich zprav editoru
+     * Sets the translations for editor validation messages
      */
     public function __construct(private readonly TranslatorInterface $translator) {}
 
     /**
-     * Sestavuje schema vcetne kodu nove role
+     * Constructs the schema, including the code for the new role
      */
     public function forCreate(): ValidationSchema
     {
@@ -36,7 +36,7 @@ final readonly class RolesEditorValidationSchema
     }
 
     /**
-     * Sestavuje schema bez nemenitelneho kodu existujici role
+     * Constructs a schema without immutable code for existing roles
      */
     public function forUpdate(): ValidationSchema
     {
@@ -44,7 +44,7 @@ final readonly class RolesEditorValidationSchema
     }
 
     /**
-     * Sestavi spolecnou validaci s volitelnym polem kodu
+     * Constructs a common validation schema with an optional code field
      */
     private function schema(bool $create): ValidationSchema
     {

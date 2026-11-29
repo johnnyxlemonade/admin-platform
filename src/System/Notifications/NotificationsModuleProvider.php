@@ -38,12 +38,12 @@ use Lemonade\Framework\Localization\TranslationResourceRegistry;
 use Lemonade\Framework\View\ViewResourceRegistry;
 
 /**
- * Registruje management contribution vedle sdilene osobni notification capability
+ * Registers a management contribution alongside the shared personal notification capability
  */
 final readonly class NotificationsModuleProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Zapojuje management editor, DataGrid, action a HTTP contributions pred container freeze boundary
+     * Connects the management editor, DataGrid, action, and HTTP contributions before the container freeze boundary
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -55,7 +55,7 @@ final readonly class NotificationsModuleProvider implements ServiceProviderInter
     }
 
     /**
-     * Pripoji Notifications resources a registry contributions po container freeze
+     * Connects to Notifications resources and registry contributions after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

@@ -43,12 +43,12 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 
 /**
- * Obsluhuje shared upload a odstraneni image originalu pro autorizovane Admin editory
+ * Handles shared uploads and the removal of original images for authorized admin editors
  */
 final readonly class AdminFileUploadController
 {
     /**
-     * Nastavuje editorovou authorization, image metadata, storage mutaci a JSON odpovedi
+     * Sets the editor's authorization, image metadata, storage mutations, and JSON responses
      */
     public function __construct(
         private EditorDispatcher $editors,
@@ -68,7 +68,7 @@ final readonly class AdminFileUploadController
     ) {}
 
     /**
-     * Vytvori serverovou chunk session s autorizovanym immutable target contextem
+     * Creates a server-side session with an authorized, immutable target context
      */
     public function start(string $module, string $usage, int $entity, ServerRequestInterface $request): ResponseInterface
     {
@@ -112,7 +112,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Vrati aktualni aktivni soubory jednoho autorizovaneho owner targetu
+     * Returns the currently active files for a specific, authorized target owner
      */
     public function collection(string $module, string $usage, int $entity): ResponseInterface
     {
@@ -133,7 +133,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Pripoji jeden sekvencni chunk po authorization proti serverovemu contextu
+     * Appends a single sequential chunk based on authorization against the server context
      */
     public function append(string $uploadId, ServerRequestInterface $request): ResponseInterface
     {
@@ -179,7 +179,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Finalizuje chunk payload pres Framework profile a vraci canonical shared file state
+     * Finalizes the chunk payload using the Framework profile and returns the canonical shared file state
      */
     public function complete(string $uploadId): ResponseInterface
     {
@@ -230,7 +230,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Zrusi jen session, jejiz serverovy context je pro aktualniho aktora editovatelny
+     * Aborts only the session where the server-side context is editable for the current actor
      */
     public function abort(string $uploadId): ResponseInterface
     {
@@ -255,7 +255,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Odstrani jednu file identity z explicitniho autorizovaneho shared targetu.
+     * Removes a file identity from an explicitly authorized shared target
      */
     public function removeCollectionFile(string $module, string $usage, int $entity, int $file): ResponseInterface
     {
@@ -277,7 +277,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Ulozi jedno cele poradi shared sortable usage bez trustu v jednotlive file identity.
+     * Saves a specific sort order without relying on the identity of individual files
      */
     public function reorder(string $module, string $usage, int $entity, ServerRequestInterface $request): ResponseInterface
     {
@@ -314,7 +314,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Renderuje canonical modal pro upravu presentation metadat file identity overene proti targetu
+     * Renders the canonical modal for editing presentation metadata file identity, verified against the target
      */
     public function renameModal(string $module, string $usage, int $entity, int $file): ResponseInterface
     {
@@ -347,7 +347,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Ulozi presentation metadata jednoho souboru po stejne authorization a target kontrole jako remove
+     * Saves presentation metadata for a single file, after performing the same authorization and target checks as the remove operation
      */
     public function rename(string $module, string $usage, int $entity, int $file, ServerRequestInterface $request): ResponseInterface
     {
@@ -392,7 +392,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Overi existenci a cteni entity; pro file mutace navic pravo ulozeni
+     * Verifies the existence and read access of the entity; additionally, for file modifications, it verifies the write permission
      */
     private function authorize(string $module, int $entity, bool $saving = true): ?ResponseInterface
     {
@@ -416,7 +416,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Vraci file jen pokud patri explicitnimu modulu, entite a usage targetu
+     * Returns the file only if it belongs to the specified module, entity, and usage target
      *
      * @return array<string,mixed>
      */
@@ -431,7 +431,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Vraci field validation ve standardnim action JSON tvaru
+     * Returns the field validation in a standard action JSON format
      */
     private function presentationValidationError(string $field, string $translationKey): ResponseInterface
     {
@@ -442,7 +442,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Overi application-owned target metadata nactena vyhradne z chunk session
+     * Verifies target metadata owned by the application, loaded exclusively from the session chunk
      *
      * @param array<string,mixed> $context
      */
@@ -457,7 +457,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Normalizuje opaque session context na jediny povoleny Admin target tvar
+     * Normalizes the opaque session context to a single, authorized Admin target view
      *
      * @param array<string,mixed> $context
      * @return array{module:string,entity:int,usage:string}
@@ -475,7 +475,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Mapuje infrastructure a validation failures na jednotny JSON upload contract
+     * Maps infrastructure and validation failures to a single JSON upload contract
      */
     private function uploadError(\Throwable $exception): ResponseInterface
     {
@@ -505,7 +505,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Vraci pred zahajenim chunk session pouze chyby, ktere lze rozhodnout z authoritativniho upload profilu
+     * Returns only errors that can be resolved based on the authoritative upload profile, before starting the chunk session
      */
     private function startValidationError(
         string $kind,
@@ -533,7 +533,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Vraci strojove citelny duvod upload validation bez duplikace upload profilu na klientovi
+     * Returns a machine-readable reason for the upload validation failure, without duplicating the upload profile on the client
      */
     private function uploadValidationError(string $reason): ResponseInterface
     {
@@ -563,7 +563,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Skryje rozdil mezi expirovanou a neznamou session za retry-safe konflikt
+     * Hides the difference between an expired and unknown session to avoid conflicts that could cause retries
      */
     private function sessionUnavailable(UploadValidationException $exception): ResponseInterface
     {
@@ -575,7 +575,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Zvoli serverovy kind a profil pred vznikem chunk session podle povolene image pripony
+     * Selects the server-side kind and profile before creating the chunk session based on the allowed image extension
      *
      * @return array{kind:string,profile:string}
      */
@@ -590,7 +590,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Prevede Framework image profile output na canonical Admin image asset a kompenzuje neuspesny bind
+     * Converts the Framework image profile output to a canonical Admin image asset and compensates for failed binding
      *
      * @param array{module:string,entity:int,usage:string} $target
      */
@@ -621,7 +621,7 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Vraci jednotnou 404 odpoved bez informace o storage nebo image metadata
+     * Returns a consistent 404 response without any storage or image metadata information
      */
     private function notFound(): ResponseInterface
     {

@@ -23,7 +23,7 @@ use Lemonade\Admin\Module\AdminNavigationGroup;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Deklaruje metadata, navigaci a pravo pro cteni systemoveho auditu
+ * Declares metadata, navigation, and read permissions for the system audit
  */
 final readonly class AuditModuleDefinition implements AdminModuleDefinitionInterface
 {
@@ -47,14 +47,14 @@ final readonly class AuditModuleDefinition implements AdminModuleDefinitionInter
     }
 
     /**
-     * Deklaruje pravo vyhradni pro zobrazeni auditni historie
+     * Declares exclusive permission to view the audit history
      *
      * @return list<PermissionDefinition>
      */
     public function permissionDefinitions(): array
     {
         return [
-            // Umoznuje zobrazit historii systemovych auditu pouze super administratorum
+            // Allows only super administrators to view the system audit history
             new PermissionDefinition(
                 code: 'system.audit.view',
                 moduleCode: $this->code(),

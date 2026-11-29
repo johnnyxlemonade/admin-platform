@@ -17,14 +17,14 @@ namespace Lemonade\Admin\DataGrid\Query;
 use InvalidArgumentException;
 
 /**
- * Nese jednu stranku vysledku dotazu
+ * Displays one page of query results
  *
  * @template TRow
  */
 final readonly class QueryPage
 {
     /**
-     * Vytvori strankovany vysledek generickeho dotazu
+     * Generates a paginated result from a generic query
      *
      * @param list<TRow> $items
      */
@@ -46,7 +46,7 @@ final readonly class QueryPage
     }
 
     /**
-     * Vrati radky aktualni stranky
+     * Returns the rows of the current page
      *
      * @return list<TRow>
      */
@@ -56,7 +56,7 @@ final readonly class QueryPage
     }
 
     /**
-     * Vrati cislo aktualni stranky
+     * Returns the current page number
      */
     public function page(): int
     {
@@ -64,7 +64,7 @@ final readonly class QueryPage
     }
 
     /**
-     * Vrati pocet radku na stranku
+     * Returns the number of rows per page
      */
     public function perPage(): int
     {
@@ -72,7 +72,7 @@ final readonly class QueryPage
     }
 
     /**
-     * Vrati celkovy pocet zaznamu
+     * Returns the total number of records
      */
     public function total(): int
     {

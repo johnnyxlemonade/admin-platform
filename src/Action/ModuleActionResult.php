@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Action;
 
 /**
- * Popisuje vysledek admin akce pro admin klienta
+ * Describes the result of an administrator action for an administrator client
  */
 final readonly class ModuleActionResult
 {
     /**
-     * Vytvori vysledek s daty, zpetnou vazbou a pripadnymi chybami
+     * Creates a result object containing data, feedback, and any potential errors
      *
      * @param array<string, mixed> $data
      * @param array<string, string> $errors
@@ -38,7 +38,7 @@ final readonly class ModuleActionResult
     ) {}
 
     /**
-     * Vytvori uspesny vysledek pro admin klienta
+     * Creates a successful result for the admin client
      *
      * @param array<string, mixed> $data
      */
@@ -48,7 +48,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Vytvori uspesny vysledek s informacni zpetnou vazbou
+     * Creates a successful result with feedback information
      *
      * @param array<string, mixed> $data
      */
@@ -58,7 +58,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Vytvori neuspesny vysledek s chybami validace
+     * Creates a failed result with validation errors
      *
      * @param array<string, string> $errors
      * @param array<string, mixed> $input
@@ -69,7 +69,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Urci zda akce uspesne skoncila
+     * Determines whether the action has successfully completed
      */
     public function successful(): bool
     {
@@ -77,7 +77,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Vrati prekladovy klic zpetne vazby pokud existuje
+     * Returns the translation key for the feedback if one exists
      */
     public function messageKey(): ?string
     {
@@ -85,7 +85,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Vrati data vysledku akce
+     * Returns the action result data
      *
      * @return array<string, mixed>
      */
@@ -95,7 +95,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Urci zda se ma po akci obnovit tabulka
+     * Determines whether the table should be refreshed after the action
      */
     public function refreshGrid(): bool
     {
@@ -103,7 +103,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Urci zda se ma po akci obnovit stranka
+     * Determines whether the page should be refreshed after the action
      */
     public function refreshPage(): bool
     {
@@ -111,7 +111,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Vrati typ zpetne vazby pro admin klienta
+     * Returns the feedback type for the admin client
      */
     public function feedbackType(): string
     {
@@ -119,7 +119,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Vrati chyby validace podle poli
+     * Returns validation errors based on fields
      *
      * @return array<string, string>
      */
@@ -129,7 +129,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Vrati vstup vraceny po chybe validace
+     * Returns the input data returned after validation failure
      *
      * @return array<string, mixed>
      */
@@ -139,7 +139,7 @@ final readonly class ModuleActionResult
     }
 
     /**
-     * Doplni nenastavenou obnovu tabulky z definice akce
+     * Adds a missing table refresh based on the action definition
      */
     public function withDefinitionDefaults(ModuleActionDefinition $definition): self
     {

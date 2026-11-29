@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\AdminEditor\Field;
 use InvalidArgumentException;
 
 /**
- * Drzi malou spolecnou konfiguraci identity a textu editoroveho pole
+ * Holds a small, shared configuration for the editor field's identity and text
  */
 final readonly class AdminEditorFieldCommon
 {
     /**
-     * Nastavi vsechny spolecne hodnoty pole
+     * Sets all common field values
      */
     private function __construct(
         private string $name,
@@ -39,7 +39,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vytvori spolecnou konfiguraci pro nove pole
+     * Creates a common configuration for new fields
      */
     public static function create(string $name, string $label = '', ?string $labelKey = null): self
     {
@@ -47,7 +47,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vrati transportni nazev pole
+     * Returns the field's transport name
      */
     public function name(): string
     {
@@ -55,7 +55,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vrati zalozni text labelu
+     * Returns the backup label text
      */
     public function label(): string
     {
@@ -63,7 +63,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vrati prekladovy klic labelu
+     * Returns the translation key for the label
      */
     public function labelKey(): ?string
     {
@@ -71,7 +71,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vrati zalozni text napovedy
+     * Returns the help text
      */
     public function help(): ?string
     {
@@ -79,7 +79,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vrati prekladovy klic napovedy
+     * Returns the help key translation
      */
     public function helpKey(): ?string
     {
@@ -87,7 +87,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vrati strukturalni default pole
+     * Returns the default value for the field
      */
     public function defaultValue(): mixed
     {
@@ -95,7 +95,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Rozhodne zda byl strukturalni default explicitne nastaven
+     * Determine whether a default value was explicitly set for the field
      */
     public function hasDefaultValue(): bool
     {
@@ -103,7 +103,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vytvori konfiguraci s novym textem labelu
+     * Creates a configuration with new label text
      */
     public function withLabel(string $label): self
     {
@@ -111,7 +111,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vytvori konfiguraci s novym prekladovym klicem labelu
+     * Creates a configuration with a new translation key for the label
      */
     public function withLabelKey(?string $labelKey): self
     {
@@ -119,7 +119,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vytvori konfiguraci s novou napovedou
+     * Creates a configuration with a new help text
      */
     public function withHelp(string $help, ?string $helpKey): self
     {
@@ -127,7 +127,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vytvori konfiguraci s novym prekladovym klicem napovedy
+     * Creates a configuration with a new translation key for the help text
      */
     public function withHelpKey(?string $helpKey): self
     {
@@ -135,7 +135,7 @@ final readonly class AdminEditorFieldCommon
     }
 
     /**
-     * Vytvori konfiguraci s explicitnim strukturalnim defaultem
+     * Creates a configuration with an explicit structural default
      */
     public function withDefaultValue(mixed $defaultValue): self
     {

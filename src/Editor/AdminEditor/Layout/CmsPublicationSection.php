@@ -18,17 +18,17 @@ use Lemonade\Admin\Editor\AdminEditor\Field\Field;
 use Lemonade\Cms\CmsPublicationState;
 
 /**
- * Sklada publikacni panel podle opravneni editora
+ * Generates the publication panel based on the editor's permissions
  */
 final class CmsPublicationSection
 {
     /**
-     * Brani vytvareni instanci stateless presentation helperu
+     * Prevents the creation of a stateless presentation helper instance
      */
     private function __construct() {}
 
     /**
-     * Popise podminenou povinnost vcetne ochrany sdilene hodnoty
+     * Describes a conditional requirement, including protection of a shared value
      *
      * @return array<string,string>
      */
@@ -51,7 +51,7 @@ final class CmsPublicationSection
     }
 
     /**
-     * Vytvori publikacni pole pouze pri opravneni k publikovani
+     * Creates the publication section only if the user has the necessary publishing permissions
      */
     public static function create(string $module, bool $canPublish): ?SectionBlock
     {

@@ -36,12 +36,12 @@ use Lemonade\Framework\Validation\Rule\RuleRegistry;
 use Lemonade\Framework\View\ViewResourceRegistry;
 
 /**
- * Registruje runtime contributions modulu roli do shared Admin registry
+ * Registers the runtime contributions module role in the shared Admin registry
  */
 final readonly class RolesModuleProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Pripoji sluzby, presentation registry, zdroje a migraci modulu roli
+     * Connects role module services, presentation registry, resources, and migration
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -51,7 +51,7 @@ final readonly class RolesModuleProvider implements ServiceProviderInterface, Bo
     }
 
     /**
-     * Pripoji Roles resources a registry contributions po container freeze
+     * Connects to Roles resources and registry contributions after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

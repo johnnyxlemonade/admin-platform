@@ -24,12 +24,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro dashboard
+ * Handles HTTP requests for the dashboard
  */
 final readonly class DashboardController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private CurrentUserProvider $currentUser,
@@ -40,7 +40,7 @@ final readonly class DashboardController
     ) {}
 
     /**
-     * Vykresluje nebo vraci data pozadovane administracni stranky
+     * Retrieves or renders the data required by the administrative page
      */
     public function index(ServerRequestInterface $request): ResponseInterface
     {

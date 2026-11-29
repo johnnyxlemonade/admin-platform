@@ -27,12 +27,12 @@ use Lemonade\Framework\Routing\UrlGenerator;
 use LogicException;
 
 /**
- * Sklada indexovou a editorovou stranku managementu runtime prekladu
+ * Creates the index and editor page for runtime translation management
  */
 final readonly class TranslationsModulePageProvider implements ModuleIndexPageProviderInterface, ModuleModalEditorPageProviderInterface
 {
     /**
-     * Nastavuje grid a lokalizovanou presentation indexu
+     * Sets the grid and the localized presentation index
      */
     public function __construct(
         private TranslationsDataGrid $grid,
@@ -42,7 +42,7 @@ final readonly class TranslationsModulePageProvider implements ModuleIndexPagePr
     ) {}
 
     /**
-     * Vraci pravo potrebne pro indexovou projekci
+     * Returns the permission required for the index projection
      */
     public function indexPermission(): string
     {
@@ -50,7 +50,7 @@ final readonly class TranslationsModulePageProvider implements ModuleIndexPagePr
     }
 
     /**
-     * Sklada DataGrid bez create akce, protoze source katalog je read-only
+     * Creates a DataGrid without a create action, as the source catalog is read-only
      */
     public function index(string $locale): ModulePage
     {
@@ -70,7 +70,7 @@ final readonly class TranslationsModulePageProvider implements ModuleIndexPagePr
     }
 
     /**
-     * Odmita modalni create, protoze source katalog prekladu je read-only
+     * Rejects modal creation because the translation source directory is read-only
      */
     public function modalCreate(EditorLoaded $editor, string $locale): ModulePage
     {
@@ -78,7 +78,7 @@ final readonly class TranslationsModulePageProvider implements ModuleIndexPagePr
     }
 
     /**
-     * Sklada modalni edit presentation identity prekladu
+     * Assembles the modal edit presentation identity for the translation
      */
     public function modalEdit(EditorLoaded $editor, string $locale): ModulePage
     {

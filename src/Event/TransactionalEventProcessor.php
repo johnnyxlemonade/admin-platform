@@ -19,7 +19,7 @@ use Lemonade\Admin\Audit\AuditLogWriterInterface;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Zpracuje udalosti po uspesnem dokonceni transakce
+ * Processes events after a successful transaction completion
  */
 final readonly class TransactionalEventProcessor
 {

@@ -26,7 +26,7 @@ use Lemonade\Admin\Presentation\AdminFileCapabilities;
 use Lemonade\Admin\Presentation\AdminFilePresentation;
 
 /**
- * Deklaruje metadata a oddelena prava spravy uzivatelu, role assignmentu a overrides
+ * Declares metadata and separate user management, role assignment, and override permissions
  */
 final readonly class UsersModuleDefinition implements AdminModuleDefinitionInterface, AdminModuleFileCapabilitiesInterface
 {
@@ -49,7 +49,7 @@ final readonly class UsersModuleDefinition implements AdminModuleDefinitionInter
     }
 
     /**
-     * Vraci file capability Users modulu
+     * Returns the file capability for the Users module
      */
     public function fileCapabilities(): AdminFileCapabilities
     {
@@ -57,20 +57,20 @@ final readonly class UsersModuleDefinition implements AdminModuleDefinitionInter
     }
 
     /**
-     * Deklaruje prava Users capability, kde manage_roles ridi assignment a manage_permissions overrides
+     * Declares the `Users` capability, where `manage_roles` controls assignment and `manage_permissions` overrides
      *
      * @return list<PermissionDefinition>
      */
     public function permissionDefinitions(): array
     {
         return [
-            // Umoznuje zobrazit spravu administracnich uzivatelu
+            // Enables the display of administrative user management
             new PermissionDefinition(
                 code: 'system.users.view',
                 moduleCode: $this->code(),
                 nameKey: 'users.permissions.view',
             ),
-            // Umoznuje vytvorit noveho administracniho uzivatele
+            // Allows the creation of a new administrator user
             new PermissionDefinition(
                 code: 'system.users.create',
                 moduleCode: $this->code(),
@@ -78,7 +78,7 @@ final readonly class UsersModuleDefinition implements AdminModuleDefinitionInter
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.users.view'],
             ),
-            // Umoznuje upravit existujiciho administracniho uzivatele
+            // Allows modification of an existing administrator user
             new PermissionDefinition(
                 code: 'system.users.edit',
                 moduleCode: $this->code(),
@@ -86,7 +86,7 @@ final readonly class UsersModuleDefinition implements AdminModuleDefinitionInter
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.users.view'],
             ),
-            // Umoznuje deaktivovat aktivniho administracniho uzivatele
+            // Enables the deactivation of an active administrative user
             new PermissionDefinition(
                 code: 'system.users.disable',
                 moduleCode: $this->code(),
@@ -94,7 +94,7 @@ final readonly class UsersModuleDefinition implements AdminModuleDefinitionInter
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.users.view'],
             ),
-            // Umoznuje presunout administracniho uzivatele do kosu
+            // Allows moving an administrator user to the trash
             new PermissionDefinition(
                 code: 'system.users.delete',
                 moduleCode: $this->code(),
@@ -102,7 +102,7 @@ final readonly class UsersModuleDefinition implements AdminModuleDefinitionInter
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.users.view'],
             ),
-            // Umoznuje obnovit administracniho uzivatele z kosu
+            // Allows restoring an administrator user from the trash
             new PermissionDefinition(
                 code: 'system.users.restore',
                 moduleCode: $this->code(),
@@ -110,7 +110,7 @@ final readonly class UsersModuleDefinition implements AdminModuleDefinitionInter
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.users.view'],
             ),
-            // Umoznuje menit prirazene administracni role uzivatele
+            // Allows the administrator to modify the assigned administrative roles for a user
             new PermissionDefinition(
                 code: 'system.users.manage_roles',
                 moduleCode: $this->code(),
@@ -118,7 +118,7 @@ final readonly class UsersModuleDefinition implements AdminModuleDefinitionInter
                 delegation: PermissionDelegation::Normally,
                 requires: ['system.users.view'],
             ),
-            // Umoznuje menit individualni permission overrides uzivatele
+            // Allows modification of individual user permission overrides
             new PermissionDefinition(
                 code: 'system.users.manage_permissions',
                 moduleCode: $this->code(),
@@ -137,7 +137,7 @@ final readonly class UsersModuleDefinition implements AdminModuleDefinitionInter
     }
 
     /**
-     * Deklaruje presentation udalosti skutecnych mutaci uzivatelu
+     * Declares presentation events for actual user mutations
      *
      * @return list<AuditEventDefinition>
      */

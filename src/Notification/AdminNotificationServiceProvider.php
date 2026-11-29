@@ -30,12 +30,12 @@ use Lemonade\Framework\Core\ServiceProviderInterface;
 use Lemonade\Framework\Database\Migration\MigrationRegistry;
 
 /**
- * Registruje osobni notifikace administrace a jejich HTTP rozhrani
+ * Registers administrative notifications and their HTTP interface
  */
 final readonly class AdminNotificationServiceProvider implements ServiceProviderInterface, DependentServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Urcuje sdilenou infrastrukturu potrebnou pro osobni notifikace
+     * Defines the shared infrastructure required for personal notifications
      *
      * @return list<class-string>
      */
@@ -45,7 +45,7 @@ final readonly class AdminNotificationServiceProvider implements ServiceProvider
     }
 
     /**
-     * Zapisuje notifikacni sluzby, controllery a route registrar
+     * Registers the notification service, controllers, and route registrar
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -58,7 +58,7 @@ final readonly class AdminNotificationServiceProvider implements ServiceProvider
     }
 
     /**
-     * Registruje notification routu a schema migraci po container freeze
+     * Registers the notification route and the migration schema after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

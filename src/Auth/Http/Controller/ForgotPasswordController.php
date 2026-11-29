@@ -25,12 +25,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro forgotpassword
+ * Handles HTTP requests for the forgot password functionality
  */
 final readonly class ForgotPasswordController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private AdminUiLocale $uiLocale,
@@ -41,7 +41,7 @@ final readonly class ForgotPasswordController
     ) {}
 
     /**
-     * Zpracovava krok form v HTTP toku administrace
+     * Handles the form step in the administration HTTP flow
      */
     public function form(ServerRequestInterface $request): ResponseInterface
     {
@@ -54,7 +54,7 @@ final readonly class ForgotPasswordController
     }
 
     /**
-     * Zpracovava krok submit v HTTP toku administrace
+     * Handles the submit step in the administration HTTP flow
      */
     public function submit(ServerRequestInterface $request): ResponseInterface
     {
@@ -70,7 +70,7 @@ final readonly class ForgotPasswordController
     }
 
     /**
-     * Zpracovava krok page v HTTP toku administrace
+     * Handles the 'page' step in the administration HTTP flow
      */
     private function page(
         ServerRequestInterface $request,

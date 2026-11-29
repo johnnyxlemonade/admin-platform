@@ -25,12 +25,12 @@ use Lemonade\Framework\Database\DatabaseDriverInterface;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje persistentni snapshot jazyku pro public CMS runtime
+ * Verifies the persistent language snapshot for the public CMS runtime
  */
 final class LanguageRegistryPublicLocaleSnapshotTest extends TestCase
 {
     /**
-     * Overuje mapovani defaultniho, aktivniho a disabled locale z jednoho snapshotu
+     * Verifies the mapping of the default, active, and disabled locale from a single snapshot
      */
     public function testMapsPublicLocaleSnapshotFromOneDatabaseRead(): void
     {
@@ -47,7 +47,7 @@ final class LanguageRegistryPublicLocaleSnapshotTest extends TestCase
     }
 
     /**
-     * Overuje, ze warm cache znovu nectou system_language
+     * Verifies that the warm cache does not read the system_language
      */
     public function testReusesThePersistentPublicLocaleSnapshot(): void
     {
@@ -61,7 +61,7 @@ final class LanguageRegistryPublicLocaleSnapshotTest extends TestCase
     }
 
     /**
-     * Overuje invalidaci snapshotu pro vsechny udalosti menici public locale stav
+     * Verifies the invalidation of snapshots for all events that modify the public locale state
      */
     public function testInvalidatesTheSnapshotForEveryLanguageMutationEvent(): void
     {
@@ -85,7 +85,7 @@ final class LanguageRegistryPublicLocaleSnapshotTest extends TestCase
     }
 
     /**
-     * Vytvori registry s pametovou framework cache a citadlem databazovych cteni
+     * Creates a registry with an in-memory framework cache and a database read cache
      */
     private function registry(int &$reads): LanguageRegistry
     {

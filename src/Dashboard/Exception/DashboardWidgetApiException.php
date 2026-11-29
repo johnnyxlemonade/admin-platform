@@ -19,12 +19,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Oznamuje chybu API dashboardovych widgetu
+ * Indicates an API error for dashboard widgets
  */
 final class DashboardWidgetApiException extends RuntimeException
 {
     /**
-     * Vytvori chybu API s kodem pro klienta a HTTP stavem
+     * Creates an API error with client-side code and HTTP status code
      */
     public function __construct(
         private readonly AdminErrorCode $error,
@@ -34,7 +34,7 @@ final class DashboardWidgetApiException extends RuntimeException
     }
 
     /**
-     * Vrati kod chyby pro klienta
+     * Returns the error code for the client
      */
     public function errorCode(): string
     {
@@ -42,7 +42,7 @@ final class DashboardWidgetApiException extends RuntimeException
     }
 
     /**
-     * Vrati HTTP stav chyby jako cislo
+     * Returns the HTTP error status as a number
      */
     public function status(): int
     {
@@ -50,7 +50,7 @@ final class DashboardWidgetApiException extends RuntimeException
     }
 
     /**
-     * Vrati kod chyby API
+     * Returns the API error code
      */
     public function error(): AdminErrorCode
     {
@@ -58,7 +58,7 @@ final class DashboardWidgetApiException extends RuntimeException
     }
 
     /**
-     * Vrati HTTP stav chyby
+     * Returns the HTTP error status code
      */
     public function statusCode(): HttpStatusCode
     {

@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Presentation;
 use InvalidArgumentException;
 
 /**
- * Nese jednotnou presentation obrazku nebo fallbacku pro Admin rozhrani
+ * Presents a unified presentation for either an image or a fallback for the Admin interface
  */
 final readonly class AdminThumbnail
 {
     /**
-     * Nastavuje volitelnou image URL, textovou alternativu a vizualni presentation
+     * Sets an optional image URL, text alternative, and visual presentation
      *
      * @param array{module:string,entity:string,usage:string,presentation:string}|null $fileIdentity
      */
@@ -43,7 +43,7 @@ final readonly class AdminThumbnail
     }
 
     /**
-     * Vraci canonical URL obrazkove varianty nebo null pro fallback
+     * Returns the canonical URL of the image variant, or null for fallback
      */
     public function url(): ?string
     {
@@ -51,7 +51,7 @@ final readonly class AdminThumbnail
     }
 
     /**
-     * Vraci alternativni text pro renderovany obrazek
+     * Returns the alternative text for the rendered image
      */
     public function alt(): string
     {
@@ -59,7 +59,7 @@ final readonly class AdminThumbnail
     }
 
     /**
-     * Vraci textovy fallback pri chybejicim obrazku
+     * Returns a fallback text when an image is missing
      */
     public function fallback(): ?string
     {
@@ -67,7 +67,7 @@ final readonly class AdminThumbnail
     }
 
     /**
-     * Vraci velikost presentation odpovidajici gridu nebo detailu
+     * Returns the size of the presentation corresponding to the grid or details
      */
     public function size(): string
     {
@@ -75,7 +75,7 @@ final readonly class AdminThumbnail
     }
 
     /**
-     * Vraci kruhovy nebo zaobleny tvar thumbnailu
+     * Returns the circular or rounded shape of the thumbnail
      */
     public function shape(): string
     {
@@ -83,7 +83,7 @@ final readonly class AdminThumbnail
     }
 
     /**
-     * Vraci shared file identitu pro klientsky refresh souvisejicich thumbnailu
+     * Returns the shared file identity for refreshing related thumbnails on the client
      *
      * @return array{module:string,entity:string,usage:string,presentation:string}|null
      */
@@ -93,7 +93,7 @@ final readonly class AdminThumbnail
     }
 
     /**
-     * Prevadi thumbnail na stabilni server-to-client presentation tvar
+     * Converts the thumbnail into a stable server-to-client presentation representation
      *
      * @return array{url:string|null,alt:string,fallback:string|null,size:string,shape:string}
      */

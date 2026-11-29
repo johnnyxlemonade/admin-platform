@@ -24,12 +24,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje groupovou projekci zdrojovych a resolved prekladu
+ * Verifies the projection of source and resolved translations for a group project
  */
 final class TranslationsCatalogTest extends TestCase
 {
     /**
-     * Overuje, ze jedna group mapa pokryje vsechny jeji klice
+     * Verifies that a group map covers all its keys
      */
     public function testItBuildsTheProjectionFromGroupMaps(): void
     {
@@ -58,7 +58,7 @@ final class TranslationsCatalogTest extends TestCase
     }
 
     /**
-     * Vytvari zdrojovy zaznam s deklarovanym ownerem
+     * Creates a source record with a declared owner
      */
     private function entry(string $group, string $key, string $value, string $owner): TranslationSourceEntry
     {
@@ -78,7 +78,7 @@ final class TranslationsCatalogTest extends TestCase
 }
 
 /**
- * Poskytuje pevny zdrojovy katalog pro groupovou projekci
+ * Provides a fixed source catalog for group projects
  */
 final class TranslationsCatalogSource implements TranslationSourceCatalogInterface
 {
@@ -109,7 +109,7 @@ final class TranslationsCatalogSource implements TranslationSourceCatalogInterfa
 }
 
 /**
- * Zaznamenava groupova cteni explicitnich hodnot
+ * Records explicit value reads by groups
  */
 final class TranslationsCatalogOverrides implements TranslationOverrideProviderInterface
 {
@@ -137,7 +137,7 @@ final class TranslationsCatalogOverrides implements TranslationOverrideProviderI
 }
 
 /**
- * Zaznamenava groupove resolved hodnoty bez per-key resolve
+ * Records group-level resolved values without per-key resolution
  */
 final class TranslationsCatalogTranslator implements TranslatorInterface
 {

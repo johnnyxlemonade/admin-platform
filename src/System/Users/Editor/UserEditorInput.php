@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Users\Editor;
 use Lemonade\Admin\Auth\LocalAuthenticationProvider;
 
 /**
- * Nese normalizovany vstup Users editoru po schema validaci
+ * Handles normalized input for the user editor, performing schema validation
  */
 final readonly class UserEditorInput
 {
     /**
-     * Nastavuje hodnoty profilu, lifecycle, credentialu, role a overrides
+     * Sets profile values, lifecycle, credentials, role, and overrides
      */
     public function __construct(
         private string $firstName,
@@ -40,7 +40,7 @@ final readonly class UserEditorInput
     ) {}
 
     /**
-     * Vytvari normalizovany vstup z dat overenych editorem
+     * Creates a normalized input from data validated by the editor
      *
      * @param array<string, mixed> $data
      */
@@ -112,7 +112,7 @@ final readonly class UserEditorInput
     }
 
     /**
-     * Rozlisuje neuvedene overrides od pozadovane zmeny effective permission stavu
+     * Distinguishes unspecified overrides from the required change of the effective permission state
      *
      * @return array<string, bool>|null
      */

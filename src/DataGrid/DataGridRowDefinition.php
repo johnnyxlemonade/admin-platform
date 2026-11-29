@@ -20,12 +20,12 @@ use Lemonade\Admin\DataGrid\Cell\DataGridCell;
 use Lemonade\Admin\DataGrid\Cell\DataGridCellSerializer;
 
 /**
- * Drzi definici radku datove tabulky
+ * Holds the definition for a data table row
  */
 final readonly class DataGridRowDefinition
 {
     /**
-     * Vytvori radek s typed bunkami a dostupnymi akcemi
+     * Creates a row with typed cells and available actions
      *
      * @param array<string, DataGridCell> $cells
      * @param list<DataGridRowActionDefinition> $actions
@@ -44,7 +44,7 @@ final readonly class DataGridRowDefinition
     }
 
     /**
-     * Vrati radek ve formatu DataGrid JSON transportu
+     * Returns the row in DataGrid JSON transport format
      *
      * @return array{id:int,cells:array<string, string|int|list<array{type:string,value:string,url?:string|null,download?:bool,modalUrl?:string|null,modalSize?:string|null,flag?:string,class?:string,translationKey?:string,secondary?:string,thumbnail?:array{url:string|null,alt:string,fallback:string|null,size:string,shape:string}}>>,actions:list<array{key:string,label:string,url:string,method:string,confirm:string|null,confirmTitle?:string,ariaLabel?:string,icon?:string,modalUrl?:string,modalSize?:string|null,kind?:string,placement?:string,risk?:string,refresh?:bool}>,tree?:array{parentId:int|null}}
      */

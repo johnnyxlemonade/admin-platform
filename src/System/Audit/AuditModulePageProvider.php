@@ -22,7 +22,7 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada indexovou stranku read-only auditniho DataGridu
+ * Generates the index page for a read-only audit DataGrid
  */
 final readonly class AuditModulePageProvider implements ModuleIndexPageProviderInterface
 {
@@ -38,7 +38,7 @@ final readonly class AuditModulePageProvider implements ModuleIndexPageProviderI
     }
 
     /**
-     * Sestavi stranku s DataGridem a lokalizovanymi stavy jeho nacitani
+     * Constructs a page with a DataGrid and its loading state, localized for the current locale
      */
     public function index(string $locale): ModulePage
     {

@@ -45,12 +45,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro login
+ * Handles HTTP requests for login
  */
 final readonly class LoginController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private AuthenticationService $authentication,
@@ -75,7 +75,7 @@ final readonly class LoginController
     ) {}
 
     /**
-     * Zpracovava krok form v HTTP toku administrace
+     * Handles the form step in the administration HTTP flow
      */
     public function form(ServerRequestInterface $request): ResponseInterface
     {
@@ -92,7 +92,7 @@ final readonly class LoginController
     }
 
     /**
-     * Overuje prihlasovaci udaje a zalozi administracni relaci
+     * Verifies login credentials and establishes an administrative session
      */
     public function login(ServerRequestInterface $request): ResponseInterface
     {
@@ -168,7 +168,7 @@ final readonly class LoginController
     }
 
     /**
-     * Ukoncuje aktualni administracni relaci
+     * Ends the current administrative session
      */
     public function logout(): ResponseInterface
     {
@@ -181,7 +181,7 @@ final readonly class LoginController
     }
 
     /**
-     * Zpracovava krok keycloak v HTTP toku administrace
+     * Handles the Keycloak step in the administration HTTP flow
      */
     public function keycloak(ServerRequestInterface $request): ResponseInterface
     {
@@ -193,7 +193,7 @@ final readonly class LoginController
     }
 
     /**
-     * Zpracovava krok keycloakcallback v HTTP toku administrace
+     * Handles the keycloakcallback step in the administration HTTP flow
      */
     public function keycloakCallback(ServerRequestInterface $request): ResponseInterface
     {
@@ -214,7 +214,7 @@ final readonly class LoginController
     }
 
     /**
-     * Vrati minimalni same-origin odpoved pro OIDC unlock popup
+     * Returns the minimum response required for the OIDC unlock popup
      */
     private function popupResult(bool $success): ResponseInterface
     {
@@ -227,7 +227,7 @@ final readonly class LoginController
     }
 
     /**
-     * Zpracovava krok loginpage v HTTP toku administrace
+     * Handles the login page step in the administration HTTP flow
      */
     private function loginPage(
         ServerRequestInterface $request,
@@ -249,7 +249,7 @@ final readonly class LoginController
     }
 
     /**
-     * Zpracovava krok failedlogin v HTTP toku administrace
+     * Handles the failed login step in the administration HTTP flow
      *
      * @param array<string, string> $errors
      */
@@ -271,7 +271,7 @@ final readonly class LoginController
     }
 
     /**
-     * Vraci rate-limit odpoved s lokalizovanym casem do dalsiho login pokusu
+     * Returns a rate-limit response with the localized wait time until the next login attempt
      */
     private function throttledLogin(ServerRequestInterface $request, string $email, int $retryAfterSeconds): ResponseInterface
     {
@@ -290,7 +290,7 @@ final readonly class LoginController
     }
 
     /**
-     * Zpracovava krok errortext v HTTP toku administrace
+     * Handles the error text step in the administration HTTP flow
      */
     private function errorText(string $key): string
     {
@@ -298,7 +298,7 @@ final readonly class LoginController
     }
 
     /**
-     * Vrati lokalizovany cas do odemknuti limitovaneho auth flow
+     * Returns the localized time until the limited authentication flow is unlocked
      */
     private function throttledMessage(string $key, int $retryAfterSeconds): string
     {
@@ -310,7 +310,7 @@ final readonly class LoginController
     }
 
     /**
-     * Zapise anonymni local login failure pouze s bezpecne normalizovanym e-mailem
+     * Records anonymous failed login attempts only with a secure, normalized email address
      */
     private function auditFailure(string $eventCode, string $reason, string $email): void
     {

@@ -27,7 +27,9 @@ use Lemonade\Cms\Content\CmsContentLifecycle;
 use Lemonade\Cms\Content\CmsContentReadModel;
 use Lemonade\Framework\Http\HttpStatus;
 
-/** Standardni auditovane akce nehierarchickeho CMS obsahu. */
+/**
+ * Standard audit actions for non-hierarchical CMS content
+ */
 final readonly class CmsContentAction implements ModuleActionHandlerInterface, ModuleActionAccessPolicyInterface
 {
     /** @param CmsContentLifecycle<*> $lifecycle */

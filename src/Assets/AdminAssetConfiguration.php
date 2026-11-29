@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Assets;
 use InvalidArgumentException;
 
 /**
- * Urcuje hostem zvolenou verejnou URL a cil publikovanych Admin assetu
+ * Specifies the publicly accessible URL and target destination for published Admin assets, as chosen by the host application
  */
 final readonly class AdminAssetConfiguration
 {
@@ -26,7 +26,7 @@ final readonly class AdminAssetConfiguration
     public string $publicDirectory;
 
     /**
-     * Normalizuje verejnou URL a relativni cil pod host public rootem
+     * Normalizes the public URL and the target path under the public root
      */
     public function __construct(
         string $publicBaseUrl = '/assets/admin/',
@@ -50,7 +50,7 @@ final readonly class AdminAssetConfiguration
     }
 
     /**
-     * Sklada verejnou URL pro relativni soubor z Admin distribuce
+     * Creates the public URL for a file from the Admin distribution
      */
     public function publicUrl(string $path): string
     {

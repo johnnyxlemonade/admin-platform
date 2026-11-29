@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari sifrovane TOTP credentialy lokalnich uzivatelu
+ * Creates encrypted TOTP credentials for local users
  */
 final readonly class CreateCoreUserTotp implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateCoreUserTotp implements MigrationInterface
     }
 
     /**
-     * Vytvari jeden TOTP zaznam pro kazdeho lokalniho uzivatele
+     * Creates one TOTP record for each local user
      */
     public function up(Schema $schema): void
     {

@@ -36,16 +36,16 @@ use Lemonade\Framework\RateLimit\RateLimiterInterface;
 use Psr\Http\Client\ClientInterface as PsrHttpClientInterface;
 
 /**
- * Registruje package-neutralni runtime pro lokalni a OIDC admin autentizaci
+ * Registers a package-neutral runtime for local and OIDC admin authentication
  *
- * AdminPackage jej zapojuje do bootstrapu po host providerech. Host prida jen
- * typed admin_auth konfiguraci; tento provider z ni nejdrive svaze jednu OIDC
- * konfiguraci a az pote registruje jeji runtime konzumenty.
+ * AdminPackage boots this provider after the host providers
+ * The host supplies the typed admin_auth configuration and this provider binds one OIDC configuration
+ * before registering its runtime consumers
  */
 final readonly class AdminAuthRuntimeServiceProvider implements ServiceProviderInterface
 {
     /**
-     * Registruje host konfiguraci, lokalni autentizaci a generic OIDC klienty
+     * Registers host configuration, local authentication, and generic OIDC clients
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -81,7 +81,7 @@ final readonly class AdminAuthRuntimeServiceProvider implements ServiceProviderI
     }
 
     /**
-     * Vrati jedinou hostem deklarovanou nebo vypnutou vychozi OIDC konfiguraci
+     * Returns the single OIDC configuration declared by the host or the disabled default configuration
      */
     private function oidcConfiguration(ContainerInterface $container): OidcProviderConfiguration
     {
@@ -89,7 +89,7 @@ final readonly class AdminAuthRuntimeServiceProvider implements ServiceProviderI
     }
 
     /**
-     * Vrati jedinou hostem deklarovanou local MFA konfiguraci
+     * Returns the single local MFA configuration declared by the host application
      */
     private function mfaConfiguration(ContainerInterface $container): AdminMfaConfiguration
     {
@@ -97,7 +97,7 @@ final readonly class AdminAuthRuntimeServiceProvider implements ServiceProviderI
     }
 
     /**
-     * Vrati jedinou hostem deklarovanou throttling konfiguraci lokalni autentizace
+     * Returns the throttling configuration defined by the host application for local authentication
      */
     private function throttlingConfiguration(ContainerInterface $container): AdminAuthenticationThrottleConfiguration
     {
@@ -105,7 +105,7 @@ final readonly class AdminAuthRuntimeServiceProvider implements ServiceProviderI
     }
 
     /**
-     * Vrati jedinou hostem deklarovanou nebo vychozi Admin Auth definici
+     * Returns the single Admin Auth definition declared by the host or the default definition
      */
     private function configurationDefinition(ContainerInterface $container): AdminAuthConfigDefinition
     {

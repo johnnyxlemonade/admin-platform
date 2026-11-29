@@ -92,7 +92,7 @@ final class ClientTranslationCatalogTest extends TestCase
     }
 
     /**
-     * Overuje dostupnost sdilene auth skupiny pro login i MFA ve vsech podporovanych locale
+     * Verifies the availability of the shared authentication group for login and MFA in all supported locales
      */
     public function testItExportsSharedAuthTranslationsForMfaInCzechAndEnglish(): void
     {
@@ -119,7 +119,7 @@ final class ClientTranslationCatalogTest extends TestCase
     }
 
     /**
-     * Vybere sdilene texty, ktere potrebuji confirm dialog a DataGrid
+     * Selects shared texts that require a confirmation dialog and a DataGrid
      *
      * @param array<string, mixed> $catalog
      * @return array{confirm: string, cancel: string, continue: string, summary: string}

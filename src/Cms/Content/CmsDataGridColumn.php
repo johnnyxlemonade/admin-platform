@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Cms\Content;
 
 /**
- * Deklaruje projekci, razeni a hledani mapovane domenove vlastnosti
+ * Declares the projection, sorting, and searching of the mapped domain property
  */
 final readonly class CmsDataGridColumn
 {
     /**
-     * Odkazuje na PHP vlastnost domenovych dat, nikoli na SQL od klienta
+     * References a PHP domain data property, not a SQL query from the client
      */
     public function __construct(
         public string $property,

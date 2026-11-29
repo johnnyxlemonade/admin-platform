@@ -19,12 +19,12 @@ use Lemonade\Admin\System\Translations\Actions\TranslationsActionRegistrar;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje registraci editacnich a resetovacich akci modulu prekladu
+ * Verifies the registration of translation module editing and reset actions
  */
 final class TranslationsActionRegistrarTest extends TestCase
 {
     /**
-     * Overuje permission, potvrzeni a obnoveni gridu pro hromadny reset
+     * Verifies permissions and confirms the grid for bulk reset
      */
     public function testRegistersTheTranslationActionContract(): void
     {

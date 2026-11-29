@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Drzi flags a HTML atributy sdilene skutecnymi formularovymi vstupy
+ * Holds flags and HTML attributes shared by actual form inputs
  */
 final readonly class AdminEditorInputState
 {
     /**
-     * Nastavi vstupni flags a atributy
+     * Sets input flags and attributes
      *
      * @param array<string, scalar|bool|null> $attributes
      */
@@ -32,7 +32,7 @@ final readonly class AdminEditorInputState
     ) {}
 
     /**
-     * Rozhodne zda je vstup povinny
+     * Determine whether the input is required
      */
     public function required(): bool
     {
@@ -40,7 +40,7 @@ final readonly class AdminEditorInputState
     }
 
     /**
-     * Rozhodne zda je vstup pouze pro cteni
+     * Determine whether the input is read-only
      */
     public function readonly(): bool
     {
@@ -48,7 +48,7 @@ final readonly class AdminEditorInputState
     }
 
     /**
-     * Rozhodne zda je vstup zakazany
+     * Determine whether the input is disabled
      */
     public function disabled(): bool
     {
@@ -56,7 +56,7 @@ final readonly class AdminEditorInputState
     }
 
     /**
-     * Vrati vlastni HTML atributy vstupu
+     * Returns the input's own HTML attributes
      *
      * @return array<string, scalar|bool|null>
      */
@@ -66,7 +66,7 @@ final readonly class AdminEditorInputState
     }
 
     /**
-     * Vytvori stav s novym required flagem
+     * Creates a state with a new required flag
      */
     public function withRequired(bool $required): self
     {
@@ -74,7 +74,7 @@ final readonly class AdminEditorInputState
     }
 
     /**
-     * Vytvori stav s novym readonly flagem
+     * Creates a state with a new readonly flag
      */
     public function withReadonly(bool $readonly): self
     {
@@ -82,7 +82,7 @@ final readonly class AdminEditorInputState
     }
 
     /**
-     * Vytvori stav s novym disabled flagem
+     * Creates a state with a new disabled flag
      */
     public function withDisabled(bool $disabled): self
     {
@@ -90,7 +90,7 @@ final readonly class AdminEditorInputState
     }
 
     /**
-     * Vytvori stav s novymi HTML atributy
+     * Creates a state with new HTML attributes
      *
      * @param array<string, scalar|bool|null> $attributes
      */

@@ -32,12 +32,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use Lemonade\Framework\Validation\ValidationSchema;
 
 /**
- * Propojuje management editor s canonical publikovanim a upravou oznameni
+ * Connects the management editor with canonical publishing and editing of notifications
  */
 final readonly class NotificationsEditor implements EditorProviderInterface
 {
     /**
-     * Nastavuje publisher, local-actor guard a cteni management zaznamu
+     * Sets the publisher, local actor guard, and record reading management settings
      */
     public function __construct(
         private NotificationPublicationService $publisher,
@@ -100,7 +100,7 @@ final readonly class NotificationsEditor implements EditorProviderInterface
     }
 
     /**
-     * Definuje vstupni omezeni obsahu a vyberu publika
+     * Defines input restrictions for content and audience selection
      */
     private function schema(): ValidationSchema
     {
@@ -178,7 +178,7 @@ final readonly class NotificationsEditor implements EditorProviderInterface
     }
 
     /**
-     * Zpristupnuje pole identifikatoru publika pro canonical publisher
+     * Exposes the audience identifier field for the canonical publisher
      *
      * @param array<string, mixed> $data
      * @return array<int, int|string>
@@ -189,7 +189,7 @@ final readonly class NotificationsEditor implements EditorProviderInterface
     }
 
     /**
-     * Vyzaduje lokalniho uzivatele pro auditovanou management mutaci
+     * Requires a local user for audited management mutations
      */
     private function actor(): AuthenticatedUser
     {

@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Dashboard;
 use Lemonade\Admin\Dashboard\Contract\DashboardWidgetProviderInterface;
 
 /**
- * Spojuje definici widgetu s jeho poskytovatelem obsahu
+ * Connects the definition of widgets with its content provider
  */
 final readonly class DashboardWidgetRegistration
 {
     /**
-     * Vytvori registraci widgetu u poskytovatele obsahu
+     * Creates a widget registration with a content provider
      */
     public function __construct(
         private DashboardWidgetDefinition $definition,
@@ -30,7 +30,7 @@ final readonly class DashboardWidgetRegistration
     ) {}
 
     /**
-     * Vrati definici registrovaneho widgetu
+     * Returns the definition of registered widgets
      */
     public function definition(): DashboardWidgetDefinition
     {
@@ -38,7 +38,7 @@ final readonly class DashboardWidgetRegistration
     }
 
     /**
-     * Vrati poskytovatele obsahu registrovaneho widgetu
+     * Returns the registered widget provider
      */
     public function provider(): DashboardWidgetProviderInterface
     {

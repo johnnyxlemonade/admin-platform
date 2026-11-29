@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Dashboard;
 use InvalidArgumentException;
 
 /**
- * Nastavuje identitu, zobrazeni, rozlozeni a pristup widgetu
+ * Configures the identity, display, layout, and access permissions for widgets
  */
 final readonly class DashboardWidgetDefinition
 {
     /**
-     * Vytvori widget s identitou, zobrazenim a pristupem
+     * Creates a widget with an ID, display, and access permissions
      */
     public function __construct(
         private string $code,
@@ -42,7 +42,7 @@ final readonly class DashboardWidgetDefinition
     }
 
     /**
-     * Vrati unikatni kod widgetu
+     * Returns a unique code for each widget
      */
     public function code(): string
     {
@@ -50,7 +50,7 @@ final readonly class DashboardWidgetDefinition
     }
 
     /**
-     * Vrati kod modulu vlastniciho widget
+     * Returns the code of the module that owns the widget
      */
     public function moduleCode(): string
     {
@@ -58,7 +58,7 @@ final readonly class DashboardWidgetDefinition
     }
 
     /**
-     * Vrati zobrazeni widgetu
+     * Returns the widget display
      */
     public function presentation(): DashboardWidgetPresentation
     {
@@ -66,7 +66,7 @@ final readonly class DashboardWidgetDefinition
     }
 
     /**
-     * Vrati vychozi rozlozeni widgetu
+     * Returns the default widget layout
      */
     public function layout(): DashboardWidgetLayout
     {
@@ -74,7 +74,7 @@ final readonly class DashboardWidgetDefinition
     }
 
     /**
-     * Vrati pristupovy model widgetu
+     * Returns the widget access model
      */
     public function access(): DashboardWidgetAccess
     {

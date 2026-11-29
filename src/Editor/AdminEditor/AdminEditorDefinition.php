@@ -23,12 +23,12 @@ use Lemonade\Admin\Editor\AdminEditor\Layout\AdminEditorTab;
 use Lemonade\Admin\Editor\AdminEditor\Layout\SectionBlock;
 
 /**
- * Popisuje nemennou konfiguraci admineditor
+ * Describes the immutable configuration of the admin editor
  */
 final readonly class AdminEditorDefinition
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param list<AdminEditorBlock> $blocks
      * @param list<AdminEditorTab> $tabs
      */
@@ -80,7 +80,7 @@ final readonly class AdminEditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu id v konfiguraci editoru
+     * Processes the value of 'id' in the editor configuration
      */
     public function id(): string
     {
@@ -88,7 +88,7 @@ final readonly class AdminEditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu form v konfiguraci editoru
+     * Processes the form value in the editor configuration
      */
     public function form(): AdminActionFormDefinition
     {
@@ -96,7 +96,7 @@ final readonly class AdminEditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu header v konfiguraci editoru
+     * Processes the header value in the editor configuration
      */
     public function header(): ?AdminEditorHeaderDefinition
     {
@@ -104,7 +104,7 @@ final readonly class AdminEditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu blocks v konfiguraci editoru
+     * Processes the `blocks` value in the editor configuration
      * @return list<AdminEditorBlock>
      */
     public function blocks(): array
@@ -113,7 +113,7 @@ final readonly class AdminEditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu tabs v konfiguraci editoru
+     * Processes the tabs configuration for the editor
      * @return list<AdminEditorTab>
      */
     public function tabs(): array
@@ -122,7 +122,7 @@ final readonly class AdminEditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu sidebar v konfiguraci editoru
+     * Handles the value of the sidebar in the editor configuration
      */
     public function sidebar(): ?AdminEditorSidebarDefinition
     {
@@ -130,7 +130,7 @@ final readonly class AdminEditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu savebar v konfiguraci editoru
+     * Handles the value of the save bar in the editor configuration
      */
     public function saveBar(): ?AdminEditorSaveBarDefinition
     {
@@ -138,7 +138,7 @@ final readonly class AdminEditorDefinition
     }
 
     /**
-     * Overuje podminku assertuniquesectionids a pri poruseni vyhodi vyjimku
+     * Verifies the assertUniqueSectionIds condition and throws an exception if it is violated
      * @param list<AdminEditorBlock> $blocks
      * @param array<string, true> $sectionIds
      */

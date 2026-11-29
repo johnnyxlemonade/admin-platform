@@ -40,12 +40,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Poskytuje DataGrid uzivatelu s neautoritativni presentation lifecycle akci
+ * Provides a user data grid with an unauthenticated presentation lifecycle action
  */
 final readonly class UsersDataGrid implements DataGridProviderInterface
 {
     /**
-     * Nastavuje gridovy query source, role source a presentation zavislosti
+     * Sets the grid query source, role source, and presentation dependencies
      */
     public function __construct(
         private UsersDataGridQuery $users,
@@ -59,7 +59,7 @@ final readonly class UsersDataGrid implements DataGridProviderInterface
     ) {}
 
     /**
-     * Definuje sloupce, filtry a strankovani Users DataGridu
+     * Defines the columns, filters, and pagination for the Users DataGrid
      */
     public function dataGridDefinition(): DataGridDefinition
     {
@@ -132,7 +132,7 @@ final readonly class UsersDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Urci permission potrebne pro cteni Users DataGridu
+     * Determines the permission required to read the Users DataGrid
      */
     public function permission(): string
     {
@@ -140,7 +140,7 @@ final readonly class UsersDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Promita query stranku do typed DataGrid response
+     * Transforms the query into a typed DataGrid response
      */
     public function execute(DataGridQuery $query): DataGridResult
     {
@@ -159,7 +159,7 @@ final readonly class UsersDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Promita persistence radky do cells a neautoritativni action presentation
+     * Displays the persistence row data in cells and handles unauthorized action presentation
      *
      * @param list<array<string, mixed>> $users
      * @param array<int, array{id:int,module_code:string,entity_id:int,usage:string,kind:string,original_filename:string,display_name:string|null,caption:string|null,extension:string,mime_type:string,file_size:int,width:int|null,height:int|null}> $avatars
@@ -214,7 +214,7 @@ final readonly class UsersDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada status cell odpovidajici aktivnimu nebo soft-deleted lifecycle stavu
+     * Generates the status cell corresponding to the active or soft-deleted lifecycle state
      */
     private function statusCell(bool $active, bool $deleted): StatusCell
     {
@@ -234,7 +234,7 @@ final readonly class UsersDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada compact status cell pro aktivni nebo nenastavene MFA
+     * Creates a compact status cell for active or unset MFA
      */
     private function mfaCell(bool $active): StatusCell
     {
@@ -248,7 +248,7 @@ final readonly class UsersDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada edit route pouze pro nesmazany zaznam a presentation autorizovaneho actora
+     * Generates the edit route only for non-deleted records and for authorized actors
      */
     private function editUrl(int $id, bool $deleted): ?string
     {
@@ -261,7 +261,7 @@ final readonly class UsersDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada pouze presentation dostupne row actions pro lifecycle stav uzivatele
+     * Presents only the available row actions for the user's lifecycle state
      *
      * @param array<string, mixed> $user
      * @return list<DataGridRowActionDefinition>

@@ -19,7 +19,7 @@ use Lemonade\Admin\System\Translations\TranslationsModuleDefinition;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje deklaraci auditnich udalosti runtime override prekladu
+ * Verifies the runtime override translation audit event declaration
  */
 final class TranslationsModuleDefinitionTest extends TestCase
 {

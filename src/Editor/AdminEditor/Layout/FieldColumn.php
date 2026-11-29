@@ -19,12 +19,12 @@ use Lemonade\Admin\Editor\AdminEditor\Field\AdminEditorFieldDefinition;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class FieldColumn
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     public function __construct(
         private AdminEditorFieldDefinition|CustomViewBlock $field,
@@ -49,7 +49,7 @@ final readonly class FieldColumn
     }
 
     /**
-     * Zpracovava hodnotu field v konfiguraci editoru
+     * Processes the value of the field in the editor configuration
      */
     public function field(): AdminEditorFieldDefinition|CustomViewBlock
     {
@@ -57,7 +57,7 @@ final readonly class FieldColumn
     }
 
     /**
-     * Vrati ikonu volitelne karty kolem pole
+     * Returns an icon for the optional card surrounding the field
      */
     public function cardIcon(): ?AdminIcon
     {
@@ -65,7 +65,7 @@ final readonly class FieldColumn
     }
 
     /**
-     * Zpracovava hodnotu md v konfiguraci editoru
+     * Processes the value of `md` in the editor configuration
      */
     public function md(): ?int
     {
@@ -73,7 +73,7 @@ final readonly class FieldColumn
     }
 
     /**
-     * Zpracovava hodnotu breakpoints v konfiguraci editoru
+     * Handles the value of breakpoints in the editor configuration
      * @return array<string, int>
      */
     public function breakpoints(): array

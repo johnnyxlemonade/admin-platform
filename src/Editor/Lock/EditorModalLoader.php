@@ -18,12 +18,12 @@ use Lemonade\Admin\Editor\EditorDispatcher;
 use Lemonade\Admin\Editor\EditorLoaded;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class EditorModalLoader
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     public function __construct(
         private EditorDispatcher $editors,
@@ -31,7 +31,7 @@ final readonly class EditorModalLoader
     ) {}
 
     /**
-     * Nacita data editoru a overuje pristup k zaznamu
+     * Loads editor data and verifies access to records
      */
     public function load(string $moduleCode, int $entityId): EditorLoaded
     {

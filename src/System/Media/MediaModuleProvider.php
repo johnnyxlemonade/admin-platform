@@ -31,12 +31,12 @@ use Lemonade\Framework\Core\ServiceProviderInterface;
 use Lemonade\Framework\Localization\TranslationResourceRegistry;
 
 /**
- * Registruje tenkou Admin presentation vrstvu nad shared system_file contractem
+ * Registers a thin administrative presentation layer on top of the shared system_file contract
  */
 final readonly class MediaModuleProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Pripojuje scoped HTTP controllery modulu
+     * Registers scoped HTTP controllers for the module
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -45,7 +45,7 @@ final readonly class MediaModuleProvider implements ServiceProviderInterface, Bo
     }
 
     /**
-     * Pripoji Media resources a registry contributions po container freeze
+     * Connects to media resources and registers contributions after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Dashboard;
 use Lemonade\Admin\Auth\AuthenticatedUser;
 
 /**
- * Poskytuje identitu a lokalizaci pro vykresleni widgetu
+ * Provides identity and localization for rendering the widget
  */
 final readonly class DashboardWidgetContext
 {
     /**
-     * Vytvori kontext pro konkretniho lokalniho uzivatele
+     * Creates a context for a specific local user
      */
     public function __construct(
         private AuthenticatedUser $localUser,
@@ -30,7 +30,7 @@ final readonly class DashboardWidgetContext
     ) {}
 
     /**
-     * Vytvori kontext dashboardu pro lokalniho uzivatele
+     * Creates a dashboard context for the local user
      */
     public static function forLocalUser(AuthenticatedUser $user, string $locale): self
     {
@@ -38,7 +38,7 @@ final readonly class DashboardWidgetContext
     }
 
     /**
-     * Vrati lokalniho uzivatele dashboardu
+     * Returns the local dashboard user
      */
     public function localUser(): AuthenticatedUser
     {
@@ -46,7 +46,7 @@ final readonly class DashboardWidgetContext
     }
 
     /**
-     * Vrati kanonicky klic vlastnika osobnich dashboardovych dat
+     * Returns the canonical key for the owner of personal dashboard data
      */
     public function ownerKey(): string
     {
@@ -54,7 +54,7 @@ final readonly class DashboardWidgetContext
     }
 
     /**
-     * Vrati aktivni lokalizaci dashboardu
+     * Returns the active dashboard locale
      */
     public function locale(): string
     {

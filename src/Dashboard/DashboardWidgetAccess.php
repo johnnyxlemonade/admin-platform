@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Dashboard;
 use InvalidArgumentException;
 
 /**
- * Nastavuje podminky pristupu k dashboardovemu widgetu
+ * Configures access conditions for dashboard widgets
  */
 final readonly class DashboardWidgetAccess
 {
     /**
-     * Vytvori pristupovy model s volitelnym opravnenim
+     * Creates an access model with optional permissions
      */
     private function __construct(
         private string|null $permission,
@@ -33,7 +33,7 @@ final readonly class DashboardWidgetAccess
     }
 
     /**
-     * Vytvori pristup vyzadujici konkretni opravneni
+     * Creates an access rule requiring specific permissions
      */
     public static function permission(string $permission): self
     {
@@ -41,7 +41,7 @@ final readonly class DashboardWidgetAccess
     }
 
     /**
-     * Vytvori pristup pro kazdeho prihlaseneho uzivatele
+     * Creates access for each logged-in user
      */
     public static function authenticated(): self
     {
@@ -49,7 +49,7 @@ final readonly class DashboardWidgetAccess
     }
 
     /**
-     * Vrati vyzadovane opravneni pokud je nastaveno
+     * Returns the required permission if it is set
      */
     public function permissionCode(): string|null
     {

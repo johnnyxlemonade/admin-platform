@@ -17,6 +17,6 @@ namespace Lemonade\Admin\Auth\Oidc;
 use RuntimeException;
 
 /**
- * Oznamuje chybu protokolu overeni identity
+ * Indicates an authentication protocol error
  */
 final class OidcProtocolException extends RuntimeException {}

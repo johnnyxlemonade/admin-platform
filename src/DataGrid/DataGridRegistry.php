@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid;
 
 /**
- * Registruje service ID poskytovatelu datovych tabulek
+ * Registers data table provider service IDs
  */
 final class DataGridRegistry
 {
@@ -23,7 +23,7 @@ final class DataGridRegistry
     private array $providers = [];
 
     /**
-     * Zaregistruje service ID poskytovatele gridu pro modul
+     * Registers the grid provider service ID for the module
      */
     public function register(string $moduleCode, string $providerServiceId): void
     {
@@ -31,7 +31,7 @@ final class DataGridRegistry
     }
 
     /**
-     * Urci zda ma modul zaregistrovany grid
+     * Determines whether a module has a registered grid
      */
     public function has(string $moduleCode): bool
     {
@@ -39,7 +39,7 @@ final class DataGridRegistry
     }
 
     /**
-     * Vrati service ID poskytovatele gridu modulu
+     * Returns the service ID of the grid provider module
      */
     public function providerServiceId(string $moduleCode): string
     {
@@ -47,7 +47,7 @@ final class DataGridRegistry
     }
 
     /**
-     * Vrati serazene kody modulu s gridem
+     * Returns the sorted module codes
      *
      * @return list<string>
      */

@@ -35,12 +35,12 @@ use Lemonade\Framework\Core\ServiceProviderInterface;
 use Lemonade\Framework\Localization\TranslationResourceRegistry;
 
 /**
- * Registruje Languages capability vcetne editoru, akci a DataGridu
+ * Registers the Languages capability with its editor, actions and DataGrid
  */
 final readonly class LanguagesModuleProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Zapojuje runtime sluzby a registruje modulove prispevky pred container freeze boundary
+     * Connects runtime services and registers module contributions before the container freeze boundary
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -52,7 +52,7 @@ final readonly class LanguagesModuleProvider implements ServiceProviderInterface
     }
 
     /**
-     * Pripoji Languages resources a registry contributions po container freeze
+     * Connects to language resources and registry contributions after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

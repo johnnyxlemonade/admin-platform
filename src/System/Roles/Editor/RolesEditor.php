@@ -33,12 +33,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use Lemonade\Framework\Validation\ValidationSchema;
 
 /**
- * Propojuje editorovy transport s autorizovanymi mutacemi role a permission setu
+ * Connects the editor's transport with authorized versions of roles and permission sets
  */
 final readonly class RolesEditor implements EditorProviderInterface
 {
     /**
-     * Nastavuje role service a validation schema editoru
+     * Configures the role service and the editor validation schema
      */
     public function __construct(
         private RoleService $roles,
@@ -49,7 +49,7 @@ final readonly class RolesEditor implements EditorProviderInterface
     ) {}
 
     /**
-     * Deklaruje editor prava a pole vcetne permission setu role
+     * Declares editor permissions and fields, including the role's permission set
      */
     public function editorDefinition(): EditorDefinition
     {
@@ -67,7 +67,7 @@ final readonly class RolesEditor implements EditorProviderInterface
     }
 
     /**
-     * Nacita roli a delegovatelne permission groups pro editaci
+     * Loads the role and delegable permission groups for editing
      *
      * @return array{role:array{id:int,code:string,name:string,description:string|null,is_system:int,is_super_admin:int,permissions:list<string>},permissionGroups:list<array<string,mixed>>,rootProtected:bool}
      */
@@ -86,7 +86,7 @@ final readonly class RolesEditor implements EditorProviderInterface
     }
 
     /**
-     * Poskytuje create data a delegovatelne permission groups
+     * Provides data creation and delegatable permission groups
      *
      * @return array{role:array{id:null,code:string,name:string,description:null,permissions:list<never>},permissionGroups:list<array<string,mixed>>,rootProtected:false}
      */
@@ -96,7 +96,7 @@ final readonly class RolesEditor implements EditorProviderInterface
     }
 
     /**
-     * Pouziva update schema bez nemenitelneho business kodu role
+     * Uses the update schema without immutable business logic for roles
      */
     public function updateValidationSchema(int $id): ValidationSchema
     {
@@ -104,7 +104,7 @@ final readonly class RolesEditor implements EditorProviderInterface
     }
 
     /**
-     * Pouziva create schema vcetne business kodu role
+     * Uses the create schema, including business logic for roles
      */
     public function createValidationSchema(): ValidationSchema
     {
@@ -112,7 +112,7 @@ final readonly class RolesEditor implements EditorProviderInterface
     }
 
     /**
-     * Deleguje ulozeni role service a mapuje domainova odmitnuti na editor chyby
+     * Delegates the role service save operation and maps domain-level rejections to editor errors
      */
     public function update(int $id, array $data): EditorSaveResult
     {
@@ -140,7 +140,7 @@ final readonly class RolesEditor implements EditorProviderInterface
     }
 
     /**
-     * Deleguje vytvoreni role service a vraci ID pro navigaci editoru
+     * Delegates the creation of the role service and returns the ID for navigation by the editor
      */
     public function create(array $data): EditorSaveResult
     {
@@ -166,7 +166,7 @@ final readonly class RolesEditor implements EditorProviderInterface
     }
 
     /**
-     * Normalizuje prazdny popis na null
+     * Normalizes an empty description to null
      *
      * @param array<string,mixed> $data
      */
@@ -178,7 +178,7 @@ final readonly class RolesEditor implements EditorProviderInterface
     }
 
     /**
-     * Normalizuje vybrane canonical kody opravneni z editor dat
+     * Normalizes the selected canonical permission codes from the data grid editor
      *
      * @param array<string,mixed> $data
      * @return list<string>

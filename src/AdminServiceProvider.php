@@ -31,6 +31,7 @@ use Lemonade\Admin\Localization\DatabaseTranslationOverrideProvider;
 use Lemonade\Admin\Localization\PublicLocaleSnapshotCacheInvalidator;
 use Lemonade\Admin\Localization\TranslationOverrideCache;
 use Lemonade\Admin\Localization\TranslationOverrideCacheInvalidator;
+use Lemonade\Admin\Localization\TranslationOverrideModel;
 use Lemonade\Admin\Module\AdminModuleContributionLoader;
 use Lemonade\Admin\Module\AdminModuleRegistry;
 use Lemonade\Admin\Navigation\AdminNavigationGroupRegistry;
@@ -44,17 +45,19 @@ use Lemonade\Framework\Container\ContainerInterface;
 use Lemonade\Framework\Container\ScopedContainerInterface;
 use Lemonade\Framework\Core\BootableServiceProviderInterface;
 use Lemonade\Framework\Core\ServiceProviderInterface;
+use Lemonade\Framework\Database\DatabaseDriverInterface;
+use Lemonade\Framework\Database\Migration\MigrationStateRepository;
 use Lemonade\Framework\Http\Middleware\MiddlewareStack;
 use Lemonade\Framework\Localization\TranslationOverrideProviderInterface;
 use Lemonade\Framework\Routing\RouteRegistrarInterface;
 
 /**
- * Registruje sdilenou infrastrukturu, kterou potrebuji vsechny admin capability
+ * Registers shared Admin services, module registries and request middleware
  */
 final readonly class AdminServiceProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Zapisuje cross-module registry, lokalizaci a vstupni middleware
+     * Configures Admin localization and the registries used by module providers
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -63,6 +66,7 @@ final readonly class AdminServiceProvider implements ServiceProviderInterface, B
 
         $container->singleton(ClientTranslationGroupRegistry::class, ClientTranslationGroupRegistry::class);
         $container->singleton(TranslationOverrideCache::class, TranslationOverrideCache::class);
+        $container->transient(TranslationOverrideModel::class, $this->makeTranslationOverrideModel(...));
         $container->transient(TranslationOverrideProviderInterface::class, DatabaseTranslationOverrideProvider::class);
         $container->singleton(ClientTranslationVersion::class, ClientTranslationVersion::class);
         $container->scoped(AdminUiLocale::class, AdminUiLocale::class);
@@ -83,7 +87,7 @@ final readonly class AdminServiceProvider implements ServiceProviderInterface, B
     }
 
     /**
-     * Registruje runtime contributions sdilene admin infrastruktury po container freeze
+     * Attaches Admin middleware, cache invalidation listeners and the asset publishing command
      */
     public function boot(ContainerInterface $container): void
     {
@@ -99,6 +103,17 @@ final readonly class AdminServiceProvider implements ServiceProviderInterface, B
             $container->get(MiddlewareStack::class)->prepend(AdminAuthorizationRequestCacheMiddleware::class);
         }
 
+    }
+
+    /**
+     * Defers migration repository resolution so the installer can construct the model before database configuration
+     */
+    private function makeTranslationOverrideModel(ContainerInterface $container): TranslationOverrideModel
+    {
+        return new TranslationOverrideModel(
+            $container->get(DatabaseDriverInterface::class),
+            static fn(): array => $container->get(MigrationStateRepository::class)->applied(),
+        );
     }
 
     /**

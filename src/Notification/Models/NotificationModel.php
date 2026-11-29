@@ -25,14 +25,14 @@ use Lemonade\Framework\Database\Model;
 use Lemonade\Framework\Database\QueryBuilder;
 
 /**
- * Uklada oznameni, jejich publikum, zobrazeni prijemcu a management projection
+ * Stores notifications, their audience, recipient display, and projection management
  */
 final class NotificationModel extends Model implements NotificationInboxRepositoryInterface
 {
     protected string $table = 'admin_notification';
 
     /**
-     * Vrati stranku aktivnich oznameni viditelnych pro daneho prijemce
+     * Returns the page of active notifications visible to the specified recipient
      *
      * @return array{rows:list<array{id:int,type:string,title:string,message:string,created_at:string,read_at:string|null,author_first_name:string|null,author_last_name:string|null,author_email:string|null}>,hasMore:bool}
      */
@@ -48,7 +48,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Spocita neprectena oznameni viditelna pro daneho prijemce
+     * Counts the number of unread notifications visible to a specific recipient
      */
     public function unreadCountForRecipient(NotificationRecipientIdentity $recipient): int
     {
@@ -56,7 +56,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Overi existenci neprecteneho oznameni bez nacteni celeho inboxu
+     * Verifies the existence of unread notifications without loading the entire inbox
      */
     public function hasUnreadForRecipient(NotificationRecipientIdentity $recipient): bool
     {
@@ -68,7 +68,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Zapise precteni jednoho viditelneho oznameni prijemcem
+     * Records that a notification has been read by the recipient
      */
     public function markReadForRecipient(int $notificationId, NotificationRecipientIdentity $recipient): bool
     {
@@ -82,7 +82,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Zapise precteni vsech viditelnych oznameni prijemcem
+     * Marks all visible notifications as read for the recipient
      */
     public function markAllReadForRecipient(NotificationRecipientIdentity $recipient): int
     {
@@ -99,7 +99,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vytvori aktivni oznameni se zadanym autorem
+     * Creates an active notification with the specified author
      */
     public function createNotification(NotificationType $type, string $title, string $message, int $authorId): int
     {
@@ -117,7 +117,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vrati oznameni vcetne publika pro administracni editor
+     * Returns a notification, including the target audience for the administrative editor
      *
      * @return array{id:int,type:string,title:string,message:string,active:int,deleted_at:string|null,role_ids:list<int>,user_ids:list<int>,audience_users:list<array{id:int,email:string}>}|null
      */
@@ -159,7 +159,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Upravi obsah existujiciho nesmazaneho oznameni
+     * Updates the content of an existing, non-deleted notification
      */
     public function updateNotification(int $id, NotificationType $type, string $title, string $message): bool
     {
@@ -177,7 +177,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Odstrani role i uzivatele z publika oznameni
+     * Removes the role and user from the notification audience
      */
     public function clearAudience(int $notificationId): void
     {
@@ -186,7 +186,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Odstrani zaznamy zobrazeni, aby se oznameni prijemcum ukazalo znovu
+     * Removes display records so that notifications are shown to recipients again
      */
     public function resetDisplayState(int $notificationId): void
     {
@@ -194,7 +194,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vrati lifecycle stav jednoho oznameni pro autorizovanou mutaci
+     * Returns the lifecycle state of a notification for an authorized user
      *
      * @return array{id:int,active:int,deleted_at:string|null}|null
      */
@@ -206,7 +206,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vrati lifecycle stavy vybranych oznameni podle jejich ID
+     * Returns the lifecycle states of selected notifications based on their ID
      *
      * @param list<int> $ids
      * @return array<int, array{id:int,active:int,deleted_at:string|null}>
@@ -233,7 +233,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Zmeni aktivni stav nesmazaneho oznameni
+     * Changes the active state of a notification that has not been deleted
      */
     public function setActive(int $id, bool $active): bool
     {
@@ -241,7 +241,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Zmeni aktivni stav pouze pri ocekavanem puvodnim stavu
+     * Changes the active state only when the expected original state is met
      */
     public function setActiveFromState(int $id, bool $expectedActive, bool $active): bool
     {
@@ -255,7 +255,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Soft-deletne dosud nesmazane oznameni
+     * Soft-deletes a notification that has not already been deleted
      */
     public function softDeleteNotification(int $id): bool
     {
@@ -263,7 +263,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Obnovi drive soft-deletnute oznameni
+     * Restores a notification that was previously soft-deleted
      */
     public function restoreNotification(int $id): bool
     {
@@ -271,7 +271,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Prida roli do publika oznameni vcetne stabilniho kodu a nazvu
+     * Adds a role to the notification audience, including the stable code and name
      *
      * @param array{id:int,code:string,name:string} $role
      */
@@ -281,7 +281,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Prida uzivatele do publika oznameni vcetne e-mailu pro presentation
+     * Adds a user to the notification audience, including the email address for presentation
      *
      * @param array{id:int,email:string} $user
      */
@@ -291,7 +291,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vytvori zaznamy zobrazeni pro konkretni prijemce oznameni
+     * Creates display records for a specific notification recipient
      *
      * @param list<int> $recipientIds
      */
@@ -308,7 +308,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vrati nesmazane role odpovidajici zadanemu publiku
+     * Returns roles that match the specified audience and have not been deleted
      *
      * @param list<int> $roleIds
      * @return list<array{id:int,code:string,name:string}>
@@ -324,7 +324,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vrati aktivni nesmazane uzivatele odpovidajici zadanemu publiku
+     * Returns active, non-deleted users corresponding to the specified audience
      *
      * @param list<int> $userIds
      * @return list<array{id:int,email:string}>
@@ -340,7 +340,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vrati vsechny nesmazane role pro vyber publika oznameni
+     * Returns all non-deleted roles for selecting the notification audience
      *
      * @return list<array{id:int,code:string,name:string,is_super_admin:int}>
      */
@@ -352,7 +352,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vyhleda aktivni nesmazane uzivatele pro asynchronni vyber publika
+     * Searches for active, non-deleted users for asynchronous audience selection
      *
      * @return list<array{id:int,email:string,first_name:string,last_name:string}>
      */
@@ -372,7 +372,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Vrati filtrovana oznameni vcetne shrnuti publika pro management DataGrid
+     * Returns filtered notifications, including a summary of the audience, for the DataGrid
      *
      * @return QueryPage<array{id:int,type:string,title:string,active:int,deleted_at:string|null,created_at:string,author_first_name:string|null,author_last_name:string|null,author_email:string|null,audience:string}>
      */
@@ -390,7 +390,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Postupne vraci reportni radky pro vybrana oznameni
+     * Iteratively returns the report rows for the selected notifications
      *
      * @param list<int> $ids
      * @return Generator<int, array{id:int,title:string,active:int,deleted_at:string|null,created_at:string,updated_at:string,author_first_name:string|null,author_last_name:string|null,author_email:string|null,audience:string}>
@@ -416,7 +416,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Sestavi filtrovany zaklad dotazu management DataGridu
+     * Builds the filtered base query for the DataGrid management
      */
     private function filteredDataGridQuery(DataGridQuery $query): QueryBuilder
     {
@@ -448,7 +448,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Sestavi shrnuti publika pro zadanou sadu oznameni bez N+1 dotazu
+     * Generates a summary of the audience for a specified set of notifications without performing N+1 queries
      *
      * @param list<int> $notificationIds
      * @return array<int, string>
@@ -484,7 +484,7 @@ final class NotificationModel extends Model implements NotificationInboxReposito
     }
 
     /**
-     * Sestavi canonical dotaz na aktivni oznameni viditelna pro prijemce
+     * Constructs a canonical query for active notifications visible to the recipient
      */
     private function inboxQuery(NotificationRecipientIdentity $recipient): QueryBuilder
     {

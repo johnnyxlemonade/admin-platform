@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Identity;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Poskytuje existujici lokalni uzivatele pro bezpecne prirazeni entity
+ * Provides existing local users for secure entity assignment
  */
 final readonly class LocalUserDirectory
 {
     /**
-     * Nastavuje canonical uloziste lokalnich uzivatelu
+     * Sets the canonical storage location for local users
      */
     public function __construct(private Database $database) {}
 
     /**
-     * Vrati nesmazane uzivatele serazene pro vyber vlastnika
+     * Returns non-deleted users sorted for owner selection
      *
      * @return list<array{id:int,label:string}>
      */
@@ -50,7 +50,7 @@ final readonly class LocalUserDirectory
     }
 
     /**
-     * Overi existenci nesmazaneho lokalniho uzivatele
+     * Verifies the existence of a non-deleted local user
      */
     public function exists(int $userId): bool
     {

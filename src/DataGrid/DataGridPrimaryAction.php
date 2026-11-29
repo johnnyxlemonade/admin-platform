@@ -19,12 +19,12 @@ use Lemonade\Admin\Action\Presentation\AdminActionFormDefinition;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Popisuje hlavni akci zobrazenou nad datovou tabulkou
+ * Describes the primary action displayed above the data grid
  */
 final readonly class DataGridPrimaryAction
 {
     /**
-     * Nastavuje text, ikonu a linkovou, modalni nebo standardni action variantu akce
+     * Sets the text, icon, and link variant for the action (modal or standard)
      */
     public function __construct(
         private string $translationKey,
@@ -52,7 +52,7 @@ final readonly class DataGridPrimaryAction
     }
 
     /**
-     * Vytvori hlavni akci nad existujicim standardnim editor action formularem
+     * Creates a primary action for an existing standard editor action form
      */
     public static function action(string $translationKey, AdminIcon $icon, AdminActionFormDefinition $form): self
     {
@@ -64,7 +64,7 @@ final readonly class DataGridPrimaryAction
     }
 
     /**
-     * Vraci prekladovy klic popisku akce
+     * Returns the translation key for the action label
      */
     public function translationKey(): string
     {
@@ -72,7 +72,7 @@ final readonly class DataGridPrimaryAction
     }
 
     /**
-     * Vraci ikonu akce
+     * Returns the icon for the action
      */
     public function icon(): AdminIcon
     {
@@ -80,7 +80,7 @@ final readonly class DataGridPrimaryAction
     }
 
     /**
-     * Vraci cilovy odkaz akce
+     * Returns the target link for the action
      */
     public function href(): ?string
     {
@@ -88,7 +88,7 @@ final readonly class DataGridPrimaryAction
     }
 
     /**
-     * Vraci URL modalniho editoru, pokud jej akce otevre
+     * Returns the URL of the modal editor if the action opens it
      */
     public function modalUrl(): ?string
     {
@@ -96,7 +96,7 @@ final readonly class DataGridPrimaryAction
     }
 
     /**
-     * Vraci velikost modalniho editoru, pokud je urcena
+     * Returns the size of the modal editor if one is defined
      */
     public function modalSize(): ?string
     {
@@ -104,7 +104,7 @@ final readonly class DataGridPrimaryAction
     }
 
     /**
-     * Vraci standardni editor action formular, pokud akce neni odkazem
+     * Returns the standard action form if the action is not a link
      */
     public function actionForm(): ?AdminActionFormDefinition
     {

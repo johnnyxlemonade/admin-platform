@@ -29,12 +29,12 @@ use Lemonade\Admin\System\Audit\AuditEventPresenter;
 use Lemonade\Admin\System\Audit\Models\AuditLogModel;
 
 /**
- * Poskytuje dashboardovy widget s poslednimi udalostmi systemoveho auditu
+ * Provides a dashboard widget displaying recent system audit events
  */
 final readonly class AuditDashboardWidgetProvider implements DashboardWidgetProviderInterface
 {
     /**
-     * Nastavi zdroj udalosti a presenter jejich lokalizovane podoby
+     * Sets the event source and their localized versions
      */
     public function __construct(
         private AuditLogModel $audit,
@@ -42,7 +42,7 @@ final readonly class AuditDashboardWidgetProvider implements DashboardWidgetProv
     ) {}
 
     /**
-     * Deklaruje widget poslednich udalosti dostupny s pravem na audit
+     * Declares a widget displaying the latest events, accessible with audit permissions
      *
      * @return iterable<DashboardWidgetDefinition>
      */
@@ -70,7 +70,7 @@ final readonly class AuditDashboardWidgetProvider implements DashboardWidgetProv
     }
 
     /**
-     * Nacita posledni udalosti a pripravuje jejich polozky pro sablonu widgetu
+     * Loads the latest events and prepares their data for the widget template
      */
     public function load(
         DashboardWidgetContext $context,

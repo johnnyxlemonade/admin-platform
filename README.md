@@ -46,6 +46,22 @@ php vendor/bin/lemonade admin:assets:publish
 
 See [Admin assets](docs/admin-assets.md) for the build and publishing contract.
 
+### Installation completion and recovery
+
+The initial installer writes `storage/writable/installation/completed` after migrations, permission sync and creation of an active root account succeed. The HTTP guard checks for this file before passing ordinary public and Admin requests downstream. The installer still probes the database to report connectivity, user table availability and active root status. Preserve the installation's storage across releases, share it across web and CLI processes, and back it up and restore it with the matching database. Give a fresh installation its own storage. A database outage or loss of an administrator keeps the installation marked complete.
+
+When upgrading an existing installation that predates the file, run the following command once from the host root before directing traffic to the new release. It checks the configured database for an active user with the canonical root role and writes the marker under the installer lock. Repeating the command after completion leaves the marker in place. The same command can finalize a setup whose root transaction succeeded but whose marker write failed, after storage access has been restored.
+
+```sh
+php vendor/bin/lemonade admin:installation adopt
+```
+
+If a completed installation loses its last active root account, public requests continue and the initial web installer stays closed. An operator with host CLI access can create a replacement using an unused email address and a password supplied on standard input from a protected secret source. The command requires a completed installation and verifies the absence of an active root before creating the replacement.
+
+```sh
+php vendor/bin/lemonade admin:installation recover-root operator@example.org < /run/secrets/recovery-password
+```
+
 ## Adding a module
 
 An external Composer package declares its manifest in `extra.lemonade.modules`. Its runtime provider registers the capabilities it owns, such as pages, DataGrid, AdminEditor, actions, permissions, translations, migrations, or dashboard widgets.

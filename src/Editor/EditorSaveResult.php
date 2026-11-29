@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor;
 
 /**
- * Zpracovava data potrebna pro administracni editor
+ * Processes the data required for the administrative editor
  */
 final readonly class EditorSaveResult
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param array<string, mixed> $data
      */
     public function __construct(
@@ -29,7 +29,7 @@ final readonly class EditorSaveResult
     ) {}
 
     /**
-     * Zpracovava hodnotu data v konfiguraci editoru
+     * Processes the data within the editor configuration
      * @return array<string, mixed>
      */
     public function data(): array
@@ -38,7 +38,7 @@ final readonly class EditorSaveResult
     }
 
     /**
-     * Zpracovava hodnotu messagekey v konfiguraci editoru
+     * Handles the messageKey value in the editor configuration
      */
     public function messageKey(): string
     {

@@ -38,12 +38,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Poskytuje DataGrid se stavem, vychozim jazykem a autorizovanymi akcemi
+ * Provides a DataGrid with status, default language, and authorized actions
  */
 final readonly class LanguagesDataGrid implements DataGridProviderInterface
 {
     /**
-     * Nastavuje data a zavislosti pro lokalizovanou autorizovanou prezentaci
+     * Sets the data and dependencies for the localized, authorized presentation
      */
     public function __construct(
         private LanguageModel $languages,
@@ -54,7 +54,7 @@ final readonly class LanguagesDataGrid implements DataGridProviderInterface
     ) {}
 
     /**
-     * Deklaruje sloupce, filtrovani stavu a vychozi razeni prehledu
+     * Declares columns, filter status, and default sorting for the overview
      */
     public function dataGridDefinition(): DataGridDefinition
     {
@@ -120,7 +120,7 @@ final readonly class LanguagesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Urci pravo potrebne pro nacteni DataGridu
+     * Determines the necessary permission to load the DataGrid
      */
     public function permission(): string
     {
@@ -128,7 +128,7 @@ final readonly class LanguagesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Prevadi vysledek modelu na typed radky DataGridu
+     * Converts the model result into typed DataGrid rows
      */
     public function execute(DataGridQuery $query): DataGridResult
     {
@@ -143,7 +143,7 @@ final readonly class LanguagesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sestavuje radek a neautoritativni viditelnost akci podle stavu a opravneni
+     * Constructs a row and makes the action visible based on the state and permissions
      *
      * @param array{id:int,code:string,name:string,enabled:int,is_default:int,sort_order:int} $language
      */

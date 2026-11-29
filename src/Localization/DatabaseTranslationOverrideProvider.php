@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Localization;
 use Lemonade\Framework\Localization\TranslationOverrideProviderInterface;
 
 /**
- * Zpristupnuje persistovane overrides frameworkovemu translation runtime
+ * Makes persisted overrides available to the framework's translation runtime
  */
 final class DatabaseTranslationOverrideProvider implements TranslationOverrideProviderInterface
 {
@@ -25,7 +25,7 @@ final class DatabaseTranslationOverrideProvider implements TranslationOverridePr
     private array $groups = [];
 
     /**
-     * Nastavuje model overrides a persistentni cache jejich skupin
+     * Configures model overrides and their persistent cache groups
      */
     public function __construct(
         private readonly TranslationOverrideModel $overrides,
@@ -35,7 +35,7 @@ final class DatabaseTranslationOverrideProvider implements TranslationOverridePr
     }
 
     /**
-     * Vraci skupiny s explicitnimi overrides pro vybrany locale
+     * Returns groups with explicit overrides for the selected locale
      *
      * @return list<string>
      */
@@ -45,7 +45,7 @@ final class DatabaseTranslationOverrideProvider implements TranslationOverridePr
     }
 
     /**
-     * Vraci explicitni overrides jedne skupiny pres L1 a L2 cache
+     * Returns explicit overrides for a specific group from both L1 and L2 caches
      *
      * @return array<string, string>
      */
@@ -61,7 +61,7 @@ final class DatabaseTranslationOverrideProvider implements TranslationOverridePr
     }
 
     /**
-     * Odstrani request-local hodnotu zmenene override skupiny
+     * Removes the request-local value of the modified override group
      */
     public function forget(string $locale, string $group): void
     {

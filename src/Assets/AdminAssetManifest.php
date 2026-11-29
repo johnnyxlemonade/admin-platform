@@ -19,12 +19,12 @@ use JsonException;
 use Lemonade\Framework\Core\Context\ApplicationContext;
 
 /**
- * Cte manifest Admin assetu publikovanych do public rootu host aplikace
+ * Reads the Admin asset manifest published to the public root of the host application
  */
 final readonly class AdminAssetManifest
 {
     /**
-     * Nastavuje host konfiguraci a kontext pro hledani publikovaneho manifestu
+     * Sets the host configuration and context for searching the published manifest
      */
     public function __construct(
         private ApplicationContext $context,
@@ -32,7 +32,7 @@ final readonly class AdminAssetManifest
     ) {}
 
     /**
-     * Vraci CSS assety prirazene ke stabilnimu Admin entry
+     * Returns the CSS assets associated with a stable Admin entry
      *
      * @return list<string>
      */
@@ -55,7 +55,7 @@ final readonly class AdminAssetManifest
     }
 
     /**
-     * Vraci JavaScript asset prirazeny ke stabilnimu Admin entry
+     * Returns the JavaScript asset associated with a stable Admin entry
      */
     public function script(string $entry): string
     {
@@ -68,7 +68,7 @@ final readonly class AdminAssetManifest
     }
 
     /**
-     * Overuje, zda publikovany manifest obsahuje CSS pro dany entry
+     * Verifies whether the published manifest contains CSS for the specified entry
      */
     public function hasStyles(string $entry): bool
     {
@@ -76,7 +76,7 @@ final readonly class AdminAssetManifest
     }
 
     /**
-     * Overuje, zda publikovany manifest obsahuje JavaScript pro dany entry
+     * Verifies whether the published manifest contains JavaScript for the specified entry
      */
     public function hasScript(string $entry): bool
     {
@@ -84,7 +84,7 @@ final readonly class AdminAssetManifest
     }
 
     /**
-     * Vraci verejnou URL statickeho souboru z Admin distribuce
+     * Returns the public URL of the static file from the Admin distribution
      */
     public function staticUrl(string $path, ?DateTimeImmutable $now = null): string
     {
@@ -95,7 +95,7 @@ final readonly class AdminAssetManifest
     }
 
     /**
-     * Vraci absolutni cestu k manifestu publikovanemu hostem
+     * Returns the absolute path to the manifest published by the host application
      */
     public function manifestPath(): string
     {
@@ -103,7 +103,7 @@ final readonly class AdminAssetManifest
     }
 
     /**
-     * Nacita jeden validni manifestovy entry
+     * Loads a single valid manifest entry
      *
      * @return array{file:string,css:list<string>}|null
      */
@@ -132,7 +132,7 @@ final readonly class AdminAssetManifest
     }
 
     /**
-     * Nacita publikovany manifest bez expozice chyby do bezneho renderovani
+     * Loads the published manifest without exposing errors to normal rendering
      *
      * @return array<string, mixed>|null
      */
@@ -154,7 +154,7 @@ final readonly class AdminAssetManifest
     }
 
     /**
-     * Sklada verejnou URL pouze pro bezpecnou relativni cestu z manifestu
+     * Builds the public URL only for a safe relative path from the manifest
      */
     private function assetUrl(string $path): ?string
     {

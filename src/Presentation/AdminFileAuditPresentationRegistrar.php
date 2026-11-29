@@ -19,17 +19,17 @@ use Lemonade\Admin\Audit\AuditEventPresentationRegistry;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Registruje lokalizovanou auditni prezentaci shared file mutaci
+ * Registers a localized audit presentation for shared file mutations
  */
 final readonly class AdminFileAuditPresentationRegistrar
 {
     /**
-     * Nastavuje registry presentation auditnich udalosti
+     * Configures the presentation audit event registry
      */
     public function __construct(private readonly AuditEventPresentationRegistry $presentations) {}
 
     /**
-     * Priradi shared file udalostem prekladove klice a odpovidajici ikony
+     * Assigns shared file events to corresponding translation keys and icons
      */
     public function register(): void
     {

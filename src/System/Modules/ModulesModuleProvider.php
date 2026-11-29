@@ -30,17 +30,17 @@ use Lemonade\Framework\Localization\TranslationResourceRegistry;
 use Lemonade\Framework\View\ViewResourceRegistry;
 
 /**
- * Registruje Admin management contribution nad sdilenym module runtime
+ * Registers an Admin management contribution for a shared module runtime
  */
 final readonly class ModulesModuleProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Nevyzaduje vlastni container definice pred freeze boundary
+     * Does not require a custom container definition before the freeze boundary
      */
     public function register(ContainerBuilderInterface $container): void {}
 
     /**
-     * Pripoji Modules resources a registry contributions po container freeze
+     * Connects to Modules resources and registry contributions after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

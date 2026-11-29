@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Users;
 use Lemonade\Admin\Modules\Manifest\ModuleManifestDefinition;
 
 /**
- * Deklaruje systemovy manifest Users capability pro shared module discovery
+ * Declares the Users system capability module manifest for shared module discovery
  */
 final class ModuleManifest extends ModuleManifestDefinition
 {
     /**
-     * Nastavuje identitu systemoveho modulu a jeho provider
+     * Sets the identity of the system module and its provider
      */
     public function __construct()
     {

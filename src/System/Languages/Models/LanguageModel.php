@@ -20,7 +20,7 @@ use Lemonade\Framework\Database\Model;
 use Lemonade\Framework\Database\QueryBuilder;
 
 /**
- * Zprostredkuje persistenci jazyku a projekce pro DataGrid
+ * Mediates language persistence and projection for the DataGrid
  */
 final class LanguageModel extends Model
 {
@@ -34,7 +34,7 @@ final class LanguageModel extends Model
     protected array $allowedFields = ['code', 'name', 'enabled', 'is_default', 'sort_order'];
 
     /**
-     * Mapuje DataGrid dotaz na vyhledavani, filtr stavu a stabilni razeni jazyku
+     * Maps the DataGrid query to language search, filter state, and stable sorting
      *
      * @return QueryPage<array{id:int,code:string,name:string,enabled:int,is_default:int,sort_order:int}>
      */
@@ -57,7 +57,7 @@ final class LanguageModel extends Model
     }
 
     /**
-     * Nacita detailovy read model podle interniho identifikatoru
+     * Loads the detailed read model based on the internal identifier
      */
     public function findLanguage(int $id): ?LanguageRecord
     {
@@ -73,7 +73,7 @@ final class LanguageModel extends Model
     }
 
     /**
-     * Overuje obsazenost business klice code pred zalozenim jazyka
+     * Verifies the availability of the business key code before creating the language
      */
     public function codeExists(string $code): bool
     {
@@ -83,7 +83,7 @@ final class LanguageModel extends Model
     }
 
     /**
-     * Normalizuje kod jazyka podle canonical locale kontraktu
+     * Normalizes the language code according to the canonical locale contract
      */
     public static function normalizeCode(string $code): string
     {
@@ -91,7 +91,7 @@ final class LanguageModel extends Model
     }
 
     /**
-     * Vytvari jazyk bez vychoziho priznaknu, ktery urcuje samostatna service operace
+     * Creates a language without a default schema, which defines independent service operations
      */
     public function createLanguage(string $code, string $name, bool $enabled, int $sortOrder): int
     {
@@ -109,7 +109,7 @@ final class LanguageModel extends Model
     }
 
     /**
-     * Odstranuje dosavadni vychozi priznaky pred nastavenim noveho defaultu
+     * Removes all previously defined default settings before setting a new default
      */
     public function clearDefaults(): void
     {
@@ -117,7 +117,7 @@ final class LanguageModel extends Model
     }
 
     /**
-     * Nastavuje vychozi priznaky na zvolenem zaznamu v ramci service transakce
+     * Sets default attributes for the selected record within a service transaction
      */
     public function setDefault(int $id): void
     {
@@ -125,7 +125,7 @@ final class LanguageModel extends Model
     }
 
     /**
-     * Pocita enabled zaznamy oznacene jako vychozi pro kontrolu domainoveho invariantu
+     * Counts enabled records marked as default for domain invariant validation
      */
     public function enabledDefaultCount(): int
     {
@@ -133,7 +133,7 @@ final class LanguageModel extends Model
     }
 
     /**
-     * Omezuje dotaz na stav a textove hledani ve jmene nebo business klici code
+     * Limits queries for status and text search in the name or business key
      */
     private function filtered(string $search, ?string $status): QueryBuilder
     {

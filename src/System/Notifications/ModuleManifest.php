@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Notifications;
 use Lemonade\Admin\Modules\Manifest\ModuleManifestDefinition;
 
 /**
- * Deklaruje systemovy management modul oznameni pro module discovery
+ * Declares the system notification management module for module discovery
  */
 final class ModuleManifest extends ModuleManifestDefinition
 {
     /**
-     * Nastavuje identitu, provider a lokalizovany nazev management modulu
+     * Sets the module's identity, provider, and localized name
      */
     public function __construct()
     {

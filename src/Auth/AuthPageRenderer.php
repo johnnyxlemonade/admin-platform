@@ -20,12 +20,12 @@ use Lemonade\Framework\View\ViewRendererInterface;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * Renderuje stranky prihlaseni ve sdilenem admin rozlozeni
+ * Renders login pages within the shared admin layout
  */
 final readonly class AuthPageRenderer
 {
     /**
-     * Nastavi renderer sablon prihlaseni
+     * Sets the login template renderer
      */
     public function __construct(
         private ViewRendererInterface $views,
@@ -34,7 +34,7 @@ final readonly class AuthPageRenderer
     ) {}
 
     /**
-     * Vykresli stranku prihlaseni s jejim obsahem a HTTP stavem
+     * Renders the login page with its content and HTTP status
      *
      * @param array<string, mixed> $data
      */

@@ -18,17 +18,17 @@ use Lemonade\Admin\System\Users\Services\UserService;
 use Lemonade\Framework\Validation\Rule\ValidationRuleInterface;
 
 /**
- * Overuje tvar a existenci role zadane do Users editoru
+ * Verifies the user's identity and the existence of the role specified in the Users editor
  */
 final readonly class RoleAssignmentsRule implements ValidationRuleInterface
 {
     /**
-     * Nastavi Users service pro overeni aktivni role
+     * Configures the Users service to verify the active role
      */
     public function __construct(private readonly UserService $users) {}
 
     /**
-     * Prijme prazdny vstup nebo existujici kladny identifikator role
+     * Accepts an empty input or an existing positive role identifier
      *
      * @param array<string, mixed> $data
      */

@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Editor\Lock;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Uvolnuje editacni zamky podle stabilni identity lokalniho uzivatele
+ * Releases editing locks based on the stable identity of the local user
  */
 final readonly class EditorLockOwnerReleaser implements EditorLockOwnerReleaserInterface
 {
     /**
-     * Nastavuje databazovou hranici pro odstraneni vlastnenych zamku
+     * Sets the database boundary for deleting owned locks
      */
     public function __construct(private readonly Database $database) {}
 
     /**
-     * Uvolnuje zamky vlastnene zadanym lokalnim uzivatelem
+     * Releases locks owned by the specified local user
      */
     public function releaseOwnedByUser(int $userId): void
     {

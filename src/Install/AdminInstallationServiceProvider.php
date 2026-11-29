@@ -19,6 +19,8 @@ use Lemonade\Admin\Install\Http\Controller\InstallController;
 use Lemonade\Admin\Install\Routing\InstallRouteRegistrar;
 use Lemonade\Admin\Localization\ClientTranslationGroupRegistry;
 use Lemonade\Admin\Routing\AdminRouteRegistrarRegistry;
+use Lemonade\Framework\Cli\CommandDefinition;
+use Lemonade\Framework\Cli\CommandRegistry;
 use Lemonade\Framework\Container\ContainerBuilderInterface;
 use Lemonade\Framework\Container\ContainerInterface;
 use Lemonade\Framework\Core\BootableServiceProviderInterface;
@@ -28,12 +30,12 @@ use Lemonade\Framework\Localization\TranslationResourceRegistry;
 use Lemonade\Framework\View\ViewResourceRegistry;
 
 /**
- * Registruje lifecycle instalace administrace, jeji UI a HTTP endpointy
+ * Registers the installer, upgrade routes and installation maintenance command
  */
 final readonly class AdminInstallationServiceProvider implements ServiceProviderInterface, DependentServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Urcuje sdilenou infrastrukturu potrebnou pro instalacni lifecycle
+     * Requires the shared Admin registries during installer registration
      *
      * @return list<class-string>
      */
@@ -43,7 +45,7 @@ final readonly class AdminInstallationServiceProvider implements ServiceProvider
     }
 
     /**
-     * Zapisuje instalacni sluzbu, controller, routy a resource roots
+     * Binds installer diagnostics and the request-scoped installation controller
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -55,10 +57,17 @@ final readonly class AdminInstallationServiceProvider implements ServiceProvider
     }
 
     /**
-     * Registruje instalacni runtime contributions po container freeze
+     * Registers the CLI command, HTTP routes and installer view and translation resources
      */
     public function boot(ContainerInterface $container): void
     {
+        if (method_exists($container, 'isBound') && $container->isBound(CommandRegistry::class)) {
+            $container->get(CommandRegistry::class)->registerDefinition(new CommandDefinition(
+                name: InstallationCommand::NAME,
+                commandClass: InstallationCommand::class,
+                description: InstallationCommand::DESCRIPTION,
+            ));
+        }
         $container->get(AdminRouteRegistrarRegistry::class)->register($container->get(InstallRouteRegistrar::class));
 
         $container->get(TranslationResourceRegistry::class)->register(__DIR__ . '/Resources/lang', 'admin.install');

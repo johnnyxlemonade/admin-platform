@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\AdminEditor\Field;
 use InvalidArgumentException;
 
 /**
- * Definuje rodinu nativnich textovych HTML inputu
+ * Defines a family of native HTML text input elements
  */
 final readonly class TextInputField extends AdminEditorInputFieldDefinition
 {
     /**
-     * Nastavi presne typovanou konfiguraci nativniho inputu
+     * Sets the exact, type-defined configuration for the native input
      */
     private function __construct(
         AdminEditorFieldCommon $common,
@@ -36,7 +36,7 @@ final readonly class TextInputField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori nativni input z factory facade
+     * Creates a native input field using the factory facade
      */
     public static function create(
         string $name,
@@ -48,7 +48,7 @@ final readonly class TextInputField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati nativni HTML input type
+     * Returns the native HTML input type
      */
     public function inputType(): NativeInputType
     {
@@ -56,7 +56,7 @@ final readonly class TextInputField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati zalozni placeholder
+     * Returns the fallback placeholder text
      */
     public function placeholderText(): ?string
     {
@@ -64,7 +64,7 @@ final readonly class TextInputField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati prekladovy klic placeholderu
+     * Returns the placeholder translation key
      */
     public function placeholderKey(): ?string
     {
@@ -72,7 +72,7 @@ final readonly class TextInputField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vrati autocomplete hodnotu
+     * Returns the autocomplete value
      */
     public function autocompleteValue(): ?string
     {
@@ -80,7 +80,7 @@ final readonly class TextInputField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi placeholder a jeho volitelny prekladovy klic
+     * Sets the placeholder and its optional translation key
      */
     public function placeholder(string $placeholder, ?string $key = null): self
     {
@@ -88,7 +88,7 @@ final readonly class TextInputField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Nastavi explicitni autocomplete hodnotu
+     * Sets the explicit autocomplete value
      */
     public function autocomplete(?string $autocomplete): self
     {
@@ -100,7 +100,7 @@ final readonly class TextInputField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {
@@ -108,7 +108,7 @@ final readonly class TextInputField extends AdminEditorInputFieldDefinition
     }
 
     /**
-     * Vytvori field s novym vstupnim stavem
+     * Creates a field with a new input state
      */
     protected function withInputState(AdminEditorInputState $input): static
     {

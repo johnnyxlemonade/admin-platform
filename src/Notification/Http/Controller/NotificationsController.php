@@ -23,12 +23,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro notifications
+ * Handles HTTP requests for notifications
  */
 final readonly class NotificationsController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private NotificationService $notifications,
@@ -38,7 +38,7 @@ final readonly class NotificationsController
     ) {}
 
     /**
-     * Vykresluje nebo vraci data pozadovane administracni stranky
+     * Retrieves or renders the data required by the administrative page
      */
     public function index(ServerRequestInterface $request): ResponseInterface
     {

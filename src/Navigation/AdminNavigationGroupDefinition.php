@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Navigation;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Popisuje kod, nazev, poradi a ikonu skupiny navigace
+ * Describes the code, name, sort order, and icon for the navigation group
  */
 final readonly class AdminNavigationGroupDefinition
 {
     /**
-     * Nastavuje hodnoty potrebne pro zobrazeni navigace
+     * Sets the values required for displaying the navigation
      */
     public function __construct(
         private string $code,
@@ -32,7 +32,7 @@ final readonly class AdminNavigationGroupDefinition
     ) {}
 
     /**
-     * Vraci kod skupiny navigace
+     * Returns the navigation group code
      */
     public function code(): string
     {
@@ -40,7 +40,7 @@ final readonly class AdminNavigationGroupDefinition
     }
 
     /**
-     * Vraci lokalizacni klic nazvu skupiny
+     * Returns the localization key for the group name
      */
     public function nameKey(): string
     {
@@ -48,7 +48,7 @@ final readonly class AdminNavigationGroupDefinition
     }
 
     /**
-     * Vraci poradi polozky nebo skupiny navigace
+     * Returns the order of the navigation item or group
      */
     public function order(): int
     {
@@ -56,7 +56,7 @@ final readonly class AdminNavigationGroupDefinition
     }
 
     /**
-     * Vraci ikonu pouzitou v navigaci
+     * Returns the icon used in the navigation
      */
     public function icon(): AdminIcon
     {

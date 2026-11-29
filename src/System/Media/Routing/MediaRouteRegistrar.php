@@ -23,12 +23,12 @@ use Lemonade\Framework\Routing\Router;
 use Lemonade\Framework\Security\Csrf\CsrfMiddleware;
 
 /**
- * Registruje authenticated download puvodnich souboru z Media katalogu
+ * Registers an authenticated download of the original file from the Media catalog
  */
 final readonly class MediaRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Vraci stabilni identifikator rout Media capability
+     * Returns a stable Media capability route identifier
      */
     public function id(): string
     {
@@ -36,7 +36,7 @@ final readonly class MediaRouteRegistrar implements AdminRouteRegistrarInterface
     }
 
     /**
-     * Vraci prioritu pred obecnym module transportem
+     * Returns a priority value that is higher than the default transport module priority
      */
     public function priority(): int
     {
@@ -44,7 +44,7 @@ final readonly class MediaRouteRegistrar implements AdminRouteRegistrarInterface
     }
 
     /**
-     * Pridava autentizovany endpoint pro privatni original souboru
+     * Adds an authenticated endpoint for a private file origin
      */
     public function registerRoutes(Router $router): void
     {

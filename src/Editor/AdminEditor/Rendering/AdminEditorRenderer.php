@@ -35,7 +35,7 @@ use Lemonade\Framework\View\View;
 use Lemonade\Framework\View\ViewHelpers;
 
 /**
- * Vykresluje cast administracniho editoru do HTML
+ * Renders a portion of the administrative editor into HTML
  */
 final readonly class AdminEditorRenderer
 {
@@ -44,7 +44,7 @@ final readonly class AdminEditorRenderer
     private AdminEditorFieldRenderer $fields;
 
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     public function __construct(
         private ?View $view = null,
@@ -55,7 +55,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Vykresluje editor do HTML podle predane definice a kontextu
+     * Renders the editor in HTML according to the provided definition and context
      */
     public function render(AdminEditorDefinition $editor, AdminEditorRenderContext $context): string
     {
@@ -75,7 +75,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu header v konfiguraci editoru
+     * Processes the header value in the editor configuration
      */
     private function header(?AdminEditorHeaderDefinition $header, AdminActionFormDefinition $form): string
     {
@@ -121,7 +121,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Vykresli linkove prepinani kontextu v hlavicce editoru
+     * Renders the context switching link in the editor header
      */
     private function headerContext(AdminEditorHeaderContextDefinition $context): string
     {
@@ -167,7 +167,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Vykresli jednu jazykovou volbu se stavem a aktivnim oznacenim
+     * Renders a language option with its status and active selection
      */
     private function headerContextItem(AdminEditorHeaderContextItem $item): string
     {
@@ -188,7 +188,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu tabs v konfiguraci editoru
+     * Processes the tabs configuration for the editor
      */
     private function tabs(AdminEditorDefinition $editor): string
     {
@@ -209,7 +209,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu content v konfiguraci editoru
+     * Processes the content value in the editor configuration
      */
     private function content(
         AdminEditorDefinition $editor,
@@ -229,7 +229,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Vykresluje shared main a optional sidebar sloupce pod spolecnym obsahem editoru
+     * Renders the shared main and optional sidebar columns under the common editor content
      */
     private function layout(
         string $main,
@@ -251,7 +251,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu tabcontent v konfiguraci editoru
+     * Processes the value of the tabContent in the editor configuration
      */
     private function tabContent(
         AdminEditorDefinition $editor,
@@ -266,7 +266,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu blocks v konfiguraci editoru
+     * Processes the `blocks` value in the editor configuration
      * @param list<AdminEditorBlock> $blocks
      */
     private function blocks(
@@ -300,7 +300,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu section v konfiguraci editoru
+     * Processes the section value in the editor configuration
      */
     private function section(
         SectionBlock $section,
@@ -321,7 +321,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu fieldgroup v konfiguraci editoru
+     * Processes the fieldgroup value in the editor configuration
      */
     private function fieldGroup(
         FieldGroupBlock $group,
@@ -352,7 +352,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu columnclasses v konfiguraci editoru
+     * Processes the `columnClasses` value in the editor configuration
      */
     private function columnClasses(FieldColumn $column): string
     {
@@ -365,7 +365,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu customview v konfiguraci editoru
+     * Handles the customView value in the editor configuration
      */
     private function customView(CustomViewBlock $block): string
     {
@@ -379,7 +379,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu savebar v konfiguraci editoru
+     * Handles the value of the save bar in the editor configuration
      */
     private function saveBar(?AdminEditorSaveBarDefinition $saveBar, AdminActionFormDefinition $form): string
     {
@@ -404,7 +404,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu action v konfiguraci editoru
+     * Processes the value of the action in the editor configuration
      */
     private function action(AdminEditorActionDefinition $action, AdminActionFormDefinition $form, bool $headerAction = false): string
     {
@@ -425,7 +425,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Vytvari obsah standardni navigacni nebo ukladaci akce v hlavicce editoru
+     * Creates standard navigation or save actions within the editor header
      */
     private function headerActionContent(AdminEditorActionDefinition $action, string $label): string
     {
@@ -443,7 +443,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu discardaction v konfiguraci editoru
+     * Handles the discardaction value in the editor configuration
      */
     private function discardAction(AdminEditorActionDefinition $action, AdminActionFormDefinition $form): string
     {
@@ -454,7 +454,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu tabpaneid v konfiguraci editoru
+     * Processes the tabPaneId value in the editor configuration
      */
     private function tabPaneId(AdminEditorDefinition $editor, AdminEditorTab $tab): string
     {
@@ -462,7 +462,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu tabbuttonid v konfiguraci editoru
+     * Handles the value of tabbuttonid in the editor configuration
      */
     private function tabButtonId(AdminEditorDefinition $editor, AdminEditorTab $tab): string
     {
@@ -470,7 +470,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu sectionheadingid v konfiguraci editoru
+     * Processes the sectionheadingid value in the editor configuration
      */
     private function sectionHeadingId(AdminEditorDefinition $editor, SectionBlock $section): string
     {
@@ -478,7 +478,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Vraci text nebo jeho lokalizovanou variantu
+     * Returns the text or its localized variant
      *
      * @param array<string,int|string> $replacements
      */
@@ -496,7 +496,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu translationattribute v konfiguraci editoru
+     * Processes the translation attribute value in the editor configuration
      */
     private function translationAttribute(?string $key): string
     {
@@ -504,7 +504,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Vytvari HTML atributy z povoleneho nastaveni
+     * Creates HTML attributes based on the configured settings
      * @param array<string, scalar|bool|null> $attributes
      */
     private function attributes(array $attributes): string
@@ -518,7 +518,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Zpracovava hodnotu firsterror v konfiguraci editoru
+     * Handles the value of firstError in the editor configuration
      * @param list<string> $errors
      */
     private function firstError(string|array $errors): string
@@ -527,7 +527,7 @@ final readonly class AdminEditorRenderer
     }
 
     /**
-     * Escapuje text pro bezpecne vlozeni do HTML
+     * Escapes text for safe insertion into HTML
      */
     private function escape(string $value): string
     {

@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari explicitni translation overrides a jejich cache revision store
+ * Creates explicit translation overrides and their cache revision store
  */
 final readonly class CreateCoreTranslationOverrides implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateCoreTranslationOverrides implements MigrationInterfac
     }
 
     /**
-     * Uklada pouze mutable override hodnoty, nikoli package source translations
+     * Stores only mutable override values, not package source translations
      */
     public function up(Schema $schema): void
     {

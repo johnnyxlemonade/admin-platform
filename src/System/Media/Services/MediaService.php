@@ -19,7 +19,7 @@ use Lemonade\Admin\DataGrid\Query\QueryPage;
 use Lemonade\Admin\Presentation\Models\AdminFileModel;
 
 /**
- * Poskytuje read-only dotazy nad canonical katalogem system_file
+ * Provides read-only queries over the `system_file` catalog
  */
 final readonly class MediaService
 {
@@ -28,7 +28,7 @@ final readonly class MediaService
     ) {}
 
     /**
-     * Vraci jednu stranku katalogu z databazoveho zdroje pravdy
+     * Returns a single page from the database source
      *
      * @return QueryPage<array<string,mixed>>
      */
@@ -38,7 +38,7 @@ final readonly class MediaService
     }
 
     /**
-     * Vraci hodnoty modulu a usage z canonical katalogu pro povolene filtry
+     * Returns the values and usage from the canonical catalog for permitted filters
      *
      * @return list<array{module_code:string,usage:string}>
      */

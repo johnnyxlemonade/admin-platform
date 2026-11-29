@@ -40,7 +40,7 @@ use Lemonade\Framework\Core\ServiceProviderInterface;
 use Lemonade\Framework\Database\Migration\MigrationRegistry;
 
 /**
- * Bootuje vsechny moduly dostupne v Composer instalaci
+ * Loads all modules available in the Composer installation
  */
 final class ModuleBootstrapServiceProvider implements DefinitionServiceProviderInterface, DependentServiceProviderInterface, BootableServiceProviderInterface
 {
@@ -48,12 +48,12 @@ final class ModuleBootstrapServiceProvider implements DefinitionServiceProviderI
     private array $bootableProviders = [];
 
     /**
-     * Nastavuje katalog manifestu pro jeden application bootstrap
+     * Configures the manifest directory for a single application bootstrap
      */
     public function __construct(private readonly ModuleCatalog $catalog) {}
 
     /**
-     * Uvadi Admin providery, ktere pripravuji registry pred bootstrapem modulu
+     * Specifies the Admin providers that prepare the module registry before bootstrap
      *
      * @return list<class-string>
      */
@@ -73,7 +73,7 @@ final class ModuleBootstrapServiceProvider implements DefinitionServiceProviderI
     }
 
     /**
-     * Nacte katalog a zaregistruje providery aktivnich manifestu
+     * Loads the catalog and registers active manifest providers
      */
     public function register(ContainerBuilderInterface $builder): void
     {
@@ -83,7 +83,7 @@ final class ModuleBootstrapServiceProvider implements DefinitionServiceProviderI
     }
 
     /**
-     * Spousti runtime contributions bootable manifestovych provideru po container freeze
+     * Launches the runtime contributions of bootable provider services after the container is frozen
      */
     public function boot(ContainerInterface $container): void
     {
@@ -98,7 +98,7 @@ final class ModuleBootstrapServiceProvider implements DefinitionServiceProviderI
     }
 
     /**
-     * Zapise zakladni Admin metadata deklarovana primo objevenymi manifesty
+     * Records the basic Admin metadata declared directly by discovered manifests
      */
     private function registerManifestAdminContributions(ContainerInterface $container): void
     {
@@ -115,7 +115,7 @@ final class ModuleBootstrapServiceProvider implements DefinitionServiceProviderI
     }
 
     /**
-     * Pripoji migrace dostupnych modulu do standardniho globalniho lifecycle
+     * Attaches the migrations for the available module to the standard global lifecycle
      */
     private function registerModuleMigrations(MigrationRegistry $migrations): void
     {
@@ -132,7 +132,7 @@ final class ModuleBootstrapServiceProvider implements DefinitionServiceProviderI
     }
 
     /**
-     * Overi runtime provider manifestu a zapise jeho definice do kontejneru
+     * Verifies the runtime provider manifest and registers its definitions in the container
      */
     private function registerProvider(ContainerBuilderInterface $builder, ModuleManifestInterface $manifest): void
     {
@@ -156,7 +156,7 @@ final class ModuleBootstrapServiceProvider implements DefinitionServiceProviderI
     }
 
     /**
-     * Registruje interni file usages rozvinute z deklaraci aktivnich Admin modulu
+     * Registers internal file usages developed from the active Admin module declaration
      */
     private function registerModuleFileCapabilities(ContainerInterface $container): void
     {

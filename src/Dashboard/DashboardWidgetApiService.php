@@ -22,12 +22,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\Router;
 
 /**
- * Poskytuje data dashboardovych widgetu
+ * Provides data for dashboard widgets
  */
 final readonly class DashboardWidgetApiService
 {
     /**
-     * Nastavi sluzby pro dashboardove API
+     * Configures the services for the dashboard API
      */
     public function __construct(
         private DashboardWidgetResolver $widgets,
@@ -39,7 +39,7 @@ final readonly class DashboardWidgetApiService
     ) {}
 
     /**
-     * Vrati rozlozeni, katalog a preklady dostupnych widgetu
+     * Returns the layout, catalog, and translations for available widgets
      *
      * @return array{layout:list<array<string, mixed>>,catalog:list<array<string, mixed>>,translationResources:list<array{namespace:string,source:string,versions:array<string,string>}>}
      */
@@ -79,7 +79,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Vrati obsah pripnuteho a dostupneho widgetu
+     * Returns the content of the attached and available widgets
      *
      * @return array{code:string,translationGroup:string,state:string,contentView:string,emptyMessageKey:string|null,viewData:array<string,mixed>,footer:array{labelKey:string,routeName:string,routeParameters:array<string,bool|float|int|string|null>}|null}
      */
@@ -126,7 +126,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Pripne dostupny widget na konec rozlozeni
+     * Attaches the available widget to the end of the layout
      */
     public function pin(DashboardWidgetContext $context, string $widgetCode): void
     {
@@ -141,7 +141,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Odebere pripnuty widget z rozlozeni
+     * Removes the pinned widget from the layout
      */
     public function unpin(DashboardWidgetContext $context, string $widgetCode): void
     {
@@ -156,7 +156,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Ulozi nove poradi pripnutych widgetu
+     * Saves the new order of attached widgets
      *
      * @param list<string> $widgetCodes
      */
@@ -173,7 +173,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Zmeni velikost pripnuteho widgetu
+     * Changes the size of attached widgets
      */
     public function resize(DashboardWidgetContext $context, string $widgetCode, string $size): void
     {
@@ -203,7 +203,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Vrati dalsi volnou pozici v rozlozeni
+     * Returns the next available position in the layout
      */
     private function nextPosition(DashboardWidgetContext $context): int
     {
@@ -216,7 +216,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Vrati pripnuty widget podle kodu
+     * Returns the bound widget based on its code
      */
     private function resolvedWidget(DashboardWidgetContext $context, string $widgetCode): DashboardResolvedWidget|null
     {
@@ -230,7 +230,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Vrati rozlozeni dostupne pro kontext
+     * Returns the layout available for the context
      *
      * @return list<DashboardResolvedWidget>
      */
@@ -240,7 +240,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Prevede pripnuty widget na data dashboardoveho API
+     * Converts a pinned widget into data for the dashboard API
      *
      * @return array<string, mixed>
      */
@@ -269,7 +269,7 @@ final readonly class DashboardWidgetApiService
     }
 
     /**
-     * Vrati zdroje klientskych prekladu potrebne pro widgety
+     * Returns the client-side translation resources required for widgets
      *
      * @param list<DashboardResolvedWidget> $layout
      * @param list<array<string,mixed>> $catalog

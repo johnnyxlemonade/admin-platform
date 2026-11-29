@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Modules\Manifest;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Drzi zakladni udaje manifestu modulu
+ * Holds the basic module manifest data
  */
 class ModuleManifestDefinition implements ModuleManifestInterface
 {
@@ -29,7 +29,7 @@ class ModuleManifestDefinition implements ModuleManifestInterface
     ) {}
 
     /**
-     * Vrati stabilni kod modulu
+     * Returns a stable module code
      */
     public function code(): string
     {
@@ -37,7 +37,7 @@ class ModuleManifestDefinition implements ModuleManifestInterface
     }
 
     /**
-     * Vrati prekladovy klic nazvu modulu
+     * Returns the translation key for the module name
      */
     public function labelKey(): string
     {
@@ -45,7 +45,7 @@ class ModuleManifestDefinition implements ModuleManifestInterface
     }
 
     /**
-     * Vrati provider registrujici runtime capabilities modulu
+     * Returns a provider that registers the runtime capabilities of the module
      */
     public function runtimeProvider(): string
     {

@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Notifications\Actions;
 
 /**
- * Deleguje aktivaci management oznameni canonical lifecycle service
+ * Delegates the activation of the notification management canonical lifecycle service
  */
 final class NotificationsActivateAction extends NotificationLifecycleAction
 {

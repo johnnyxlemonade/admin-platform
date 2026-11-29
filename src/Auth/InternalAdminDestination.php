@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Auth;
 use Lemonade\Admin\Routing\AdminRoutingConfiguration;
 
 /**
- * Overuje bezpecny cil po prihlaseni do administrace
+ * Verifies a secure destination after login to the administration panel
  */
 final readonly class InternalAdminDestination
 {
     /**
-     * Overi zda cil vede na bezpecnou interni cestu administrace
+     * Verifies whether the destination leads to a safe internal administration path
      */
     public static function isSafe(?string $destination, AdminRoutingConfiguration $routing): bool
     {

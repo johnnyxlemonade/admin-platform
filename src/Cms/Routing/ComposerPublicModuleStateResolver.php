@@ -18,17 +18,17 @@ use Lemonade\Admin\Modules\Catalog\ModuleCatalog;
 use Lemonade\Cms\Routing\Module\PublicModuleStateResolverInterface;
 
 /**
- * Odvozuje dostupnost verejne CMS routy z Composer katalogu
+ * Determines the availability of the public CMS route based on the Composer catalog
  */
 final readonly class ComposerPublicModuleStateResolver implements PublicModuleStateResolverInterface
 {
     /**
-     * Nastavuje canonical Composer katalog modulu
+     * Sets the canonical Composer module directory
      */
     public function __construct(private ModuleCatalog $modules) {}
 
     /**
-     * Overi, zda je modul soucasti Composer instalace aplikace
+     * Verifies whether the module is part of the application's Composer installation
      */
     public function isDiscoveredInstalledAndEnabled(string $moduleCode): bool
     {

@@ -21,12 +21,12 @@ use Lemonade\Framework\Routing\ControllerAction;
 use Lemonade\Framework\Routing\Router;
 
 /**
- * Registruje sdilene endpointy modalnich editoru administrace
+ * Registers shared modal editor endpoints for the administration framework
  */
 final readonly class EditorModalRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Vraci stabilni identifikator shared modalniho transportu
+     * Returns a stable identifier for the shared modal transport
      */
     public function id(): string
     {
@@ -34,7 +34,7 @@ final readonly class EditorModalRouteRegistrar implements AdminRouteRegistrarInt
     }
 
     /**
-     * Urcuje registraci pred obecnymi management routami
+     * Specifies registration before general management routes
      */
     public function priority(): int
     {
@@ -42,7 +42,7 @@ final readonly class EditorModalRouteRegistrar implements AdminRouteRegistrarInt
     }
 
     /**
-     * Pridava autentizovane create a edit endpointy podle route segmentu modulu
+     * Adds authenticated create and edit endpoints based on the module's route segment
      */
     public function registerRoutes(Router $router): void
     {

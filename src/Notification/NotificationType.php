@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Notification;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Vymezuje podporovane typy administracnich oznameni
+ * Defines the supported types of administrative notifications
  */
 enum NotificationType: string
 {
@@ -27,7 +27,7 @@ enum NotificationType: string
     case Important = 'important';
 
     /**
-     * Zpracovava hodnotu icon pro oznameni
+     * Handles the value for the notification icon
      */
     public function icon(): AdminIcon
     {

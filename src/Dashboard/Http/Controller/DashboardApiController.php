@@ -30,12 +30,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro dashboardapi
+ * Handles HTTP requests for the dashboard API
  */
 final readonly class DashboardApiController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private CurrentUserProvider $currentUser,
@@ -48,7 +48,7 @@ final readonly class DashboardApiController
     ) {}
 
     /**
-     * Zpracovava krok dashboard v HTTP toku administrace
+     * Handles the dashboard step in the administration HTTP flow
      */
     public function dashboard(ServerRequestInterface $request): ResponseInterface
     {
@@ -69,7 +69,7 @@ final readonly class DashboardApiController
     }
 
     /**
-     * Zpracovava krok content v HTTP toku administrace
+     * Handles the "content" step in the administration HTTP flow
      */
     public function content(string $widgetCode, ServerRequestInterface $request): ResponseInterface
     {
@@ -107,7 +107,7 @@ final readonly class DashboardApiController
     }
 
     /**
-     * Zpracovava krok action v HTTP toku administrace
+     * Handles the action step in the administration HTTP flow
      */
     public function action(ServerRequestInterface $request): ResponseInterface
     {
@@ -162,7 +162,7 @@ final readonly class DashboardApiController
     }
 
     /**
-     * Zpracovava krok context v HTTP toku administrace
+     * Handles the context step in the administration HTTP flow
      */
     private function context(string $locale): ?DashboardWidgetContext
     {
@@ -175,7 +175,7 @@ final readonly class DashboardApiController
     }
 
     /**
-     * Zpracovava krok unauthenticated v HTTP toku administrace
+     * Handles the unauthenticated step in the administration HTTP flow
      */
     private function unauthenticated(): ResponseInterface
     {
@@ -186,7 +186,7 @@ final readonly class DashboardApiController
     }
 
     /**
-     * Zpracovava krok failure v HTTP toku administrace
+     * Handles the failure step in the administration HTTP flow
      */
     private function failure(DashboardWidgetApiException $exception): ResponseInterface
     {

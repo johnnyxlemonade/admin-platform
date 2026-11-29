@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Presentation;
 
 /**
- * Deklaruje file capability modulu bez vystaveni transportnich detailu konzumentum
+ * Declares the file capability module without exposing transport details to consumers
  */
 final readonly class AdminFileCapabilities
 {
     /**
-     * @param AdminFilePresentation|null $thumbnail Presentation hlavniho obrazku nebo null
+     * @param AdminFilePresentation|null $thumbnail Presentation of the primary image, or null
      */
     public function __construct(
         public ?AdminFilePresentation $thumbnail = null,

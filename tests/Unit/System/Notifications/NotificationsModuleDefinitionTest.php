@@ -19,7 +19,7 @@ use Lemonade\Admin\System\Notifications\NotificationsModuleDefinition;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje deklaraci auditnich udalosti managementu oznameni
+ * Verifies the declaration of the notification management audit event
  */
 final class NotificationsModuleDefinitionTest extends TestCase
 {

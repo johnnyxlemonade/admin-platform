@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 final class LanguagePresetCatalogTest extends TestCase
 {
     /**
-     * Overuje uplny a jednoznacny katalog ISO 639-1 presetu
+     * Verifies a complete and unambiguous ISO 639-1 language preset catalog
      */
     public function testItProvidesEveryIso6391LanguageWithUsableMetadata(): void
     {
@@ -38,7 +38,7 @@ final class LanguagePresetCatalogTest extends TestCase
     }
 
     /**
-     * Overuje data pro predvyplneni bez zmeny dynamicke databazoveho katalogu
+     * Verifies data for pre-population without modifying the dynamic database catalog
      */
     public function testItProvidesEditorValuesForEveryPreset(): void
     {
@@ -49,7 +49,7 @@ final class LanguagePresetCatalogTest extends TestCase
     }
 
     /**
-     * Overuje anglicky, nativni i ISO vyhledatelny popisek francouzstiny
+     * Verifies that the French label, including both the native and ISO-compatible search terms, is present in the select label
      */
     public function testFrenchPresetContainsItsCodeAndBothNamesInTheSelectLabel(): void
     {

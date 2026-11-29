@@ -22,17 +22,17 @@ use Lemonade\Admin\Editor\AdminEditor\Layout\SectionBlock;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada shared modal pro upravu presentation metadat jedne file identity
+ * Creates a shared modal for editing presentation metadata for a single file identity
  */
 final readonly class AdminFileRenameModalDefinitionFactory
 {
     /**
-     * Nastavuje generator canonical Admin route
+     * Sets the canonical Admin route generator
      */
     public function __construct(private readonly UrlGenerator $urls) {}
 
     /**
-     * Vytvori editor presentation metadat nad explicitnim file targetem
+     * Creates a presentation metadata editor with a specified file target
      */
     public function modal(string $module, string $usage, int $entityId, int $fileId): AdminEditorDefinition
     {
@@ -48,7 +48,7 @@ final readonly class AdminFileRenameModalDefinitionFactory
     }
 
     /**
-     * Vytvori stejnou definici pro Media katalog, ktery autorizuje pouze file identitu
+     * Creates the same definition for the Media Catalog, which authorizes only file identities
      */
     public function mediaModal(int $fileId): AdminEditorDefinition
     {
@@ -59,7 +59,7 @@ final readonly class AdminFileRenameModalDefinitionFactory
     }
 
     /**
-     * Sklada form contract nad zvolenym authenticated presentation endpointem
+     * Creates a form contract based on the selected authenticated presentation endpoint
      *
      * @param array<string,int|string> $parameters
      */

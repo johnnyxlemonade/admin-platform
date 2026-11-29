@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Notifications\Actions;
 
 /**
- * Deleguje obnoveni vybranych oznameni do neaktivniho stavu
+ * Delegates the restoration of selected notifications to an inactive state
  */
 final class NotificationsBulkRestoreAction extends NotificationBulkAction
 {
     /**
-     * Predava vyber lifecycle operaci obnoveni do neaktivniho stavu
+     * Passes the bulk restore operation lifecycle to the inactive state
      *
      * @param list<int> $ids
      */
@@ -30,7 +30,7 @@ final class NotificationsBulkRestoreAction extends NotificationBulkAction
     }
 
     /**
-     * Urci vysledek hromadne obnovy
+     * Determines the result of the bulk restore
      */
     protected function messageKey(): string
     {

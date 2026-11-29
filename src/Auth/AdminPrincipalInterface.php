@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Auth;
 use Lemonade\Admin\Identity\ActorIdentity;
 
 /**
- * Urcuje kontrakt pro overeni nebo poskytnuti identity
+ * Defines the contract for authenticating or providing identity
  */
 interface AdminPrincipalInterface
 {
     /**
-     * Vraci nebo zpracovava hodnotu actoridentity pro overeni identity
+     * Returns or processes the actor identity value for identity verification
      */
     public function actorIdentity(): ActorIdentity;
 }

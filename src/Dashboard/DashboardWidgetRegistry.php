@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Dashboard;
 
 /**
- * Registruje service ID dashboardovych provideru
+ * Registers the service ID of dashboard providers
  */
 final class DashboardWidgetRegistry
 {
@@ -23,7 +23,7 @@ final class DashboardWidgetRegistry
     private array $providerServiceIds = [];
 
     /**
-     * Registruje provider jako root-safe service referenci
+     * Registers the provider as a root-safe service reference
      */
     public function registerProvider(string $providerServiceId): void
     {
@@ -33,7 +33,7 @@ final class DashboardWidgetRegistry
     }
 
     /**
-     * Vraci service ID vsech registrovanych provideru
+     * Returns the service ID of all registered providers
      *
      * @return list<string>
      */

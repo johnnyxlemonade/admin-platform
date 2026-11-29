@@ -18,14 +18,14 @@ use Lemonade\Admin\Event\DomainEvent;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Zapisuje udalosti do auditniho logu
+ * Records events in the audit log
  */
 final readonly class AuditLogService implements AuditLogWriterInterface
 {
     public function __construct(private readonly Database $database) {}
 
     /**
-     * Zapise udalost a explicitniho actora ve stejne databazove transakci
+     * Records an event and the involved actor within the same database transaction
      */
     public function record(DomainEvent $event, AuditActor $actor): void
     {

@@ -29,12 +29,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Upravuje presentation metadata libovolne existujici file identity z Media katalogu
+ * Modifies presentation metadata for any existing file identity from the Media catalog
  */
 final readonly class MediaFilePresentationController
 {
     /**
-     * Nastavuje Media authorization, shared file mutation, modal definition a JSON odpovedi
+     * Configures media authorization, shared file mutation, modal definition, and JSON responses
      */
     public function __construct(
         private AuthorizationService $authorization,
@@ -48,7 +48,7 @@ final readonly class MediaFilePresentationController
     ) {}
 
     /**
-     * Nacte shared modal pro existujici file pouze s Media edit opravnenim
+     * Loads the shared modal for an existing file, only for users with Media Edit permissions
      */
     public function modal(int $file, ServerRequestInterface $request): ResponseInterface
     {
@@ -79,7 +79,7 @@ final readonly class MediaFilePresentationController
     }
 
     /**
-     * Ulozi presentation metadata pod Media opravnenim a audit pripise skutecnemu ownerovi
+     * Saves presentation metadata under Media, with appropriate permissions, and assigns the actual owner to the audit
      */
     public function save(int $file, ServerRequestInterface $request): ResponseInterface
     {
@@ -136,7 +136,7 @@ final readonly class MediaFilePresentationController
     }
 
     /**
-     * Vraci field validation ve standardnim modal action JSON tvaru
+     * Returns the field validation in a standard modal action JSON format
      */
     private function validationError(string $field, string $translationKey): ResponseInterface
     {
@@ -147,7 +147,7 @@ final readonly class MediaFilePresentationController
     }
 
     /**
-     * Cte owner metadata vyhradne z nalezeneho canonical file zaznamu
+     * Reads owner metadata exclusively from the found canonical file records
      *
      * @param array<string,mixed> $file
      * @return array{module:string,entity:int,usage:string}

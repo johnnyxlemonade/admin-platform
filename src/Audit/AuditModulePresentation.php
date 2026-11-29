@@ -19,12 +19,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Nastavuje lokalizovane zobrazeni modulu v auditu
+ * Configures the localized display of the audit module
  */
 final readonly class AuditModulePresentation
 {
     /**
-     * Vytvori zobrazeni modulu s lokalizovanym nazvem a volitelnou ikonou
+     * Creates a module view with a localized name and an optional icon
      */
     public function __construct(
         private string $moduleCode,
@@ -38,7 +38,7 @@ final readonly class AuditModulePresentation
     }
 
     /**
-     * Vrati kod modulu
+     * Returns the module code
      */
     public function moduleCode(): string
     {
@@ -46,7 +46,7 @@ final readonly class AuditModulePresentation
     }
 
     /**
-     * Vrati prekladovy klic nazvu modulu
+     * Returns the translation key for the module name
      */
     public function nameKey(): string
     {
@@ -54,7 +54,7 @@ final readonly class AuditModulePresentation
     }
 
     /**
-     * Vrati volitelnou ikonu modulu
+     * Returns an optional icon for the module
      */
     public function icon(): AdminIcon|null
     {
@@ -62,7 +62,7 @@ final readonly class AuditModulePresentation
     }
 
     /**
-     * Vraci vlastni nazev modulu bez prekladu
+     * Returns the module's own name without translation
      */
     public function name(): ?string
     {

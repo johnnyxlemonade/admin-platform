@@ -41,12 +41,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Promita management oznameni do autorizovaneho DataGridu
+ * Displays management notifications in the authorized DataGrid
  */
 final readonly class NotificationsDataGrid implements DataGridProviderInterface
 {
     /**
-     * Nastavuje management projekci, presentation a action zavislosti
+     * Sets the management projection, presentation, and action dependencies
      */
     public function __construct(
         private NotificationModel $model,
@@ -58,7 +58,7 @@ final readonly class NotificationsDataGrid implements DataGridProviderInterface
     ) {}
 
     /**
-     * Urci pravo potrebne pro nacteni management prehledu
+     * Determines the necessary permission to load the management overview
      */
     public function permission(): string
     {
@@ -66,7 +66,7 @@ final readonly class NotificationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Deklaruje sloupce, lifecycle filtr a hromadne management akce
+     * Declares columns, lifecycle filters, and bulk management actions
      */
     public function dataGridDefinition(): DataGridDefinition
     {
@@ -133,7 +133,7 @@ final readonly class NotificationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Promita filtrovane a serazene management zaznamy modelu na typed radky
+     * Displays filtered and sorted management records from the model as typed rows
      */
     public function execute(DataGridQuery $query): DataGridResult
     {
@@ -152,7 +152,7 @@ final readonly class NotificationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sestavuje presentation radku bez nahrazeni serverove authorization a lifecycle validace
+     * Constructs a row presentation without replacing server-side authorization and lifecycle validation
      *
      * @param array{id:int,type:string,title:string,active:int,deleted_at:string|null,created_at:string,author_first_name:string|null,author_last_name:string|null,author_email:string|null,audience:string} $notification
      */
@@ -179,7 +179,7 @@ final readonly class NotificationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Mapuje active a soft-delete stav na lifecycle bunku prehledu
+     * Maps the active and soft-delete status to the lifecycle cell in the overview
      *
      * @param array{deleted_at:string|null,active:int,...} $notification
      */
@@ -201,7 +201,7 @@ final readonly class NotificationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Lokalizuje ulozene shrnuti publika pro management prehled
+     * Localizes the stored audience summary for the management overview
      */
     private function audience(string $audience): string
     {
@@ -211,7 +211,7 @@ final readonly class NotificationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada viditelne action podle lifecycle a aktualnich opravneni
+     * Generates the visible action based on the lifecycle and current permissions
      *
      * @return list<DataGridRowActionDefinition>
      */
@@ -271,7 +271,7 @@ final readonly class NotificationsDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada hromadne management akce pro podporovane status pohledy
+     * Implements bulk actions for supported status views
      *
      * @return list<DataGridBulkActionDefinition>
      */

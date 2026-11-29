@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari canonical metadata souboru prirazenych zaznamum Admin modulu
+ * Creates canonical metadata for records associated with the Admin module
  */
 final readonly class CreateCoreFiles implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateCoreFiles implements MigrationInterface
     }
 
     /**
-     * Vytvari tabulku file identity, usage a metadata bez binarniho obsahu
+     * Creates the file identity, usage, and metadata tables without binary content
      */
     public function up(Schema $schema): void
     {

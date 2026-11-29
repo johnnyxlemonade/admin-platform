@@ -29,12 +29,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use Lemonade\Framework\Validation\ValidationSchema;
 
 /**
- * Predava editorovy save transport do canonical translation override service
+ * Transmits the editor's saved translation to the canonical translation override service
  */
 final readonly class TranslationsEditor implements EditorProviderInterface
 {
     /**
-     * Nastavuje katalog pro read-only identitu a service pro jedinou write cestu
+     * Sets the directory for read-only access and the service for a single write path
      */
     public function __construct(
         private TranslationsCatalog $catalog,
@@ -42,7 +42,7 @@ final readonly class TranslationsEditor implements EditorProviderInterface
     ) {}
 
     /**
-     * Deklaruje jen editovatelny override text vedle read-only source identity
+     * Declares an editable override text field next to the read-only source identity
      */
     public function editorDefinition(): EditorDefinition
     {
@@ -63,7 +63,7 @@ final readonly class TranslationsEditor implements EditorProviderInterface
     }
 
     /**
-     * Nacte aktualni source a effective hodnotu podle presentation identifikatoru
+     * Loads the current source and effective value based on the presentation identifier
      *
      * @return array{translation:array{id:int,locale:string,owner:string,group:string,key:string,source:string,effective:string,overrideValue:string|null,overridden:bool,missingSource:bool}}
      */
@@ -78,7 +78,7 @@ final readonly class TranslationsEditor implements EditorProviderInterface
     }
 
     /**
-     * Odmita nepodporeny create flow, protoze source translations nevznika v Adminu
+     * Rejects unsupported create flows because translations are not generated in the Admin application
      *
      * @return array<never,never>
      */
@@ -88,7 +88,7 @@ final readonly class TranslationsEditor implements EditorProviderInterface
     }
 
     /**
-     * Povoli prazdnou hodnotu jako explicitni override
+     * Allows an empty value to be explicitly overridden
      */
     public function updateValidationSchema(int $id): ValidationSchema
     {
@@ -98,7 +98,7 @@ final readonly class TranslationsEditor implements EditorProviderInterface
     }
 
     /**
-     * Odmita create validation, protoze modul neupravuje source katalog
+     * Rejects the creation of the validation schema because the module does not modify the source directory
      */
     public function createValidationSchema(): ValidationSchema
     {
@@ -106,7 +106,7 @@ final readonly class TranslationsEditor implements EditorProviderInterface
     }
 
     /**
-     * Uklada override pres service a znovu odvodi identitu z aktualniho source katalogu
+     * Saves the override via a service and re-derives the identity from the current source directory
      *
      * @param array<string,mixed> $data
      */
@@ -137,7 +137,7 @@ final readonly class TranslationsEditor implements EditorProviderInterface
     }
 
     /**
-     * Odmita create, protoze source hodnoty zustavaji read-only
+     * Rejects the creation, because the source values remain read-only
      *
      * @param array<string,mixed> $data
      */

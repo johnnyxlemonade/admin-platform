@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Users\Exceptions;
 use RuntimeException;
 
 /**
- * Prenasi prekladovy klic Users bezpecnostniho nebo authorization odmitnuti
+ * Carries the translation key for a Users security or authorization rejection
  */
 final class UserSafetyException extends RuntimeException
 {
     /**
-     * Nastavi prekladovy klic vysvetlujici odmitnutou Users mutaci
+     * Sets the translation key explaining the rejected user mutation
      */
     public function __construct(private readonly string $translationKey)
     {

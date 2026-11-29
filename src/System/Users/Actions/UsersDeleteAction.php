@@ -27,12 +27,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Prevadi pozadavek na soft delete uzivatele do action transportu
+ * Transforms the user deletion request into an action transport
  */
 final readonly class UsersDeleteAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavuje sluzby pro lokalni actor guard a smazani uzivatele
+     * Configures services for the local actor guard and user deletion
      */
     public function __construct(
         private UserService $users,
@@ -40,7 +40,7 @@ final readonly class UsersDeleteAction implements ModuleActionHandlerInterface
     ) {}
 
     /**
-     * Deleguje soft delete do service a prevadi domenove chyby na action response
+     * Delegates the soft delete operation to the service and converts domain errors into an action response
      *
      * @param array<string, mixed> $payload
      */

@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid;
 
 /**
- * Nastavuje zobrazeni a razeni sloupce datove tabulky
+ * Configures the display and sorting of a data table column
  */
 final readonly class DataGridColumnDefinition
 {
     /**
-     * Vytvori sloupec s prekladem a volitelnym razenim
+     * Creates a column with a translation and optional sorting
      */
     public function __construct(
         private string $key,
@@ -33,7 +33,7 @@ final readonly class DataGridColumnDefinition
     ) {}
 
     /**
-     * Vrati klic sloupce
+     * Returns the column key
      */
     public function key(): string
     {
@@ -41,7 +41,7 @@ final readonly class DataGridColumnDefinition
     }
 
     /**
-     * Vrati prekladovy klic nazvu sloupce
+     * Returns the translation key for the column name
      */
     public function translationKey(): string
     {
@@ -49,7 +49,7 @@ final readonly class DataGridColumnDefinition
     }
 
     /**
-     * Vrati volitelny klic razeni
+     * Returns an optional sorting key
      */
     public function sortKey(): ?string
     {
@@ -57,7 +57,7 @@ final readonly class DataGridColumnDefinition
     }
 
     /**
-     * Vrati volitelnou CSS tridu sloupce
+     * Returns an optional CSS class for the column
      */
     public function class(): ?string
     {
@@ -65,7 +65,7 @@ final readonly class DataGridColumnDefinition
     }
 
     /**
-     * Urci zda muze uzivatel menit viditelnost sloupce
+     * Determines whether a user can modify the visibility of a column
      */
     public function configurable(): bool
     {
@@ -73,7 +73,7 @@ final readonly class DataGridColumnDefinition
     }
 
     /**
-     * Urci vychozi viditelnost konfigurovatelneho sloupce
+     * Determines the default visibility of the configurable column
      */
     public function visibleByDefault(): bool
     {
@@ -81,7 +81,7 @@ final readonly class DataGridColumnDefinition
     }
 
     /**
-     * Vraci vlastni nazev sloupce bez prekladu
+     * Returns the column's own name without translation
      */
     public function label(): ?string
     {

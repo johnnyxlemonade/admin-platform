@@ -18,12 +18,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\DataGrid\DataGridDefinition;
 
 /**
- * Overuje parametry dotazu datove tabulky
+ * Validates the parameters of the data table query
  */
 final readonly class DataGridQueryValidator
 {
     /**
-     * Overi klientsky vstup a vytvori dotaz povoleny definici gridu
+     * Validates client input and generates a query based on the defined grid configuration
      *
      * @param array<string, mixed> $input
      */
@@ -76,7 +76,7 @@ final readonly class DataGridQueryValidator
     }
 
     /**
-     * Prevede vstup na cele cislo nebo ohlasi neplatny parametr
+     * Converts the input to an integer or reports an invalid parameter
      */
     private function integer(mixed $value, string $name): int
     {

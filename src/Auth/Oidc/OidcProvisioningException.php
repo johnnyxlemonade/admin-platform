@@ -17,6 +17,6 @@ namespace Lemonade\Admin\Auth\Oidc;
 use RuntimeException;
 
 /**
- * Signalizuje bezpecne odmitnuti OIDC provisioningu
+ * Indicates a successful rejection of OIDC provisioning
  */
 final class OidcProvisioningException extends RuntimeException {}

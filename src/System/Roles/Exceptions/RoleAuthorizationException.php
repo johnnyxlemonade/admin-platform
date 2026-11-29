@@ -17,6 +17,6 @@ namespace Lemonade\Admin\System\Roles\Exceptions;
 use RuntimeException;
 
 /**
- * Oznamuje zamitnuti autorizovane operace nad roli
+ * Indicates that an authorized operation has been rejected for a role
  */
 final class RoleAuthorizationException extends RuntimeException {}

@@ -26,7 +26,7 @@ use Lemonade\Image\ImageOriginalMetadata;
 use RuntimeException;
 
 /**
- * Uklada canonical metadata souboru prirazeneho k zaznamu a jeho usage v Adminu
+ * Stores the canonical metadata for a file associated with a record and its usage by administrators
  */
 final class AdminFileModel extends Model
 {
@@ -58,7 +58,7 @@ final class AdminFileModel extends Model
     ];
 
     /**
-     * Nastavuje zapisovy model a sdilenou read-only vrstvu souboru
+     * Sets up the file model and the shared read-only file layer
      */
     public function __construct(
         DatabaseDriverInterface $database,
@@ -68,7 +68,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Serializuje zapis single kolekce i pred vznikem prvniho souboru
+     * Serializes a single collection even before the first file is created
      *
      * @template T
      * @param callable():T $mutation
@@ -89,7 +89,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Nacte stranku souboru pro centralni management bez lookupu vlastniku nebo storage
+     * Loads the file page for central management without looking up owners or storage
      *
      * @return QueryPage<array<string,mixed>>
      */
@@ -131,7 +131,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Nacte existujici soubor pro centralni management mutaci
+     * Loads an existing file for central mutation management
      *
      * @return array<string,mixed>|null
      */
@@ -141,7 +141,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Nacte lifecycle metadata vybranych souboru jednim dotazem pro hromadnou mutaci
+     * Retrieves lifecycle metadata for selected files in a single query for bulk modification
      *
      * @param list<int> $ids
      * @return array<int,array<string,mixed>>
@@ -164,7 +164,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Nacte existujici moduly a usage pro filtry jednim databaseovym dotazem
+     * Loads existing modules and filter usage with a single database query
      *
      * @return list<array{module_code:string,usage:string}>
      */
@@ -183,7 +183,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Fyzicky odstrani metadata souboru po uspesnem smazani jeho canonical originalu
+     * Physically removes file metadata after the successful deletion of its canonical original
      */
     public function removeForManagement(int $id): bool
     {
@@ -191,7 +191,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Hleda nejnovejsi aktivni file identity pro single slot podle modulu, vlastnika a usage
+     * Finds the most recent active file identity for a single slot based on the module, owner, and usage
      *
      * @return array<string,mixed>|null
      */
@@ -203,7 +203,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Hleda aktivni image identity pro single slot bez zamichani budouciho document usage
+     * Finds the active image identity for a single-slot configuration without affecting future document usage
      *
      * @return array<string, mixed>|null
      */
@@ -213,7 +213,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Prepina aktivni image source na novou Framework asset a immutable source version
+     * Switches the active image source to a new asset from the framework and an immutable source version
      */
     public function updateImageSource(int $id, string $assetId, string $sourceVersion, \Lemonade\Image\ImageOriginalMetadata $metadata): void
     {
@@ -233,7 +233,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Vraci nejnovejsi aktivni file identity pro single sloty jednim databazovym dotazem
+     * Returns the most recent active file identities for single slots using a single database query
      *
      * @param list<int> $entityIds
      * @return array<int, array{id:int,module_code:string,entity_id:int,usage:string,kind:string,original_filename:string,display_name:string|null,caption:string|null,extension:string,mime_type:string,file_size:int,width:int|null,height:int|null}>
@@ -249,7 +249,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Vytvari prazdnou stabilni file identity pred ulozenim originalu
+     * Creates a stable file identity before storing the original
      */
     public function createIdentity(string $module, int $entityId, string $usage, string $kind): int
     {
@@ -278,7 +278,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Vytvori persisted generic file po frameworkove finalizaci
+     * Creates a persisted generic file after the framework has been finalized
      */
     public function createFile(string $module, int $entityId, string $usage, string $originalFilename, string $extension, string $mimeType, int $fileSize, string $storagePath): int
     {
@@ -302,7 +302,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Nahradi metadata a canonical storage reference existujiciho generic single slotu.
+     * Replaces the metadata and canonical storage reference of an existing generic single-slot
      */
     public function updateFile(int $id, string $originalFilename, string $extension, string $mimeType, int $fileSize, string $storagePath): void
     {
@@ -324,7 +324,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Nacte soubory jednoho owner usage v canonical poradi
+     * Loads files belonging to a specific user, sorted in canonical order
      *
      * @return list<array<string,mixed>>
      */
@@ -334,7 +334,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Nacte presentation metadata souboru pro vice usage jednoho vlastnika jednim dotazem
+     * Loads file presentation metadata for multiple usages belonging to one owner in a single query
      *
      * @param list<string> $usages
      * @return list<array<string,mixed>>
@@ -345,7 +345,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Overi zda file patri do jednoho explicitniho targetu
+     * Verifies whether the file belongs to a specific target
      *
      * @return array<string,mixed>|null
      */
@@ -355,7 +355,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Ulozi pouze presentation nazev konkretni file identity bez zmeny originalu
+     * Saves only the presentation name for a specific file identity without modifying the original
      */
     public function rename(int $fileId, string $displayName): void
     {
@@ -363,7 +363,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Ulozi cele deterministicke poradi overene kolekce
+     * Saves the entire deterministic order of the validated collection
      *
      * @param list<int> $fileIds
      */
@@ -375,7 +375,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Vypocita dalsi pozici kolekce
+     * Calculates the next position in the collection
      */
     private function nextSortOrder(string $module, int $entityId, string $usage): int
     {
@@ -385,7 +385,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Aktualizuje metadata ulozeneho originalu pri zachovani stabilni file identity
+     * Updates the metadata of the original file while maintaining a stable file identity
      */
     public function updateMetadata(int $id, ImageOriginalMetadata $metadata): void
     {
@@ -401,7 +401,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Uklada volitelny presentation nazev a popisek bez zmeny storage identity nebo variant cache
+     * Stores an optional presentation name and description without modifying the storage identity or cache variant
      */
     public function updatePresentation(int $id, ?string $displayName, ?string $caption): void
     {
@@ -412,7 +412,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Soft-delete oznaci file metadata bez mazani originalu ze storage
+     * Soft deletion marks file metadata while retaining the original file in storage
      */
     public function remove(int $id): void
     {
@@ -420,7 +420,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Prevede typed read contract na zpetne kompatibilni pole Admin modelu
+     * Converts the typed read contract to a backward-compatible Admin model field
      *
      * @param list<FileMetadata> $files
      * @return list<array<string,mixed>>
@@ -434,7 +434,7 @@ final class AdminFileModel extends Model
     }
 
     /**
-     * Sestavuje allowlistovany management dotaz nad databazovym katalogem souboru
+     * Constructs an allowlist-based management query over the file database catalog
      */
     private function managementQuery(string $search, ?string $type, ?string $module): \Lemonade\Framework\Database\QueryBuilder
     {

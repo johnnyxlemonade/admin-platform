@@ -18,12 +18,12 @@ use InvalidArgumentException;
 use Lemonade\Admin\Presentation\AdminThumbnail;
 
 /**
- * Zobrazuje shared thumbnail vedle primarniho a doplnkoveho textu v bunce
+ * Displays a shared thumbnail alongside the primary and supplementary text within a cell
  */
 final readonly class ThumbnailCell implements DataGridCell
 {
     /**
-     * Vytvori bunku se shared thumbnail presentation a volitelnym odkazem
+     * Creates a cell with a shared thumbnail presentation and an optional link
      */
     public function __construct(
         private string $value,
@@ -38,7 +38,7 @@ final readonly class ThumbnailCell implements DataGridCell
     }
 
     /**
-     * Vrati hlavni text bunky
+     * Returns the main cell content
      */
     public function value(): string
     {
@@ -46,7 +46,7 @@ final readonly class ThumbnailCell implements DataGridCell
     }
 
     /**
-     * Vrati jednotnou presentation obrazku nebo fallbacku
+     * Returns a unified image representation or a fallback
      */
     public function thumbnail(): AdminThumbnail
     {
@@ -54,7 +54,7 @@ final readonly class ThumbnailCell implements DataGridCell
     }
 
     /**
-     * Vrati doplnkovy text bunky
+     * Returns the secondary cell text
      */
     public function secondary(): string
     {
@@ -62,7 +62,7 @@ final readonly class ThumbnailCell implements DataGridCell
     }
 
     /**
-     * Vrati volitelnou adresu primarniho textu
+     * Returns the optional primary text address
      */
     public function url(): ?string
     {
@@ -70,7 +70,7 @@ final readonly class ThumbnailCell implements DataGridCell
     }
 
     /**
-     * Urci, zda odkaz preda prohlizeci souborovou download odpoved
+     * Determines whether the link redirects the browser to a file download
      */
     public function download(): bool
     {

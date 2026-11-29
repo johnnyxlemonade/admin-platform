@@ -19,21 +19,21 @@ use Lemonade\Admin\Action\ModuleActionRegistry;
 use Lemonade\Admin\Action\Presentation\ConfirmationDefinition;
 
 /**
- * Registruje save override a reset na package source bez dalsi auditni vrstvy
+ * Registers a save override and reset on the package source without further auditing
  */
 final readonly class TranslationsActionRegistrar
 {
     public const string SAVE_HANDLER = 'admin.system.translations.action.save';
 
     /**
-     * Nastavuje shared action registry, editor transport a reset handler
+     * Sets the shared action registry, editor transport, and reset handler
      */
     public function __construct(
         private ModuleActionRegistry $actions,
     ) {}
 
     /**
-     * Pripojuje jedine editovatelne operace modulu
+     * Connects a single, editable operation module
      */
     public function register(): void
     {

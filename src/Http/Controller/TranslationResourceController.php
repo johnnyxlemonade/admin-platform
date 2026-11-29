@@ -27,12 +27,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro translationresource
+ * Handles HTTP requests for the translation resource
  */
 final readonly class TranslationResourceController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private AdminUiLocale $uiLocale,
@@ -44,7 +44,7 @@ final readonly class TranslationResourceController
     ) {}
 
     /**
-     * Vykresluje nebo vraci data pozadovane administracni stranky
+     * Retrieves or renders the data required by the administrative page
      */
     public function index(): ResponseInterface
     {
@@ -62,7 +62,7 @@ final readonly class TranslationResourceController
     }
 
     /**
-     * Zpracovava krok show v HTTP toku administrace
+     * Handles the 'show' step in the administration HTTP flow
      */
     public function show(string $group, ServerRequestInterface $request): ResponseInterface
     {

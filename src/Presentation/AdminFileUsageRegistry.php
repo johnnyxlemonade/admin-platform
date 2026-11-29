@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Presentation;
 
 /**
- * Eviduje modulove deklarace file usage pred finalizaci Admin bootstrapu
+ * Records module-level file usage declarations before the finalization of the Admin bootstrap
  */
 final class AdminFileUsageRegistry
 {
@@ -29,7 +29,7 @@ final class AdminFileUsageRegistry
     private array $definitions = [];
 
     /**
-     * Prida jedinecnou deklaraci usage
+     * Adds a unique usage declaration
      */
     public function register(AdminFileUsageDefinition $definition): void
     {
@@ -42,7 +42,7 @@ final class AdminFileUsageRegistry
     }
 
     /**
-     * Rozvine modulovou capability na interni usage kontrakty
+     * Expands a modular capability into internal usage contracts
      */
     public function registerCapabilities(string $moduleCode, AdminFileCapabilities $capabilities): void
     {
@@ -102,7 +102,7 @@ final class AdminFileUsageRegistry
     }
 
     /**
-     * Vraci interni usage rich-text obrazku deklarovanou modulem
+     * Returns the internal usage of a rich-text image as declared by the module
      */
     public function richTextImage(string $moduleCode): AdminFileUsageDefinition
     {
@@ -110,7 +110,7 @@ final class AdminFileUsageRegistry
     }
 
     /**
-     * Vraci interni usage rich-text souboru deklarovanou modulem
+     * Returns the internal usage of a rich-text file as declared by the module
      */
     public function richTextFile(string $moduleCode): AdminFileUsageDefinition
     {
@@ -118,7 +118,7 @@ final class AdminFileUsageRegistry
     }
 
     /**
-     * Vrati deklaraci usage nebo odmitne neznamy transportni target
+     * Returns the usage declaration or rejects an unknown transport target
      */
     public function require(string $moduleCode, string $usage): AdminFileUsageDefinition
     {

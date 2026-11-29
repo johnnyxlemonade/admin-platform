@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Presentation;
 use Lemonade\Framework\Upload\Config\ImageUploadProfileConfig;
 
 /**
- * Popisuje jednu autorizovanou file usage modulu bez persistence detailu
+ * Describes a single, authorized file usage module without persistence details
  */
 final readonly class AdminFileUsageDefinition
 {
     /**
-     * Nastavuje modulovou usage, druh souboru a presentation capability
+     * Sets the module usage, file type, and presentation capability
      */
     public function __construct(
         private string $moduleCode,
@@ -40,7 +40,7 @@ final readonly class AdminFileUsageDefinition
     }
 
     /**
-     * Vraci kod modulu vlastniciho usage
+     * Returns the code of the module that owns the usage
      */
     public function moduleCode(): string
     {
@@ -48,7 +48,7 @@ final readonly class AdminFileUsageDefinition
     }
 
     /**
-     * Vraci stabilni kod business usage
+     * Returns a stable business usage code
      */
     public function usage(): string
     {
@@ -56,7 +56,7 @@ final readonly class AdminFileUsageDefinition
     }
 
     /**
-     * Vraci image nebo file kind
+     * Returns the image or file type
      */
     public function kind(): string
     {
@@ -64,7 +64,7 @@ final readonly class AdminFileUsageDefinition
     }
 
     /**
-     * Vraci framework upload profile
+     * Returns the framework upload profile
      */
     public function profile(): string
     {
@@ -72,7 +72,7 @@ final readonly class AdminFileUsageDefinition
     }
 
     /**
-     * Vraci volitelny image profil pro polymorfni generic file usage
+     * Returns an optional image profile for a polymorphic generic file usage
      */
     public function imageProfile(): ?string
     {
@@ -80,7 +80,7 @@ final readonly class AdminFileUsageDefinition
     }
 
     /**
-     * Zvoli upload kind a profil pred chunk session podle deklarace usage a image pripony
+     * Selects the upload kind and profile before the chunk session based on the usage declaration and image extension
      *
      * @return array{kind:string,profile:string}
      */
@@ -102,7 +102,7 @@ final readonly class AdminFileUsageDefinition
     }
 
     /**
-     * Urcuje zda target muze obsahovat vice souboru
+     * Determines whether the target can contain multiple files
      */
     public function multiple(): bool
     {
@@ -110,7 +110,7 @@ final readonly class AdminFileUsageDefinition
     }
 
     /**
-     * Urcuje zda kolekce prijima reorder
+     * Determines whether the collection supports reordering
      */
     public function sortable(): bool
     {
@@ -118,7 +118,7 @@ final readonly class AdminFileUsageDefinition
     }
 
     /**
-     * Vraci shared editorovou presentation usage bez vlivu na transport
+     * Returns a shared editor presentation usage without affecting transport
      */
     public function presentation(): AdminFilePresentation
     {

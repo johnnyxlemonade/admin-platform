@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Module;
 
 /**
- * Urcuje canonical oblasti navigace administracnich modulu
+ * Defines the canonical navigation areas for the administrative module
  */
 enum AdminNavigationGroup: string
 {

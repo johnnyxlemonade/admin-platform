@@ -17,12 +17,12 @@ namespace Lemonade\Admin\DataGrid\Action;
 use Lemonade\Admin\Icon\AdminIcon;
 
 /**
- * Prirazuje sdilene klice akci k ikonam administrace
+ * Assigns shared keys to actions for the administration interface icons
  */
 final readonly class DataGridRowActionIcon
 {
     /**
-     * Vrati ikonu odpovidajici sdilenemu klici akce
+     * Returns the icon corresponding to the shared action key
      */
     public static function forKey(string $key): ?AdminIcon
     {

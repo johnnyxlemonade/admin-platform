@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Definuje stavovy needitovatelny vystup
+ * Defines a stateful, displayable field
  */
 final readonly class StatusDisplayField extends AdminEditorFieldDefinition
 {
     /**
-     * Nastavi variantu a prezentacni metadata statusu
+     * Sets the status variant and presentation metadata
      */
     private function __construct(
         AdminEditorFieldCommon $common,
@@ -32,7 +32,7 @@ final readonly class StatusDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vytvori status vystup z factory facade
+     * Creates a status display from the factory facade
      */
     public static function create(
         string $name,
@@ -44,7 +44,7 @@ final readonly class StatusDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vrati vizualni variantu statusu
+     * Returns the visual variant of the status
      */
     public function variant(): AdminEditorStatusVariant
     {
@@ -52,7 +52,7 @@ final readonly class StatusDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vrati prekladovy klic zobrazene hodnoty
+     * Returns the translation key for the displayed value
      */
     public function displayTranslationKey(): ?string
     {
@@ -60,7 +60,7 @@ final readonly class StatusDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Rozhodne zda status zobrazuje indikator
+     * Determines whether the status displays an indicator
      */
     public function displaysIndicator(): bool
     {
@@ -68,7 +68,7 @@ final readonly class StatusDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Nastavi prekladovy klic zobrazene hodnoty
+     * Sets the translation key for the displayed value
      */
     public function displayValueKey(?string $key): self
     {
@@ -76,7 +76,7 @@ final readonly class StatusDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Nastavi viditelnost stavoveho indikatoru
+     * Sets the visibility of status indicators
      */
     public function indicator(bool $indicator = true): self
     {
@@ -84,7 +84,7 @@ final readonly class StatusDisplayField extends AdminEditorFieldDefinition
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {

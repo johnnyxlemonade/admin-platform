@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\AdminEditor\Action;
 use InvalidArgumentException;
 
 /**
- * Popisuje nemennou konfiguraci admineditoraction
+ * Describes the immutable configuration of an admin editor action
  */
 final readonly class AdminEditorActionDefinition
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param array<string, scalar|bool|null> $attributes
      */
     public function __construct(
@@ -39,7 +39,7 @@ final readonly class AdminEditorActionDefinition
     }
 
     /**
-     * Zpracovava hodnotu label v konfiguraci editoru
+     * Processes the value of the label in the editor configuration
      */
     public function label(): string
     {
@@ -47,7 +47,7 @@ final readonly class AdminEditorActionDefinition
     }
 
     /**
-     * Zpracovava hodnotu labelkey v konfiguraci editoru
+     * Handles the value of the labelKey in the editor configuration
      */
     public function labelKey(): ?string
     {
@@ -55,7 +55,7 @@ final readonly class AdminEditorActionDefinition
     }
 
     /**
-     * Zpracovava hodnotu href v konfiguraci editoru
+     * Processes the href value in the editor configuration
      */
     public function href(): ?string
     {
@@ -63,7 +63,7 @@ final readonly class AdminEditorActionDefinition
     }
 
     /**
-     * Zpracovava hodnotu submit v konfiguraci editoru
+     * Handles the 'submit' value in the editor configuration
      */
     public function submit(): bool
     {
@@ -71,7 +71,7 @@ final readonly class AdminEditorActionDefinition
     }
 
     /**
-     * Zpracovava hodnotu primary v konfiguraci editoru
+     * Processes the `primary` value in the editor configuration
      */
     public function primary(): bool
     {
@@ -79,7 +79,7 @@ final readonly class AdminEditorActionDefinition
     }
 
     /**
-     * Vytvari HTML atributy z povoleneho nastaveni
+     * Creates HTML attributes based on the configured settings
      * @return array<string, scalar|bool|null>
      */
     public function attributes(): array

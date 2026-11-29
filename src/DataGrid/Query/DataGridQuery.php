@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid\Query;
 
 /**
- * Nastavuje strankovani, razeni a filtry dotazu datove tabulky
+ * Configures pagination, sorting, and filtering for the data table query
  */
 final readonly class DataGridQuery
 {
     /**
-     * Vytvori dotaz s overenym strankovanim, razenim a filtry
+     * Creates a query with validated pagination, sorting, and filtering
      *
      * @param array<string, string> $filters
      */
@@ -34,7 +34,7 @@ final readonly class DataGridQuery
     ) {}
 
     /**
-     * Vrati cislo pozadovane stranky
+     * Returns the requested page number
      */
     public function page(): int
     {
@@ -42,7 +42,7 @@ final readonly class DataGridQuery
     }
 
     /**
-     * Vrati pocet radku na stranku
+     * Returns the number of rows per page
      */
     public function pageSize(): int
     {
@@ -50,7 +50,7 @@ final readonly class DataGridQuery
     }
 
     /**
-     * Vrati klic razeni
+     * Returns the sorting key
      */
     public function sortKey(): string
     {
@@ -58,7 +58,7 @@ final readonly class DataGridQuery
     }
 
     /**
-     * Vrati smer razeni
+     * Returns the sort direction
      */
     public function sortDirection(): string
     {
@@ -66,7 +66,7 @@ final readonly class DataGridQuery
     }
 
     /**
-     * Vrati hledany text
+     * Returns the searched text
      */
     public function search(): string
     {
@@ -74,7 +74,7 @@ final readonly class DataGridQuery
     }
 
     /**
-     * Vrati aktivni filtry dotazu
+     * Returns the active query filters
      *
      * @return array<string, string>
      */
@@ -84,7 +84,7 @@ final readonly class DataGridQuery
     }
 
     /**
-     * Vrati hodnotu filtru podle klice
+     * Returns the filter value based on the key
      */
     public function filter(string $key): ?string
     {

@@ -19,12 +19,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use RuntimeException;
 
 /**
- * Oznamuje chybu pri editorcapability
+ * Indicates an error related to editor capabilities
  */
 final class EditorCapabilityException extends RuntimeException
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     public function __construct(
         private readonly HttpStatusCode $status,
@@ -35,7 +35,7 @@ final class EditorCapabilityException extends RuntimeException
     }
 
     /**
-     * Zpracovava hodnotu status v konfiguraci editoru
+     * Handles the status value in the editor configuration
      */
     public function status(): int
     {
@@ -43,7 +43,7 @@ final class EditorCapabilityException extends RuntimeException
     }
 
     /**
-     * Zpracovava hodnotu errorcode v konfiguraci editoru
+     * Handles the error code value in the editor configuration
      */
     public function errorCode(): string
     {
@@ -51,7 +51,7 @@ final class EditorCapabilityException extends RuntimeException
     }
 
     /**
-     * Zpracovava hodnotu statuscode v konfiguraci editoru
+     * Handles the status code value in the editor configuration
      */
     public function statusCode(): HttpStatusCode
     {
@@ -59,7 +59,7 @@ final class EditorCapabilityException extends RuntimeException
     }
 
     /**
-     * Zpracovava hodnotu error v konfiguraci editoru
+     * Handles the error value in the editor configuration
      */
     public function error(): AdminErrorCode
     {

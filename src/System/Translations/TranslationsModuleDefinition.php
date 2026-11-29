@@ -23,12 +23,12 @@ use Lemonade\Admin\Module\AdminNavigationGroup;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Deklaruje metadata navigace a prava spravy runtime prekladu
+ * Declares navigation metadata and permissions for managing runtime translations
  */
 final readonly class TranslationsModuleDefinition implements AdminModuleDefinitionInterface
 {
     /**
-     * Vraci canonical kod modulu
+     * Returns the canonical module code
      */
     public function code(): string
     {
@@ -36,7 +36,7 @@ final readonly class TranslationsModuleDefinition implements AdminModuleDefiniti
     }
 
     /**
-     * Pridava modul do skupiny System se stabilnim segmentem translations
+     * Adds the module to the System group with the stable translations segment
      */
     public function adminMetadata(): AdminModuleMetadata
     {
@@ -52,20 +52,20 @@ final readonly class TranslationsModuleDefinition implements AdminModuleDefiniti
     }
 
     /**
-     * Deklaruje cteni a mutaci explicitnich override hodnot
+     * Declares the reading and modification of explicit override values
      *
      * @return list<PermissionDefinition>
      */
     public function permissionDefinitions(): array
     {
         return [
-            // Umoznuje zobrazit spravu runtime prekladu
+            // Enables runtime translation management display
             new PermissionDefinition(
                 code: 'system.translations.view',
                 moduleCode: $this->code(),
                 nameKey: 'translations.permissions.view',
             ),
-            // Umoznuje upravit override hodnotu existujiciho prekladu
+            // Allows modification of the value of an existing translation
             new PermissionDefinition(
                 code: 'system.translations.edit',
                 moduleCode: $this->code(),
@@ -77,7 +77,7 @@ final readonly class TranslationsModuleDefinition implements AdminModuleDefiniti
     }
 
     /**
-     * Deklaruje presentation udalosti zmen runtime override prekladu
+     * Declares runtime override translation change events
      *
      * @return list<AuditEventDefinition>
      */

@@ -17,12 +17,12 @@ namespace Lemonade\Admin\System\Roles;
 use Lemonade\Admin\Modules\Manifest\ModuleManifestDefinition;
 
 /**
- * Deklaruje systemovy modul roli pro shared discovery katalog
+ * Declares a system module role for the shared discovery catalog
  */
 final class ModuleManifest extends ModuleManifestDefinition
 {
     /**
-     * Nastavuje identitu a provider systemoveho modulu roli
+     * Sets the identity and system module role provider
      */
     public function __construct()
     {

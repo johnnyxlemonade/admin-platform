@@ -30,7 +30,7 @@ use Lemonade\Framework\Container\ContainerInterface;
 use RuntimeException;
 
 /**
- * Materializuje modulove runtime providery v aktualnim request scope
+ * Instantiates module runtime providers within the current request scope
  */
 final class ModuleProviderResolver
 {
@@ -38,7 +38,7 @@ final class ModuleProviderResolver
     private array $resolved = [];
 
     /**
-     * Nastavuje root katalogy a aktualni scoped container
+     * Sets the root directories and the current scoped container
      */
     public function __construct(
         private readonly DataGridRegistry $dataGrids,
@@ -49,7 +49,7 @@ final class ModuleProviderResolver
     ) {}
 
     /**
-     * Rozhoduje, zda modul poskytuje datagrid
+     * Determines whether the module provides a data grid
      */
     public function hasDataGrid(string $moduleCode): bool
     {
@@ -57,7 +57,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Vraci datagrid provider aktualniho requestu
+     * Returns the data grid provider for the current request
      */
     public function dataGrid(string $moduleCode): DataGridProviderInterface
     {
@@ -65,7 +65,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Rozhoduje, zda modul poskytuje editor
+     * Determines whether the module provides an editor
      */
     public function hasEditor(string $moduleCode): bool
     {
@@ -73,7 +73,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Vraci editor provider aktualniho requestu
+     * Returns the editor provider for the current request
      */
     public function editor(string $moduleCode): EditorProviderInterface
     {
@@ -81,7 +81,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Rozhoduje, zda modul poskytuje indexovou stranku
+     * Determines whether the module provides an index page
      */
     public function hasIndex(string $moduleCode): bool
     {
@@ -89,7 +89,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Vraci indexovy page provider aktualniho requestu
+     * Returns the index page provider for the current request
      */
     public function index(string $moduleCode): ModuleIndexPageProviderInterface
     {
@@ -97,7 +97,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Rozhoduje, zda modul poskytuje full-page editor
+     * Determines whether the module provides a full-page editor
      */
     public function hasEditorPage(string $moduleCode): bool
     {
@@ -105,7 +105,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Vraci full-page editor provider aktualniho requestu
+     * Returns the full-page editor provider for the current request
      */
     public function editorPage(string $moduleCode): ModuleEditorPageProviderInterface
     {
@@ -113,7 +113,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Rozhoduje, zda modul poskytuje modalni editor
+     * Determines whether the module provides a modal editor
      */
     public function hasModalEditor(string $moduleCode): bool
     {
@@ -121,7 +121,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Vraci modalni editor provider aktualniho requestu
+     * Returns the modal editor provider for the current request
      */
     public function modalEditor(string $moduleCode): ModuleModalEditorPageProviderInterface
     {
@@ -129,7 +129,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Rozhoduje, zda modul poskytuje akci
+     * Determines whether the module provides an action
      */
     public function hasAction(string $moduleCode, string $key): bool
     {
@@ -137,7 +137,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Vraci definici a requestovy handler akce
+     * Returns the definition and request handler for the action
      *
      * @return array{definition:ModuleActionDefinition,handler:ModuleActionHandlerInterface}
      */
@@ -149,7 +149,7 @@ final class ModuleProviderResolver
     }
 
     /**
-     * Vraci canonical requestovou instanci pozadovaneho contractu
+     * Returns an instance of the requested contract's request
      *
      * @template T of object
      * @param class-string<T> $expectedType

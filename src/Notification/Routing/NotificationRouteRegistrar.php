@@ -23,12 +23,12 @@ use Lemonade\Framework\Routing\Router;
 use Lemonade\Framework\Security\Csrf\CsrfMiddleware;
 
 /**
- * Registruje routy administracnich oznameni
+ * Registers administrative notification routes
  */
 final readonly class NotificationRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Vrati stabilni identifikator registraru osobnich oznameni
+     * Returns a stable identifier for the notification registrar
      */
     public function id(): string
     {
@@ -36,7 +36,7 @@ final readonly class NotificationRouteRegistrar implements AdminRouteRegistrarIn
     }
 
     /**
-     * Urci poradi registrace route osobnich oznameni
+     * Determines the registration order for personal notification routes
      */
     public function priority(): int
     {
@@ -44,7 +44,7 @@ final readonly class NotificationRouteRegistrar implements AdminRouteRegistrarIn
     }
 
     /**
-     * Registruje autorizovane stranky, API a read mutace osobnich oznameni
+     * Registers authorized pages, APIs, and personal notification read mutations
      */
     public function registerRoutes(Router $router): void
     {

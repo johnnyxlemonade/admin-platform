@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Notifications\Actions;
 
 /**
- * Deleguje soft delete management oznameni canonical lifecycle service
+ * Delegates the soft delete management of notifications to the canonical lifecycle service
  */
 final class NotificationsDeleteAction extends NotificationLifecycleAction
 {

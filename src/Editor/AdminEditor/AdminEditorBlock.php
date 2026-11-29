@@ -15,6 +15,6 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor;
 
 /**
- * Urcuje operace, ktere muze editor vyzadovat od admineditorblock
+ * Defines the operations that the editor may request from the AdminEditorBlock
  */
 interface AdminEditorBlock {}

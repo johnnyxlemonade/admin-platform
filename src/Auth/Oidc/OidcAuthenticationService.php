@@ -20,7 +20,7 @@ use Lemonade\Admin\Auth\Oidc\Contract\OpenIdConnectClientInterface;
 use Lemonade\Admin\Routing\AdminRoutingConfiguration;
 
 /**
- * Ridi prihlaseni pres OIDC poskytovatele
+ * Handles authentication via OIDC provider
  */
 final readonly class OidcAuthenticationService
 {
@@ -48,7 +48,7 @@ final readonly class OidcAuthenticationService
     }
 
     /**
-     * Zahaji popup reautentizaci stale uzamcene OIDC relace
+     * Initiates a pop-up re-authentication for the currently locked OIDC session
      */
     public function beginSessionUnlock(): string
     {

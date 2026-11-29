@@ -17,6 +17,6 @@ namespace Lemonade\Admin\Event;
 use RuntimeException;
 
 /**
- * Oznamuje chybejici auditni udalost
+ * Indicates a missing audit event
  */
 final class MissingAuditEventException extends RuntimeException {}

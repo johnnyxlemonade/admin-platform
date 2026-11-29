@@ -38,12 +38,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje sdilene cleneni widgetu nad skutecne autorizovanou navigaci
+ * Verifies shared widget grouping against authorized navigation
  */
 final class ModulesDashboardWidgetProviderTest extends TestCase
 {
     /**
-     * Sekce vychazeji z metadat a zachovavaji poradi, odkazy a ikony navigace
+     * Sections are derived from metadata and preserve order, navigation links, and navigation icons
      */
     public function testGroupsUsePermissionSectionsAndPreserveNavigationItems(): void
     {
@@ -63,7 +63,7 @@ final class ModulesDashboardWidgetProviderTest extends TestCase
     }
 
     /**
-     * Skryte a nepristupne moduly ani prazdne sekce neunikaji do widgetu
+     * Hidden and inaccessible modules, as well as empty sections, are not displayed within widgets
      */
     public function testRestrictedUserSeesOnlyGrantedModules(): void
     {
@@ -81,7 +81,7 @@ final class ModulesDashboardWidgetProviderTest extends TestCase
     }
 
     /**
-     * Bez opravneni zustava puvodni prazdny stav bez samostatnych odkazu navigace
+     * Remains in the original empty state without a separate navigation link if permissions are not granted
      */
     public function testUserWithoutModulePermissionsGetsEmptyContent(): void
     {
@@ -92,7 +92,7 @@ final class ModulesDashboardWidgetProviderTest extends TestCase
     }
 
     /**
-     * Skryta registrace se nezobrazi ani superadministratorovi
+     * Hidden registrations remain hidden even for super administrators
      */
     public function testHiddenModulesRemainHiddenForSuperAdmin(): void
     {
@@ -102,7 +102,7 @@ final class ModulesDashboardWidgetProviderTest extends TestCase
     }
 
     /**
-     * Sestavi provider nad navigaci se skutecnym vyhodnocenim opravneni
+     * Constructs a provider over the navigation with real-time permission evaluation
      *
      * @param list<AdminModuleDefinitionInterface> $definitions
      * @param list<string> $grants
@@ -140,7 +140,7 @@ final class ModulesDashboardWidgetProviderTest extends TestCase
     }
 
     /**
-     * Registruje metadata bez zavislosti na znamych nazvech modulu
+     * Registers metadata without relying on known module names
      */
     private function definition(
         string $code,
@@ -168,7 +168,7 @@ final class ModulesDashboardWidgetProviderTest extends TestCase
     }
 
     /**
-     * Popisuje zachovane verejne udaje polozky navigace
+     * Describes the public data associated with the navigation item
      *
      * @return array{label:string,icon:string,route:string,routeParameters:array{module:string}}
      */

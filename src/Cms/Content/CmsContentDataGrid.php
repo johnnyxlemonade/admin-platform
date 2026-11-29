@@ -25,17 +25,17 @@ use Lemonade\Framework\Database\Database;
 use Lemonade\Framework\Database\QueryBuilder;
 
 /**
- * Provadi standardni CMS DataGrid dotazy nad registrovanymi sloupci
+ * Executes standard CMS DataGrid queries over registered columns
  */
 final readonly class CmsContentDataGrid
 {
     /**
-     * Nastavuje databazi a definici obsahu bez povinneho moduloveho adapteru
+     * Configures the database and content definition without a mandatory module adapter
      */
     public function __construct(private Database $database, private CmsContentDefinition $content) {}
 
     /**
-     * Nacte stranku s totoznym filtrovanim poctu a radku
+     * Loads a page with the same filtering criteria and row
      *
      * @return QueryPage<array<string,mixed>>
      */
@@ -76,7 +76,7 @@ final readonly class CmsContentDataGrid
     }
 
     /**
-     * Sklada spolecne JOINy a filtry vcetne vlastnika a soft-delete stavu
+     * Combines JOINs and filters, including owner and soft-delete status
      *
      * @param array<string,string> $properties
      * @param list<string> $searchColumns
@@ -116,7 +116,7 @@ final readonly class CmsContentDataGrid
     }
 
     /**
-     * Prelozi vyhradne registrovane PHP vlastnosti na duveryhodne SQL sloupce
+     * Translates exclusively registered PHP properties into trusted SQL columns
      *
      * @return array<string,string>
      */

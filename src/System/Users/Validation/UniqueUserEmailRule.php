@@ -19,17 +19,17 @@ use Lemonade\Admin\System\Users\Services\UserService;
 use Lemonade\Framework\Validation\Rule\ValidationRuleInterface;
 
 /**
- * Overuje format a unikatnost normalizovaneho e-mailu uzivatele
+ * Verifies the format and uniqueness of the normalized user email
  */
 final readonly class UniqueUserEmailRule implements ValidationRuleInterface
 {
     /**
-     * Nastavi Users service pro overeni unikatnosti e-mailu
+     * Configures the Users service to verify the uniqueness of an email address
      */
     public function __construct(private readonly UserService $users) {}
 
     /**
-     * Overi validni e-mail mimo zaznam editovany v aktualnim editoru
+     * Verifies that the email address is valid and not already associated with a user record in the current editor
      *
      * @param array<string, mixed> $data
      */

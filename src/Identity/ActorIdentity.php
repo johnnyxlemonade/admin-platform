@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Identity;
 
 /**
- * Drzi canonical identitu aktera aplikace.
+ * Holds the canonical identity of the application actor
  */
 final readonly class ActorIdentity
 {

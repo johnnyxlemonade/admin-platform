@@ -19,19 +19,19 @@ use Lemonade\Admin\Dashboard\DashboardWidgetContext;
 use Lemonade\Admin\Dashboard\DashboardWidgetDefinition;
 
 /**
- * Umoznuje modulu definovat widgety a nacitat jejich obsah
+ * Enables a module to define widgets and load their content
  */
 interface DashboardWidgetProviderInterface
 {
     /**
-     * Vrati definice widgetu poskytovanych modulem
+     * Returns the definitions of widgets provided by the module
      *
      * @return iterable<DashboardWidgetDefinition>
      */
     public function definitions(): iterable;
 
     /**
-     * Nacte obsah konkretniho dostupneho widgetu
+     * Loads the content of specific available widgets
      */
     public function load(
         DashboardWidgetContext $context,

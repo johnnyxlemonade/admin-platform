@@ -19,7 +19,7 @@ use Lemonade\Admin\Module\AdminNavigationGroup;
 use RuntimeException;
 
 /**
- * Registruje skupiny navigace podle jejich kodu
+ * Registers navigation groups based on their code
  */
 final class AdminNavigationGroupRegistry
 {
@@ -27,7 +27,7 @@ final class AdminNavigationGroupRegistry
     private array $definitions = [];
 
     /**
-     * Pripravuje canonical skupiny navigace administrace
+     * Prepares the canonical navigation groups for the administration
      */
     public function __construct()
     {
@@ -60,7 +60,7 @@ final class AdminNavigationGroupRegistry
     }
 
     /**
-     * Rozhoduje, zda je skupina zaregistrovana
+     * Determines whether the group is registered
      */
     public function has(string $code): bool
     {
@@ -68,7 +68,7 @@ final class AdminNavigationGroupRegistry
     }
 
     /**
-     * Vraci definici zaregistrovane skupiny navigace
+     * Returns the definition of the registered navigation group
      */
     public function definition(string $code): AdminNavigationGroupDefinition
     {

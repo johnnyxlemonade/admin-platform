@@ -20,7 +20,7 @@ use JsonException;
 use Lemonade\Admin\Auth\Oidc\Contract\OidcJwksProviderInterface;
 
 /**
- * Zpracovava overenou identitu uzivatele
+ * Handles the authenticated user identity
  */
 final readonly class OidcIdTokenVerifier
 {
@@ -28,12 +28,12 @@ final readonly class OidcIdTokenVerifier
     private const int MAX_ISSUED_AT_AGE_SECONDS = 86400;
 
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     public function __construct(private readonly OidcJwksProviderInterface $jwks) {}
 
     /**
-     * Overuje podpis a platnost OIDC tokenu
+     * Verifies the signature and validity of the OIDC token
      */
     public function verify(
         string $idToken,
@@ -75,7 +75,7 @@ final readonly class OidcIdTokenVerifier
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu header pro overeni identity
+     * Returns or processes the header value for identity verification
      * @return array<string, mixed>
      */
     private function header(string $token): array
@@ -103,7 +103,7 @@ final readonly class OidcIdTokenVerifier
     }
 
     /**
-     * Overi RS256 podpis a vrati payload bez knihovni validace claims
+     * Verifies the RS256 signature and returns the payload without using external claim validation libraries
      *
      * @return array<string, mixed>|null
      */
@@ -122,7 +122,7 @@ final readonly class OidcIdTokenVerifier
     }
 
     /**
-     * Overi podpis bez zmeny explicitnich Admin validaci casovych claims
+     * Verifies the signature without modifying explicit admin validation time claims
      *
      * @return array<string, mixed>
      */
@@ -142,7 +142,7 @@ final readonly class OidcIdTokenVerifier
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu validateclaims pro overeni identity
+     * Returns or processes the validateClaims value to verify identity
      * @param array<string, mixed> $claims
      */
     private function validateClaims(array $claims, OidcProviderConfiguration $configuration, OidcProviderMetadata $metadata, string $expectedNonce, int $now): void
@@ -176,7 +176,7 @@ final readonly class OidcIdTokenVerifier
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu groups pro overeni identity
+     * Returns or processes the value of the 'groups' field for identity verification
      * @return list<string>
      */
     private function groups(mixed $value): array

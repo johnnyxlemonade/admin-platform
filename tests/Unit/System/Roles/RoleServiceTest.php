@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
 final class RoleServiceTest extends TestCase
 {
     /**
-     * Overuje, ze shodna metadata a permission set roli neotevrou zapis ani audit
+     * Verifies that unchanged role metadata and permissions trigger neither a write nor an audit entry
      */
     public function testIdenticalUpdateDoesNotWriteOrAudit(): void
     {
@@ -53,7 +53,7 @@ final class RoleServiceTest extends TestCase
         $actor = new AuthenticatedUser(7, 'admin@example.test');
         $principals = new class ($actor) implements CurrentPrincipalProviderInterface {
             /**
-             * Nastavuje lokalniho aktora testovane mutace
+             * Sets the local actor for the tested mutation
              */
             public function __construct(private AuthenticatedUser $actor) {}
 
@@ -89,7 +89,7 @@ final class RoleServiceTest extends TestCase
     }
 
     /**
-     * Vytvari vysledek databazoveho dotazu s predanymi radky
+     * Creates the result of a database query with the provided rows
      *
      * @param list<array<string, mixed>> $rows
      */

@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari technicke buckety frameworkoveho rate limiteru pro Admin autentizaci
+ * Creates the technical buckets for the admin authentication rate limiter framework
  */
 final readonly class CreateFrameworkRateLimitTable implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateFrameworkRateLimitTable implements MigrationInterface
     }
 
     /**
-     * Vytvari tabulku HMAC fixed-window bucketu pro frameworkovy limiter
+     * Creates the HMAC fixed-window bucket table for the framework's rate limiter
      */
     public function up(Schema $schema): void
     {

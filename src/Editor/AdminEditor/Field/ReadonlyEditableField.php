@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor\AdminEditor\Field;
 use InvalidArgumentException;
 
 /**
- * Definuje textovy input odemykatelny explicitni uzivatelskou akci
+ * Defines a text input for an explicit user action to unlock
  */
 final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefinition
 {
     /**
-     * Nastavi specifickou konfiguraci odemykatelneho inputu
+     * Sets a specific configuration for the unlockable input
      */
     private function __construct(
         AdminEditorFieldCommon $common,
@@ -38,7 +38,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Vytvori readonly editable field z factory facade
+     * Creates a readonly editable field from a factory facade
      */
     public static function create(string $name, string $label = '', ?string $labelKey = null): self
     {
@@ -55,7 +55,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Vrati zalozni placeholder
+     * Returns the fallback placeholder text
      */
     public function placeholderText(): ?string
     {
@@ -63,7 +63,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Vrati prekladovy klic placeholderu
+     * Returns the placeholder translation key
      */
     public function placeholderKey(): ?string
     {
@@ -71,7 +71,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Vrati autocomplete hodnotu
+     * Returns the autocomplete value
      */
     public function autocompleteValue(): ?string
     {
@@ -79,7 +79,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Vrati zalozni text unlock akce
+     * Returns the backup text for the unlock action
      */
     public function unlockText(): ?string
     {
@@ -87,7 +87,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Vrati prekladovy klic unlock akce
+     * Returns the translation key for the unlock action
      */
     public function unlockKey(): ?string
     {
@@ -95,7 +95,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Vrati skryty marker zmeny
+     * Returns the hidden change marker
      */
     public function markerField(): ?HiddenField
     {
@@ -103,7 +103,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Nastavi placeholder a jeho volitelny prekladovy klic
+     * Sets the placeholder and its optional translation key
      */
     public function placeholder(string $placeholder, ?string $key = null): self
     {
@@ -111,7 +111,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Nastavi explicitni autocomplete hodnotu
+     * Sets the explicit autocomplete value
      */
     public function autocomplete(?string $autocomplete): self
     {
@@ -123,7 +123,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Nastavi text unlock akce a jeho prekladovy klic
+     * Sets the text for the unlock action and its translation key
      */
     public function unlock(string $label, ?string $labelKey = null): self
     {
@@ -131,7 +131,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Nastavi skryty marker aktivace editace
+     * Sets the hidden activation marker for editing
      */
     public function marker(?HiddenField $marker): self
     {
@@ -139,7 +139,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Vytvori field s novymi spolecnymi daty
+     * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {
@@ -147,7 +147,7 @@ final readonly class ReadonlyEditableField extends AdminEditorInputFieldDefiniti
     }
 
     /**
-     * Vytvori field s novym vstupnim stavem
+     * Creates a field with a new input state
      */
     protected function withInputState(AdminEditorInputState $input): static
     {

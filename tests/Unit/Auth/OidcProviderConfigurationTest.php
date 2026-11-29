@@ -19,12 +19,12 @@ use Lemonade\Admin\Auth\Oidc\OidcProviderConfiguration;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje invarianty generic OIDC konfigurace Admin package
+ * Verifies the integrity of the generic OIDC configuration for the Admin package
  */
 final class OidcProviderConfigurationTest extends TestCase
 {
     /**
-     * Overuje ze vypnuty provider nevyzaduje bezpecnostni udaje
+     * Verifies that a disabled provider does not require any security credentials
      */
     public function testDisabledProviderDoesNotRequireCredentials(): void
     {
@@ -35,7 +35,7 @@ final class OidcProviderConfigurationTest extends TestCase
     }
 
     /**
-     * Overuje zachovani explicitnich URI a bezpecnostnich hodnot enabled providera
+     * Verifies that the enabled provider retains its explicit redirect URI and security settings
      */
     public function testEnabledProviderKeepsItsExplicitRedirectUriAndSecuritySettings(): void
     {
@@ -63,7 +63,7 @@ final class OidcProviderConfigurationTest extends TestCase
     }
 
     /**
-     * Odmita enabled provider bez povinneho OpenID scope
+     * Rejects an enabled provider if the required OpenID scope is missing
      */
     public function testEnabledProviderRejectsMissingOpenIdScope(): void
     {
@@ -84,7 +84,7 @@ final class OidcProviderConfigurationTest extends TestCase
     }
 
     /**
-     * Odmita relativni callback URI enabled providera
+     * Rejects relative callback URI for the enabled provider
      */
     public function testEnabledProviderRejectsRelativeRedirectUri(): void
     {
@@ -105,7 +105,7 @@ final class OidcProviderConfigurationTest extends TestCase
     }
 
     /**
-     * Odmita relativni post-logout URI enabled providera
+     * Rejects relative post-logout redirect URI for the enabled provider
      */
     public function testEnabledProviderRejectsRelativePostLogoutRedirectUri(): void
     {

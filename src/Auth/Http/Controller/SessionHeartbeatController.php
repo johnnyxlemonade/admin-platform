@@ -22,12 +22,12 @@ use Nyholm\Psr7\Factory\Psr17Factory;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * Obsluhuje explicitni heartbeat aktivni administracni relace
+ * Handles explicit heartbeat for active administrative sessions
  */
 final readonly class SessionHeartbeatController
 {
     /**
-     * Nastavuje sluzby pro aktualizaci idle aktivity relace
+     * Configures services for updating session idle activity
      */
     public function __construct(
         private AuthenticationService $authentication,
@@ -35,7 +35,7 @@ final readonly class SessionHeartbeatController
     ) {}
 
     /**
-     * Posune idle aktivitu relace overene authentication middlewarem
+     * Updates the idle activity timestamp for a session verified by the authentication middleware
      */
     public function heartbeat(): ResponseInterface
     {

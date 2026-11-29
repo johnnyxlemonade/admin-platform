@@ -20,12 +20,12 @@ use Lemonade\Admin\Presentation\AdminFileAuditPresentationRegistrar;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje lokalizovanou prezentaci auditnich udalosti shared souboru
+ * Verifies the localized audit event presentation for a shared file
  */
 final class AdminFileAuditPresentationRegistrarTest extends TestCase
 {
     /**
-     * Registruje preklady a ikony pro vsechny shared file mutace
+     * Registers translations and icons for all shared file mutations
      */
     public function testItRegistersAllSharedFileAuditEvents(): void
     {

@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Notifications\Actions;
 
 /**
- * Deleguje reset zobrazeni vybranych aktivnich oznameni jejich prijemcum
+ * Delegates the reset of the display for selected active notifications to their recipients
  */
 final class NotificationsBulkResetDisplayAction extends NotificationBulkAction
 {
     /**
-     * Predava vyber lifecycle operaci resetu zobrazeni
+     * Passes the selection for the display reset lifecycle operation
      *
      * @param list<int> $ids
      */
@@ -30,7 +30,7 @@ final class NotificationsBulkResetDisplayAction extends NotificationBulkAction
     }
 
     /**
-     * Urci vysledek hromadneho resetu zobrazeni
+     * Determines the result of the bulk display reset
      */
     protected function messageKey(): string
     {

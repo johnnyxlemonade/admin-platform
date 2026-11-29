@@ -18,7 +18,7 @@ use InvalidArgumentException;
 use Lemonade\Admin\Identity\ActorIdentity;
 
 /**
- * Nese identitu aktora auditni udalosti
+ * Represents the identity of the audit event actor
  */
 final readonly class AuditActor
 {

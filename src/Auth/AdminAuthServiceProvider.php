@@ -34,12 +34,12 @@ use Lemonade\Framework\Localization\TranslationResourceRegistry;
 use Lemonade\Framework\View\ViewResourceRegistry;
 
 /**
- * Registruje sluzby prihlaseni administrace
+ * Registers administrator login services
  */
 final readonly class AdminAuthServiceProvider implements ServiceProviderInterface, DependentServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Urcuje sdilenou Admin infrastrukturu potrebnou pro prihlaseni
+     * Defines the shared Admin infrastructure required for login
      *
      * @return list<class-string>
      */
@@ -49,7 +49,7 @@ final readonly class AdminAuthServiceProvider implements ServiceProviderInterfac
     }
 
     /**
-     * Zaregistruje sluzby, routy a zdroje prihlaseni administrace
+     * Registers the administration login services, routes, and resources
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -65,7 +65,7 @@ final readonly class AdminAuthServiceProvider implements ServiceProviderInterfac
     }
 
     /**
-     * Registruje auth routy, resources a auditni presentation po container freeze
+     * Registers authentication routes, resources, and audit presentation after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

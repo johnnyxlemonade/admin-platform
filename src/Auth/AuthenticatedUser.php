@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Auth;
 
 /**
- * Zpracovava overenou identitu uzivatele
+ * Handles the authenticated user identity
  */
 final readonly class AuthenticatedUser
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     public function __construct(
         private int $id,
@@ -30,7 +30,7 @@ final readonly class AuthenticatedUser
     ) {}
 
     /**
-     * Vraci identifikator overene identity
+     * Returns the identifier of the authenticated user
      */
     public function id(): int
     {
@@ -38,7 +38,7 @@ final readonly class AuthenticatedUser
     }
 
     /**
-     * Vraci e-mail overene identity
+     * Returns the email address of the authenticated user
      */
     public function email(): string
     {
@@ -46,7 +46,7 @@ final readonly class AuthenticatedUser
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu firstname pro overeni identity
+     * Returns or processes the value of firstname for identity verification
      */
     public function firstName(): ?string
     {
@@ -54,7 +54,7 @@ final readonly class AuthenticatedUser
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu lastname pro overeni identity
+     * Returns or processes the value of lastname for user authentication
      */
     public function lastName(): ?string
     {

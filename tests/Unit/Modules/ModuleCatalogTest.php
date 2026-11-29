@@ -90,7 +90,7 @@ final class ModuleCatalogTest extends TestCase
     }
 
     /**
-     * Composer manifest je dostupny primo z canonical package metadata
+     * The Composer manifest is directly accessible from the canonical package metadata
      */
     public function testItLoadsComposerManifestFromInstalledMetadata(): void
     {

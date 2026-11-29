@@ -19,17 +19,17 @@ use Lemonade\Admin\Editor\Contract\EditorAccessPolicyInterface;
 use Lemonade\Admin\Editor\Contract\EditorLockBypassPolicyInterface;
 
 /**
- * Urci uzky self-service pristup a lock bypass pro vlastni profil uzivatele
+ * Defines a narrow self-service access and lock bypass for the user's own profile
  */
 final readonly class UsersEditorAccessPolicy implements EditorAccessPolicyInterface, EditorLockBypassPolicyInterface
 {
     /**
-     * Nastavuje authorization zdroj aktualniho uzivatele
+     * Sets the authorization source for the current user
      */
     public function __construct(private readonly AuthorizationService $authorization) {}
 
     /**
-     * Povoli nacteni vlastniho profilu mimo bezne editorove opravneni
+     * Allows users to load their own profile without the usual editor permission
      */
     public function loadAccessDecision(int $id): ?bool
     {
@@ -37,7 +37,7 @@ final readonly class UsersEditorAccessPolicy implements EditorAccessPolicyInterf
     }
 
     /**
-     * Povoli ulozeni vlastniho profilu mimo bezne editorove opravneni
+     * Allows saving a custom profile outside of the standard editor permissions
      */
     public function saveAccessDecision(int $id): ?bool
     {
@@ -45,7 +45,7 @@ final readonly class UsersEditorAccessPolicy implements EditorAccessPolicyInterf
     }
 
     /**
-     * Vraci explicitni self-service rozhodnuti jen pro aktualniho uzivatele
+     * Returns the explicit self-service decision only for the current user
      */
     public function selfServiceDecision(?int $id): ?bool
     {
@@ -53,7 +53,7 @@ final readonly class UsersEditorAccessPolicy implements EditorAccessPolicyInterf
     }
 
     /**
-     * Povoli obejiti ciziho locku pouze pri editaci vlastniho profilu
+     * Allows bypassing a foreign lock only when editing one's own profile
      */
     public function canBypassForeignLock(int $id): bool
     {
@@ -61,7 +61,7 @@ final readonly class UsersEditorAccessPolicy implements EditorAccessPolicyInterf
     }
 
     /**
-     * Overuje, zda muze uzivatel ulozit vlastni profil mimo standardni editor lock
+     * Checks whether users can save their own profile outside the standard editor lock
      *
      * @param array<string, mixed> $payload
      */

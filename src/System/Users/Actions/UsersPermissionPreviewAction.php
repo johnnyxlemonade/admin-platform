@@ -25,12 +25,12 @@ use Lemonade\Admin\System\Users\Services\UserService;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 
 /**
- * Vytvari presentation nahled efektivnich opravneni pro zvolenou roli uzivatele
+ * Creates a presentation preview of effective permissions for the selected user role
  */
 final readonly class UsersPermissionPreviewAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavuje sluzbu uzivatele a shared presenter permission skupin
+     * Sets the user service and shared presenter permission group
      */
     public function __construct(
         private UserService $users,
@@ -38,7 +38,7 @@ final readonly class UsersPermissionPreviewAction implements ModuleActionHandler
     ) {}
 
     /**
-     * Vraci delegovatelny permission nahled nebo validation response bez mutace
+     * Returns a delegable permission preview or validation response without modifying the data
      *
      * @param array<string, mixed> $payload
      */

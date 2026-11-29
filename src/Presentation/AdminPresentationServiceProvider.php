@@ -41,12 +41,12 @@ use Lemonade\Image\Contract\ImageAssetResolverInterface;
 use Lemonade\Image\ImageVariantRegistry;
 
 /**
- * Registruje sdileny rendering, odpovedi a zdroje administracni prezentace
+ * Registers shared rendering, responses, and administrative presentation resources
  */
 final readonly class AdminPresentationServiceProvider implements ServiceProviderInterface, DependentServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Urcuje sdilenou infrastrukturu potrebnou pro admin presentation
+     * Defines the shared infrastructure required for the admin presentation
      *
      * @return list<class-string>
      */
@@ -56,7 +56,7 @@ final readonly class AdminPresentationServiceProvider implements ServiceProvider
     }
 
     /**
-     * Zapisuje presentation sluzby, controllery, routy a resource roots
+     * Registers presentation services, controllers, routes, and resource roots
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -70,7 +70,7 @@ final readonly class AdminPresentationServiceProvider implements ServiceProvider
     }
 
     /**
-     * Registruje presentation runtime contributions po container freeze
+     * Registers presentation runtime contributions after container freeze
      */
     public function boot(ContainerInterface $container): void
     {

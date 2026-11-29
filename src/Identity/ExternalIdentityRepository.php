@@ -19,17 +19,17 @@ use Lemonade\Framework\Database\Database;
 use RuntimeException;
 
 /**
- * Uklada canonical vazby externich identit na lokalni ucty
+ * Stores canonical mappings of external identities to local accounts
  */
 final readonly class ExternalIdentityRepository
 {
     /**
-     * Vytvari repository nad portalovou databazi
+     * Creates a repository over the portal database
      */
     public function __construct(private readonly Database $database) {}
 
     /**
-     * Hleda identity podle canonical issuer a subject
+     * Finds an identity based on the canonical issuer and subject
      */
     public function find(string $issuer, string $subject): ?ExternalIdentityLink
     {
@@ -43,7 +43,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Vraci externalni identity propojene s uzivatelem
+     * Returns the external identity associated with the user
      *
      * @return list<ExternalIdentityLink>
      */
@@ -56,7 +56,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Overuje, zda ma uzivatel externi credential
+     * Verifies whether the user has external credentials
      */
     public function hasForUser(int $userId): bool
     {
@@ -64,7 +64,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Vytvari canonical vazbu identity
+     * Creates a canonical link for the identity
      */
     public function create(int $userId, string $providerKey, string $issuer, string $subject): void
     {
@@ -79,7 +79,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Spousti atomickou operaci identity
+     * Executes an atomic identity operation
      *
      * @template T
      * @param callable(): T $callback
@@ -91,7 +91,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Vytvari lokalni shadow ucet bez hesla
+     * Creates a local shadow account without a password
      */
     public function createShadowUser(string $username, ?string $firstName, ?string $lastName, ?string $email): int
     {
@@ -108,7 +108,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Hleda lokalni ucet e-mailu vcetne smazanych
+     * Finds the local email account, including deleted ones
      */
     public function findUserByEmail(string $email): ?int
     {
@@ -118,7 +118,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Synchronizuje pouze neprzdne profilove hodnoty
+     * Synchronizes only non-empty profile values
      */
     public function syncProfile(int $userId, ?string $firstName, ?string $lastName, ?string $email): void
     {
@@ -140,7 +140,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Vraci stav linked lokalniho uzivatele
+     * Returns the state of the linked local user
      *
      * @return array{active:int,deleted_at:string|null}|null
      */
@@ -152,7 +152,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Overuje existenci role assignmentu lokalniho uzivatele
+     * Verifies the existence of a role assignment for a local user
      */
     public function hasRoleAssignment(int $userId): bool
     {
@@ -160,7 +160,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Hleda aktivni roli podle stabilniho business kodu
+     * Finds the active role based on a stable business code
      */
     public function activeRoleIdByCode(string $roleCode): ?int
     {
@@ -170,7 +170,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Prirazuje roli lokalnimu uzivateli v provisioning transakci
+     * Assigns a role to a local user within a provisioning transaction
      */
     public function assignRole(int $userId, int $roleId): void
     {
@@ -178,7 +178,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Vytvari typed vazbu z databazoveho radku
+     * Creates a typed link from a database row
      *
      * @param array<string,mixed> $row
      */
@@ -188,7 +188,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Vraci aktualni databazovy cas
+     * Returns the current database timestamp
      */
     private function now(): string
     {
@@ -196,7 +196,7 @@ final readonly class ExternalIdentityRepository
     }
 
     /**
-     * Overuje neprzdne canonical casti identity
+     * Verifies that the canonical identity part is not empty
      */
     private function assertIdentity(string $issuer, string $subject): void
     {

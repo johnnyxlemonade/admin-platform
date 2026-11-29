@@ -38,7 +38,7 @@ use PHPUnit\Framework\TestCase;
 final class AdminRoutingConfigurationTest extends TestCase
 {
     /**
-     * Pouziva vychozi cestu pro routy administrace
+     * Uses the default path for admin routes
      */
     public function testDefaultPathIsUsedForAdminRoutes(): void
     {
@@ -124,7 +124,7 @@ final class AdminRoutingConfigurationTest extends TestCase
     }
 
     /**
-     * Vytvari registry s builtin System moduly pro overeni canonical namespace
+     * Creates built-in system modules for verifying the canonical namespace
      */
     private function modules(): AdminModuleRegistry
     {
@@ -147,7 +147,7 @@ final class AdminRoutingConfigurationTest extends TestCase
     }
 
     /**
-     * Vytvari CMS modul pro overeni ownership-based management rout
+     * Creates a CMS module for verifying ownership-based routing management
      */
     private function cmsNewsDefinition(): AdminModuleDefinitionInterface
     {

@@ -18,7 +18,7 @@ use InvalidArgumentException;
 use Lemonade\Admin\Module\Contract\AdminModuleDefinitionInterface;
 
 /**
- * Uchovava zobrazeni auditnich udalosti a modulu
+ * Stores the audit event presentation and module
  */
 final class AuditEventPresentationRegistry
 {
@@ -29,7 +29,7 @@ final class AuditEventPresentationRegistry
     private array $modulePresentations = [];
 
     /**
-     * Zaregistruje zobrazeni auditni udalosti pod jejim kodem
+     * Registers an audit event presentation under its code
      */
     public function register(AuditEventPresentation $presentation): void
     {
@@ -42,7 +42,7 @@ final class AuditEventPresentationRegistry
     }
 
     /**
-     * Zaregistruje auditni prezentaci identity a udalosti administracniho modulu
+     * Registers an administrative module's audit identity and event presentation
      */
     public function registerModuleDefinition(AdminModuleDefinitionInterface $definition): void
     {
@@ -65,7 +65,7 @@ final class AuditEventPresentationRegistry
     }
 
     /**
-     * Vrati zobrazeni auditni udalosti pokud je zaregistrovane
+     * Returns the audit event presentation if it is registered
      */
     public function presentation(string $eventCode): AuditEventPresentation|null
     {
@@ -73,7 +73,7 @@ final class AuditEventPresentationRegistry
     }
 
     /**
-     * Zaregistruje zobrazeni modulu pod jeho kodem
+     * Registers a module's presentation under its code
      */
     public function registerModule(AuditModulePresentation $presentation): void
     {
@@ -86,7 +86,7 @@ final class AuditEventPresentationRegistry
     }
 
     /**
-     * Vrati zobrazeni modulu pokud je zaregistrovane
+     * Returns the module presentation if it is registered
      */
     public function modulePresentation(string $moduleCode): AuditModulePresentation|null
     {

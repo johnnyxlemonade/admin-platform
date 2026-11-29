@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Notifications\Actions;
 
 /**
- * Deleguje reset zobrazeni management oznameni pro jeho prijemce
+ * Delegates the notification display reset operation to its recipient
  */
 final class NotificationsResetDisplayAction extends NotificationLifecycleAction
 {

@@ -30,7 +30,7 @@ use RuntimeException;
 final class LanguageServiceTest extends TestCase
 {
     /**
-     * Overuje, ze ulozeni nezmeneneho jazyka nevytvari zapis ani auditni transakci
+     * Verifies that saving an unchanged language does not create a new record or audit transaction
      */
     public function testIdenticalUpdateDoesNotWriteOrAudit(): void
     {
@@ -66,7 +66,7 @@ final class LanguageServiceTest extends TestCase
     }
 
     /**
-     * Overuje, ze create odmitne case-insensitive variantu obsazeneho code
+     * Verifies that the create method rejects a time-insensitive variant of an existing language code
      */
     public function testCreateRejectsAnUppercaseVariantOfAnExistingLanguageCode(): void
     {
@@ -100,7 +100,7 @@ final class LanguageServiceTest extends TestCase
     }
 
     /**
-     * Vytvari vysledek databazoveho dotazu s predanymi radky
+     * Creates the result of a database query with the provided rows
      *
      * @param list<array<string, mixed>> $rows
      */
@@ -113,7 +113,7 @@ final class LanguageServiceTest extends TestCase
     }
 
     /**
-     * Vytvari guard pro auditovanou mutaci lokalniho uzivatele
+     * Creates a guard for auditing a local user's mutation
      */
     private function localActorGuard(): LocalActorGuard
     {
@@ -121,12 +121,12 @@ final class LanguageServiceTest extends TestCase
 
         return new LocalActorGuard(new class ($user) implements CurrentPrincipalProviderInterface {
             /**
-             * Nastavuje lokalniho uzivatele pro testovaci mutaci
+             * Sets the local user for the test environment
              */
             public function __construct(private AuthenticatedUser $user) {}
 
             /**
-             * Vraci lokalni principal odpovidajici testovacimu uzivateli
+             * Returns the local principal corresponding to the test user
              */
             public function currentPrincipal(): AdminPrincipalInterface
             {
@@ -134,7 +134,7 @@ final class LanguageServiceTest extends TestCase
             }
 
             /**
-             * Vraci aktualniho lokalniho uzivatele
+             * Returns the currently logged-in local user
              */
             public function currentUser(): AuthenticatedUser
             {

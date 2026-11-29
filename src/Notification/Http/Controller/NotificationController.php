@@ -25,12 +25,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Poskytuje JSON inbox, indikaci neprectenych oznameni a read mutace
+ * Provides a JSON inbox, indicating unread notifications, and read/unread status updates
  */
 final readonly class NotificationController
 {
     /**
-     * Nastavuje sluzbu inboxu, lokalizaci a JSON odpovedi
+     * Configures the inbox service, localization, and JSON responses
      */
     public function __construct(
         private NotificationService $notifications,
@@ -39,7 +39,7 @@ final readonly class NotificationController
     ) {}
 
     /**
-     * Vrati pozadovanou stranku osobniho inboxu
+     * Returns the requested personal inbox page
      */
     public function index(ServerRequestInterface $request): ResponseInterface
     {
@@ -55,7 +55,7 @@ final readonly class NotificationController
     }
 
     /**
-     * Vrati stav indikace neprectenych oznameni aktualniho uzivatele
+     * Returns the status of unread notifications for the current user
      */
     public function indicator(ServerRequestInterface $request): ResponseInterface
     {
@@ -66,7 +66,7 @@ final readonly class NotificationController
     }
 
     /**
-     * Zpracuje oznaceni jednoho nebo vsech viditelnych oznameni jako prectenych
+     * Handles marking one or all visible notifications as read
      */
     public function action(ServerRequestInterface $request): ResponseInterface
     {

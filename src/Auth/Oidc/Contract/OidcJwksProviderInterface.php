@@ -18,12 +18,12 @@ use Firebase\JWT\Key;
 use Lemonade\Admin\Auth\Oidc\OidcProviderMetadata;
 
 /**
- * Urcuje kontrakt pro overeni nebo poskytnuti identity
+ * Defines the contract for authenticating or providing identity
  */
 interface OidcJwksProviderInterface
 {
     /**
-     * Vraci klice JWKS indexovane podle kid
+     * Returns JWKS keys indexed by kid
      *
      * @return array<string, Key>
      */

@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Authorization;
 
 /**
- * Nese vysledek synchronizace opravneni
+ * Represents the result of permission synchronization
  */
 final readonly class PermissionSyncReport
 {

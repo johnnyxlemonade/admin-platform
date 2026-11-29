@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Action;
 use InvalidArgumentException;
 
 /**
- * Uchovava akce dostupne pro jednotlive moduly
+ * Stores the actions available for individual modules
  */
 final class ModuleActionRegistry
 {
@@ -25,7 +25,7 @@ final class ModuleActionRegistry
     private array $actions = [];
 
     /**
-     * Zaregistruje akci modulu pod unikatnim URL bezpecnym klicem
+     * Registers a module action under a unique, secure URL key
      */
     public function register(string $moduleCode, ModuleActionDefinition $definition, string $handlerServiceId): void
     {
@@ -40,7 +40,7 @@ final class ModuleActionRegistry
     }
 
     /**
-     * Zjisti zda modul poskytuje akci se zadanym klicem
+     * Determines whether the module provides an action with the requested key
      */
     public function has(string $moduleCode, string $key): bool
     {
@@ -48,7 +48,7 @@ final class ModuleActionRegistry
     }
 
     /**
-     * Vrati registrovanou definici a service ID obsluhy akce
+     * Returns the registered action definition and the associated service ID
      *
      * @return array{definition:ModuleActionDefinition,handlerServiceId:string}
      */

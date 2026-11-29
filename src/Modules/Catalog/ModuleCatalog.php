@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Modules\Catalog;
 use Lemonade\Framework\Core\Context\ApplicationContext;
 
 /**
- * Sklada seznam modulu dostupnych v aplikaci
+ * Lists the available modules within the application
  */
 final class ModuleCatalog
 {
@@ -27,7 +27,7 @@ final class ModuleCatalog
     private ?array $modules = null;
 
     /**
-     * Nastavuje Composer discovery pro jeden application bootstrap
+     * Configures Composer discovery for a single application bootstrap
      */
     public function __construct(ApplicationContext $context)
     {
@@ -35,7 +35,7 @@ final class ModuleCatalog
     }
 
     /**
-     * Vrati Composerem deklarovane moduly pro jeden application bootstrap
+     * Returns the modules declared by Composer for a single application bootstrap
      *
      * @return list<AvailableModule>
      */
@@ -49,7 +49,7 @@ final class ModuleCatalog
     }
 
     /**
-     * Overi Composer dostupnost modulu podle jeho stabilniho kodu
+     * Verifies the availability of the module based on its stable code
      */
     public function has(string $code): bool
     {

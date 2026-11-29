@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Localization;
 use InvalidArgumentException;
 
 /**
- * Registruje skupiny prekladu vystavene klientovi administrace
+ * Registers translation groups exposed to the administrator client
  */
 final class ClientTranslationGroupRegistry
 {
@@ -25,7 +25,7 @@ final class ClientTranslationGroupRegistry
     private array $groups = ['admin' => true];
 
     /**
-     * Registruje validni skupinu prekladu pro klientsky export
+     * Registers a valid translation group for client export
      */
     public function register(string $group): void
     {
@@ -38,7 +38,7 @@ final class ClientTranslationGroupRegistry
     }
 
     /**
-     * Rozhoduje, zda je skupina prekladu zaregistrovana
+     * Determines whether the translation group is registered
      */
     public function has(string $group): bool
     {
@@ -46,7 +46,7 @@ final class ClientTranslationGroupRegistry
     }
 
     /**
-     * Vraci abecedne serazene registrovane skupiny prekladu
+     * Returns a list of registered translation groups, sorted alphabetically
      *
      * @return list<string>
      */

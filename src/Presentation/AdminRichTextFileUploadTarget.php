@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Presentation;
 use JsonException;
 
 /**
- * Predava autorizovany file upload target ze serveru do rich-text komponenty
+ * Transfers an authorized file upload target from the server to the rich-text component
  */
 final readonly class AdminRichTextFileUploadTarget
 {
     /**
-     * Nastavuje owner target, verejnou URL a existujici chunk endpointy pro rich-text soubory
+     * Sets the target owner, public URL, and existing chunk endpoints for rich text files
      */
     public function __construct(
         private string $moduleCode,
@@ -39,7 +39,7 @@ final readonly class AdminRichTextFileUploadTarget
     ) {}
 
     /**
-     * Serializuje explicitni target do bezpecneho data atributu editoru
+     * Serializes the explicit target into a secure data attribute format for the editor
      *
      * @throws JsonException
      */

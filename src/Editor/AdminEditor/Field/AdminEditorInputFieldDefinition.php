@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Sdili pouze flags a atributy skutecnych formularovych vstupu
+ * Shares only the flags and attributes of actual form input elements
  */
 abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorFieldDefinition
 {
     /**
-     * Nastavi spolecnou a vstupni konfiguraci pole
+     * Sets the common and input configuration for the field
      */
     protected function __construct(AdminEditorFieldCommon $common, private AdminEditorInputState $input)
     {
@@ -28,7 +28,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Rozhodne zda je vstup povinny
+     * Determine whether the input is required
      */
     final public function isRequired(): bool
     {
@@ -36,7 +36,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Rozhodne zda je vstup pouze pro cteni
+     * Determine whether the input is read-only
      */
     final public function isReadonly(): bool
     {
@@ -44,7 +44,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Rozhodne zda je vstup zakazany
+     * Determine whether the input is disabled
      */
     final public function isDisabled(): bool
     {
@@ -52,7 +52,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Vrati vlastni HTML atributy vstupu
+     * Returns the input's own HTML attributes
      *
      * @return array<string, scalar|bool|null>
      */
@@ -62,7 +62,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Nastavi required flag vstupu
+     * Sets the required flag for the input
      */
     final public function required(bool $required = true): static
     {
@@ -70,7 +70,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Nastavi readonly flag vstupu
+     * Sets the read-only flag for the input
      */
     final public function readonly(bool $readonly = true): static
     {
@@ -78,7 +78,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Nastavi disabled flag vstupu
+     * Sets the disabled flag for the input field
      */
     final public function disabled(bool $disabled = true): static
     {
@@ -86,7 +86,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Nahrazuje vlastni HTML atributy vstupu
+     * Replaces the input's own HTML attributes
      *
      * @param array<string, scalar|bool|null> $attributes
      */
@@ -96,7 +96,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Vrati vstupni stav pro konkretni immutable rekonstrukci
+     * Returns the input state for a specific immutable reconstruction
      */
     final protected function input(): AdminEditorInputState
     {
@@ -104,7 +104,7 @@ abstract readonly class AdminEditorInputFieldDefinition extends AdminEditorField
     }
 
     /**
-     * Vytvori stejny konkretni input field s novym vstupnim stavem
+     * Creates the same specific input field with a new input state
      */
     abstract protected function withInputState(AdminEditorInputState $input): static;
 }

@@ -231,7 +231,11 @@ return [
     ],
 
     'confirm' => [
-        'activate' => 'Do you really want to reset two-factor authentication for this user?',
+        'activate' => 'Do you really want to activate this user?',
+        'deactivate' => 'Do you really want to deactivate this user?',
+        'delete' => 'Do you really want to delete this user?',
+        'restore' => 'Do you really want to restore this user?',
+        'mfa_reset' => 'Do you really want to reset two-factor authentication for this user?',
     ],
 
     'notifications' => [

@@ -55,7 +55,7 @@ use Psr\Log\NullLogger;
 use ReflectionMethod;
 
 /**
- * Overuje skutecna schema News, Auction a Rental proti spolecnemu CMS lifecycle
+ * Verifies that the News, Auction, and Rental schemas conform to the common CMS lifecycle
  */
 final class CmsModuleLifecycleTest extends TestCase
 {
@@ -152,7 +152,7 @@ final class CmsModuleLifecycleTest extends TestCase
     }
 
     /**
-     * Poskytuje realne manifesty a domenova data vsech tri modulu
+     * Provides realistic manifests and domain data for all three modules
      *
      * @return iterable<string,array{string,string,string,string,string,string,string,array<string,mixed>}>
      */

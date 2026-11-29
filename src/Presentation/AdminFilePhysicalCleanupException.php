@@ -15,6 +15,6 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Presentation;
 
 /**
- * Oznamuje selhani physical cleanupu az po uspesnem commitu metadata mutace.
+ * Notifies of a physical cleanup failure only after a successful metadata mutation commit
  */
 final class AdminFilePhysicalCleanupException extends \RuntimeException {}

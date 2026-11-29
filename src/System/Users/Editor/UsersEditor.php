@@ -42,12 +42,12 @@ use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 use Lemonade\Framework\Validation\ValidationSchema;
 
 /**
- * Propojuje Users editorovy transport s mutacemi a presentation projekcemi pristupu
+ * Connects the Users editor's transport with mutation and presentation access projections
  */
 final readonly class UsersEditor implements EditorProviderInterface, EditorAccessPolicyInterface, EditorLockBypassPolicyInterface
 {
     /**
-     * Nastavuje Users mutace, schema, authorization a self-service policy editoru
+     * Configures the user mutation, schema, and self-service policy settings for the editor
      */
     public function __construct(
         private UserService $users,
@@ -60,7 +60,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     ) {}
 
     /**
-     * Definuje field permissions, kde manage_roles ridi pouze role assignment field
+     * Defines field permissions, where `manage_roles` controls only role assignment
      */
     public function editorDefinition(): EditorDefinition
     {
@@ -83,7 +83,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Deleguje self-service rozhodnuti pro nacteni editoru
+     * Delegates self-service decisions for loading the editor
      */
     public function loadAccessDecision(int $id): ?bool
     {
@@ -91,7 +91,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Deleguje self-service rozhodnuti pro ulozeni editoru
+     * Delegates self-service decisions for saving the editor
      */
     public function saveAccessDecision(int $id): ?bool
     {
@@ -99,7 +99,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Deleguje pravidlo bypassu ciziho editor locku
+     * Delegates the rule for bypassing foreign editor locks
      */
     public function canBypassForeignLock(int $id): bool
     {
@@ -107,7 +107,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Overuje, zda aktualni uzivatel muze ulozit vlastni profil bez vlastnictvi locku
+     * Verifies whether the current user can save their profile without owning a lock
      *
      * @param array<string, mixed> $payload
      */
@@ -117,7 +117,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Nacita editor data, presentation hints a delegovatelne permission skupiny uzivatele
+     * Loads editor data, presentation hints, and delegable user permission groups
      *
      * @return array<string, mixed>
      */
@@ -163,7 +163,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Poskytuje vychozi data pro zalozeni lokalniho uzivatele
+     * Provides default data for creating a local user
      *
      * @return array<string, mixed>
      */
@@ -185,7 +185,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Pouziva schema pro update existujiciho uzivatele
+     * Uses a schema to update an existing user
      */
     public function updateValidationSchema(int $id): ValidationSchema
     {
@@ -193,7 +193,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Pouziva schema pro create lokalniho uzivatele
+     * Uses the schema for creating a local user
      */
     public function createValidationSchema(): ValidationSchema
     {
@@ -201,7 +201,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Deleguje validated editor input do service a mapuje Users chyby na editor contract
+     * Delegates validated editor input to a service and maps `Users` errors to the editor contract
      *
      * @param array<string, mixed> $data
      */
@@ -229,7 +229,7 @@ final readonly class UsersEditor implements EditorProviderInterface, EditorAcces
     }
 
     /**
-     * Deleguje vytvoreni lokalniho uzivatele do service
+     * Delegates the creation of a local user to the service
      *
      * @param array<string, mixed> $data
      */

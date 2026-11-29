@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
 final class NotificationPublicationServiceTest extends TestCase
 {
     /**
-     * Overuje, ze stejne metadata a canonical audience neprovedou update ani reset zobrazeni
+     * Verifies that both the metadata and the canonical audience do not perform an update or reset of the display when identical data is provided
      */
     public function testIdenticalUpdateDoesNotWriteResetDisplayOrAudit(): void
     {
@@ -74,7 +74,7 @@ final class NotificationPublicationServiceTest extends TestCase
     }
 
     /**
-     * Vytvari vysledek databazoveho dotazu s predanymi radky
+     * Creates the result of a database query with the provided rows
      *
      * @param list<array<string, mixed>> $rows
      */

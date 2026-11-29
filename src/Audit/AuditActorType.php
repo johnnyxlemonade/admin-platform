@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Audit;
 
 /**
- * Urcuje typ aktora auditni udalosti
+ * Specifies the type of the audit event actor
  */
 enum AuditActorType: string
 {

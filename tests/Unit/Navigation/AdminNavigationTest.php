@@ -85,7 +85,7 @@ final class AdminNavigationTest extends TestCase
     }
 
     /**
-     * Skryti navigace nemeni registraci ani dostupnost ostatnich modulu
+     * Hiding the navigation does not affect user registration or the availability of other modules
      */
     public function testHiddenModuleIsOmittedEvenForSuperAdmin(): void
     {
@@ -99,7 +99,7 @@ final class AdminNavigationTest extends TestCase
     }
 
     /**
-     * Aktivni vlastni typy maji samostatnou skupinu a prazdna skupina zmizi
+     * Active custom types have their own group, which disappears when empty
      */
     public function testContentGroupIsSeparateFromCmsAndOmittedWhenEmpty(): void
     {
@@ -115,7 +115,7 @@ final class AdminNavigationTest extends TestCase
     }
 
     /**
-     * Viditelne metadata nikdy neobchazeji navigation permission
+     * Visible metadata never bypasses the navigation permission check
      */
     public function testVisibleModuleStillRequiresItsPermission(): void
     {
@@ -160,7 +160,7 @@ final class AdminNavigationTest extends TestCase
     }
 
     /**
-     * Standardni lifecycle modulu zachovava aktivni polozku podle resolved metadata
+     * The module's standard lifecycle maintains the active item based on resolved metadata
      */
     public function testItMarksTheResolvedModuleInsteadOfMatchingUrlsByPrefix(): void
     {
@@ -190,7 +190,7 @@ final class AdminNavigationTest extends TestCase
     }
 
     /**
-     * Index, create a edit standardnich modulu drzi stejnou polozku pres resolved metadata
+     * Uses the same navigation item for standard index, create and edit pages based on resolved metadata
      */
     public function testItKeepsTheManagementNavigationItemActiveAcrossTheStandardLifecycle(): void
     {

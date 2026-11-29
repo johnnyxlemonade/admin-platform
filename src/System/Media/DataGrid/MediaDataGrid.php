@@ -41,7 +41,7 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Promita databaseovy katalog system_file do DataGridu bez per-row lookupu
+ * Displays the database catalog system_file in the DataGrid without performing a per-row lookup
  */
 final readonly class MediaDataGrid implements DataGridProviderInterface
 {
@@ -60,7 +60,7 @@ final readonly class MediaDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Deklaruje type views, module filtr, katalogove sloupce a dostupne row actions
+     * Declares the type of views, the filter module, the column headers for the catalog, and the available row actions
      */
     public function dataGridDefinition(): DataGridDefinition
     {
@@ -112,7 +112,7 @@ final readonly class MediaDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada radky z jedine paginovane databaseove projekce
+     * Creates rows from a single paginated database projection
      */
     public function execute(DataGridQuery $query): DataGridResult
     {
@@ -130,7 +130,7 @@ final readonly class MediaDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Vytvari stabilni module filter options z runtime katalogu a existujicich zaznamu
+     * Creates a stable module of filter options from the runtime catalog and existing records
      *
      * @return list<SelectOptionDefinition>
      */
@@ -153,7 +153,7 @@ final readonly class MediaDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Promita jeden prednacteny katalogovy radek bez dalsi persistence operace
+     * Projects a preloaded catalog row without another persistence operation
      *
      * @param array<string,mixed> $file
      */
@@ -200,7 +200,7 @@ final readonly class MediaDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada download pro kazdeho ctenare a modalni upravu pouze pro Media editora
+     * Creates a download for each reader and a modal edit view only for the Media editor
      *
      * @return list<DataGridRowActionDefinition>
      */

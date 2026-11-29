@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Auth;
 
 /**
- * Zpracovava overenou identitu uzivatele
+ * Handles the authenticated user identity
  */
 final readonly class AuthenticationAttempt
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     private function __construct(
         private ?AuthenticatedUser $user,
@@ -28,7 +28,7 @@ final readonly class AuthenticationAttempt
     ) {}
 
     /**
-     * Vraci nebo zpracovava hodnotu successful pro overeni identity
+     * Returns or processes the `successful` value for authentication verification
      */
     public static function successful(AuthenticatedUser $user): self
     {
@@ -36,7 +36,7 @@ final readonly class AuthenticationAttempt
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu invalid pro overeni identity
+     * Returns or processes the "invalid" value for authentication verification
      */
     public static function invalid(): self
     {
@@ -44,7 +44,7 @@ final readonly class AuthenticationAttempt
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu inactive pro overeni identity
+     * Returns or processes the inactive value for authentication verification
      */
     public static function inactive(): self
     {
@@ -52,7 +52,7 @@ final readonly class AuthenticationAttempt
     }
 
     /**
-     * Vraci overeneho uzivatele
+     * Returns the authenticated user
      */
     public function user(): ?AuthenticatedUser
     {
@@ -60,7 +60,7 @@ final readonly class AuthenticationAttempt
     }
 
     /**
-     * Rozhoduje stav isinactive
+     * Determines the inactive status
      */
     public function isInactive(): bool
     {

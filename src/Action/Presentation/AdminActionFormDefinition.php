@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Action\Presentation;
 use InvalidArgumentException;
 
 /**
- * Popisuje transport formularove Admin action
+ * Describes the transport form for the Admin action
  */
 final readonly class AdminActionFormDefinition
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      */
     public function __construct(
         private string $id,
@@ -42,7 +42,7 @@ final readonly class AdminActionFormDefinition
     }
 
     /**
-     * Zpracovava hodnotu id v konfiguraci editoru
+     * Processes the value of 'id' in the editor configuration
      */
     public function id(): string
     {
@@ -50,7 +50,7 @@ final readonly class AdminActionFormDefinition
     }
 
     /**
-     * Zpracovava hodnotu action v konfiguraci editoru
+     * Processes the value of the action in the editor configuration
      */
     public function action(): string
     {
@@ -58,7 +58,7 @@ final readonly class AdminActionFormDefinition
     }
 
     /**
-     * Zpracovava hodnotu method v konfiguraci editoru
+     * Processes the value of the method in the editor configuration
      */
     public function method(): string
     {
@@ -66,7 +66,7 @@ final readonly class AdminActionFormDefinition
     }
 
     /**
-     * Zpracovava hodnotu actionurl v konfiguraci editoru
+     * Processes the actionUrl value in the editor configuration
      */
     public function actionUrl(): ?string
     {
@@ -74,7 +74,7 @@ final readonly class AdminActionFormDefinition
     }
 
     /**
-     * Zpracovava hodnotu actionkey v konfiguraci editoru
+     * Processes the actionKey value in the editor configuration
      */
     public function actionKey(): ?string
     {
@@ -82,7 +82,7 @@ final readonly class AdminActionFormDefinition
     }
 
     /**
-     * Zpracovava hodnotu csrf v konfiguraci editoru
+     * Handles the CSRF value in the editor configuration
      */
     public function csrf(): bool
     {
@@ -90,7 +90,7 @@ final readonly class AdminActionFormDefinition
     }
 
     /**
-     * Zpracovava hodnotu novalidate v konfiguraci editoru
+     * Processes the "novalidate" value in the editor configuration
      */
     public function novalidate(): bool
     {
@@ -98,7 +98,7 @@ final readonly class AdminActionFormDefinition
     }
 
     /**
-     * Zpracovava hodnotu navigatetoeditaftercreate v konfiguraci editoru
+     * Handles the value of `navigateToEditAfterCreate` in the editor configuration
      */
     public function navigateToEditAfterCreate(): bool
     {

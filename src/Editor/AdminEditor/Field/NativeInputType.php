@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Vyjmenovava podporovane typy nativniho textoveho inputu
+ * Lists the supported types of native text input
  */
 enum NativeInputType: string
 {

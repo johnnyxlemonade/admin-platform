@@ -22,7 +22,7 @@ use Lemonade\Framework\Database\Migration\MigrationStateRepository;
 use Lemonade\Framework\Database\Model;
 
 /**
- * Uklada pouze explicitni hodnoty, ktere prekryvaji package translation source
+ * Stores locale-specific translation overrides and their revision numbers
  */
 final class TranslationOverrideModel extends Model
 {
@@ -38,13 +38,21 @@ final class TranslationOverrideModel extends Model
     private ?bool $schemaReady = null;
 
     /**
-     * Sdili stav canonical migrace mezi runtime ctenim a client revision
+     * @var \Closure(): list<string>
+     */
+    private readonly \Closure $appliedMigrations;
+
+    /**
+     * Accepts a deferred migration lookup so the installer can render before the database is configured
+     *
+     * @param MigrationStateRepository|(\Closure(): list<string>) $migrations
      */
     public function __construct(
         DatabaseDriverInterface $database,
-        private readonly MigrationStateRepository $migrations,
+        MigrationStateRepository|\Closure $migrations,
     ) {
         parent::__construct($database);
+        $this->appliedMigrations = $migrations instanceof MigrationStateRepository ? $migrations->applied(...) : $migrations;
     }
 
     /**
@@ -56,7 +64,9 @@ final class TranslationOverrideModel extends Model
             return [];
         }
 
-        /** @var list<array{translation_group:string}> $rows */
+        /**
+         * @var list<array{translation_group:string}> $rows
+         */
         $rows = $this->query()
             ->select('translation_group')
             ->where('locale', $locale)
@@ -75,7 +85,9 @@ final class TranslationOverrideModel extends Model
             return [];
         }
 
-        /** @var list<array{translation_key:string,value:string}> $rows */
+        /**
+         * @var list<array{translation_key:string,value:string}> $rows
+         */
         $rows = $this->query()
             ->select(['translation_key', 'value'])
             ->where('locale', $locale)
@@ -91,7 +103,7 @@ final class TranslationOverrideModel extends Model
     }
 
     /**
-     * Vraci existujici explicitni hodnotu nebo null bez ohledu na jeji delku
+     * Returns the stored override, including an empty string, or null when unavailable
      */
     public function value(string $locale, string $group, string $key): ?string
     {
@@ -99,7 +111,9 @@ final class TranslationOverrideModel extends Model
             return null;
         }
 
-        /** @var array{value:string}|null $override */
+        /**
+         * @var array{value:string}|null $override
+         */
         $override = $this->query()
             ->select('value')
             ->where('locale', $locale)
@@ -111,13 +125,15 @@ final class TranslationOverrideModel extends Model
     }
 
     /**
-     * Vytvori nebo aktualizuje explicitni hodnotu pod canonical identitou
+     * Stores an override for a locale, translation group and key
      */
     public function saveValue(string $locale, string $group, string $key, string $value): bool
     {
         $this->requireSchema();
 
-        /** @var array{id:int}|null $existing */
+        /**
+         * @var array{id:int}|null $existing
+         */
         $existing = $this->query()
             ->select('id')
             ->where('locale', $locale)
@@ -137,7 +153,7 @@ final class TranslationOverrideModel extends Model
     }
 
     /**
-     * Odstrani explicitni hodnotu, aby se znovu uplatnil package source
+     * Deletes the override so the translator can use the package resource again
      */
     public function remove(string $locale, string $group, string $key): bool
     {
@@ -151,7 +167,7 @@ final class TranslationOverrideModel extends Model
     }
 
     /**
-     * Vraci nulu pro dosud nezmenenou kombinaci locale a group
+     * Returns zero when the locale and group have no recorded revision
      */
     public function revision(string $locale, string $group): int
     {
@@ -173,7 +189,7 @@ final class TranslationOverrideModel extends Model
     }
 
     /**
-     * Zvysuje revizi v ramci mutacni transakce po uspesne zmene override
+     * Advances the revision in the transaction that changed the override
      */
     public function incrementRevision(string $locale, string $group): void
     {
@@ -201,7 +217,7 @@ final class TranslationOverrideModel extends Model
     }
 
     /**
-     * Overuje jednou canonical migration ledger pred prvnim pristupem k novym tabulkam
+     * Checks the migration ledger on first use and treats a database error as an unavailable override schema
      */
     private function schemaReady(): bool
     {
@@ -212,7 +228,7 @@ final class TranslationOverrideModel extends Model
         try {
             return $this->schemaReady = in_array(
                 CreateCoreTranslationOverrides::identifier(),
-                $this->migrations->applied(),
+                ($this->appliedMigrations)(),
                 true,
             );
         } catch (DatabaseException) {
@@ -221,7 +237,7 @@ final class TranslationOverrideModel extends Model
     }
 
     /**
-     * Zapis vyzaduje aplikovanou schema migraci
+     * Rejects writes until the translation override migration has been applied
      */
     private function requireSchema(): void
     {

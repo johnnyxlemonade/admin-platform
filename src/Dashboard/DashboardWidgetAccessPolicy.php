@@ -17,19 +17,19 @@ namespace Lemonade\Admin\Dashboard;
 use Lemonade\Admin\Authorization\AuthorizationService;
 
 /**
- * Ridi pristup k dashboardovemu widgetu
+ * Controls access to dashboard widgets
  */
 final readonly class DashboardWidgetAccessPolicy
 {
     /**
-     * Nastavi autorizaci dashboardovych widgetu
+     * Configures access policies for dashboard widgets
      */
     public function __construct(
         private AuthorizationService $authorization,
     ) {}
 
     /**
-     * Urci zda muze uzivatel zobrazit registrovany widget
+     * Determines whether a user can view a registered widget
      */
     public function canView(DashboardWidgetDefinition $definition): bool
     {

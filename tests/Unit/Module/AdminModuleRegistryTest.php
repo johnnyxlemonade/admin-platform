@@ -81,7 +81,7 @@ final class AdminModuleRegistryTest extends TestCase
     }
 
     /**
-     * Management route family vychazi jen z enumove navigation group
+     * Derives the management route family from the navigation group enum
      */
     public function testItResolvesManagementRouteNamesFromMetadataNavigationGroup(): void
     {

@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Auth;
 use Lemonade\Admin\Identity\ActorIdentity;
 
 /**
- * Zpracovava overenou identitu uzivatele
+ * Handles the authenticated user identity
  */
 final readonly class LocalAdminPrincipal implements AdminPrincipalInterface
 {
     /**
-     * Nastavuje data potrebna pro overeni identity
+     * Sets the data required for user authentication
      */
     public function __construct(private AuthenticatedUser $user) {}
 
     /**
-     * Vraci overeneho uzivatele
+     * Returns the authenticated user
      */
     public function user(): AuthenticatedUser
     {
@@ -35,7 +35,7 @@ final readonly class LocalAdminPrincipal implements AdminPrincipalInterface
     }
 
     /**
-     * Vraci nebo zpracovava hodnotu actoridentity pro overeni identity
+     * Returns or processes the actor identity value for identity verification
      */
     public function actorIdentity(): ActorIdentity
     {

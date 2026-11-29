@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Authorization;
 
 /**
- * Popisuje jedno opravneni a jeho zavislosti
+ * Describes a permission and its dependencies
  */
 final readonly class PermissionDefinition
 {

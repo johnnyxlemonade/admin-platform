@@ -23,17 +23,17 @@ use Lemonade\Admin\Notification\NotificationLifecycleService;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
 
 /**
- * Adaptuje jednotlive management action na canonical notification lifecycle
+ * Adapts individual management actions to the canonical notification lifecycle
  */
 abstract class NotificationLifecycleAction implements ModuleActionHandlerInterface
 {
     /**
-     * Nastavuje canonical lifecycle service
+     * Sets the canonical lifecycle service
      */
     public function __construct(private readonly NotificationLifecycleService $notifications) {}
 
     /**
-     * Deleguje lifecycle mutaci a mapuje jeji odmitnuti na action vysledek
+     * Delegates lifecycle mutations and maps their rejections to an action result
      *
      * @param array<string, mixed> $payload
      */
@@ -71,17 +71,17 @@ abstract class NotificationLifecycleAction implements ModuleActionHandlerInterfa
     }
 
     /**
-     * Provadi lifecycle operaci definovanou konkretnim potomkem
+     * Performs the lifecycle operation defined by a specific subclass
      */
     abstract protected function mutate(int $id): void;
 
     /**
-     * Urci lokalizovany vysledek konkretni lifecycle action
+     * Determines the localized result of a specific lifecycle action
      */
     abstract protected function messageKey(): string;
 
     /**
-     * Zpristupnuje canonical lifecycle service potomkum
+     * Exposes the canonical lifecycle service to descendants
      */
     protected function lifecycle(): NotificationLifecycleService
     {

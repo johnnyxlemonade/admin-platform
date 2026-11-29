@@ -17,17 +17,17 @@ namespace Lemonade\Admin\Editor\AdminEditor\Layout;
 use Lemonade\Admin\Editor\AdminEditor\Field\Field;
 
 /**
- * Sklada spolecnou SEO zalozku obsahovych editoru
+ * Creates a common SEO section for the content editor
  */
 final class SeoSection
 {
     /**
-     * Brani vytvareni instanci stateless presentation helperu
+     * Prevents the creation of a stateless presentation helper instance
      */
     private function __construct() {}
 
     /**
-     * Vytvori SEO pole se samostatnou akci zmeny canonical URL
+     * Creates an SEO field with a separate action for changing the canonical URL
      */
     public static function tab(string $pathPrefix, bool $autoGenerateUrl): AdminEditorTab
     {

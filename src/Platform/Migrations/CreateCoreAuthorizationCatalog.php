@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari katalog roli a opravneni administrace
+ * Creates the administration role and permission catalog
  */
 final readonly class CreateCoreAuthorizationCatalog implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateCoreAuthorizationCatalog implements MigrationInterfac
     }
 
     /**
-     * Vytvari katalog roli a opravneni
+     * Creates the role and permission catalog
      */
     public function up(Schema $schema): void
     {

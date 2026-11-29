@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Select;
 use InvalidArgumentException;
 
 /**
- * Popisuje hodnotu a popisek jedne volby vyberu
+ * Describes the value and label of a selection option
  */
 final readonly class SelectOptionDefinition
 {
     /**
-     * Nastavuje neprazdnou hodnotu a popisek volby
+     * Sets a non-empty value and label for the option
      */
     public function __construct(private string $value, private string $label)
     {
@@ -36,7 +36,7 @@ final readonly class SelectOptionDefinition
     }
 
     /**
-     * Vraci hodnotu odesilanou pro zvolenou volbu
+     * Returns the value sent for the selected option
      */
     public function value(): string
     {
@@ -44,7 +44,7 @@ final readonly class SelectOptionDefinition
     }
 
     /**
-     * Vraci popisek zobrazeny uzivateli ve vyberu
+     * Returns the label displayed to the user in the selection
      */
     public function label(): string
     {
@@ -52,7 +52,7 @@ final readonly class SelectOptionDefinition
     }
 
     /**
-     * Prevadi volbu do datoveho tvaru pro klienta
+     * Converts the selection into a data format suitable for the client
      *
      * @return array{value:string,label:string}
      */

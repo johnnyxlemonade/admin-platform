@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Module\Contract;
 use Lemonade\Admin\Presentation\AdminFileCapabilities;
 
 /**
- * Deklaruje standardni file capability vlastnene administracnim modulem
+ * Declares the standard file capability owned by the administrative module
  */
 interface AdminModuleFileCapabilitiesInterface
 {
     /**
-     * Vraci deklarovane file capability modulu
+     * Returns the declared file capabilities for the module
      */
     public function fileCapabilities(): AdminFileCapabilities;
 }

@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari tabulky pro oznameni a prijemce
+ * Creates tables for notifications and recipients
  */
 final readonly class CreateNotifications implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateNotifications implements MigrationInterface
     }
 
     /**
-     * Vytvari tabulky oznameni, cilovych skupin a prijemcu
+     * Creates the notification, target group, and recipient tables
      */
     public function up(Schema $schema): void
     {

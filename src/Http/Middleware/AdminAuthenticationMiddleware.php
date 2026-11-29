@@ -29,14 +29,14 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * Kontroluje HTTP pozadavek pred zpracovanim administrace
+ * Verifies the HTTP request before processing within the administration context
  */
 final readonly class AdminAuthenticationMiddleware implements MiddlewareInterface
 {
     private const string INTENDED_PATH = 'admin.auth.intended_path';
 
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private CurrentPrincipalProviderInterface $currentPrincipal,
@@ -47,7 +47,7 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     ) {}
 
     /**
-     * Zpracovava krok process v HTTP toku administrace
+     * Handles the `process` step in the HTTP administration flow
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -74,7 +74,7 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     }
 
     /**
-     * Rozpoznava pozadavek, ktery vyzaduje JSON auth kontrakt
+     * Recognizes a request that requires a JSON authentication contract
      */
     public static function isApiRequest(ServerRequestInterface $request, AdminRoutingConfiguration $routing): bool
     {
@@ -82,7 +82,7 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     }
 
     /**
-     * Rozpoznava canonical API nebo AJAX cestu administrace
+     * Recognizes the canonical administration API or AJAX path
      */
     private static function isApiPath(string $path, AdminRoutingConfiguration $routing): bool
     {
@@ -94,7 +94,7 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     }
 
     /**
-     * Rozpoznava JSON transport mimo canonical API cestu
+     * Recognizes JSON transport outside of the canonical API path
      */
     private static function isJsonRequest(ServerRequestInterface $request): bool
     {
@@ -103,7 +103,7 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     }
 
     /**
-     * Vraci bezpecnou cestu puvodniho Admin document requestu
+     * Returns the secure path of the original Admin document request
      */
     private function requestedPath(ServerRequestInterface $request): string
     {
@@ -114,7 +114,7 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     }
 
     /**
-     * Zpracovava krok storeintendedpath v HTTP toku administrace
+     * Handles the `storeIntendedPath` step in the administration HTTP flow
      */
     private function storeIntendedPath(ServerRequestInterface $request): void
     {
@@ -125,7 +125,7 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     }
 
     /**
-     * Zpracovava krok pullintendedpath v HTTP toku administrace
+     * Handles the `pullIntendedPath` step in the administration HTTP flow
      */
     public static function pullIntendedPath(SessionInterface $session, AdminRoutingConfiguration $routing): string
     {
@@ -136,7 +136,7 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     }
 
     /**
-     * Vytvari sdilenou JSON odpoved pro neautentizovany Admin API pozadavek
+     * Creates a shared JSON response for an unauthenticated Admin API request
      */
     public static function unauthenticatedApiResponse(Psr17Factory $responses): ResponseInterface
     {
@@ -151,7 +151,7 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     }
 
     /**
-     * Vytvari JSON odpoved pro serverem uzamcenou administracni relaci
+     * Creates a JSON response for a server-locked administrative session
      */
     public static function lockedApiResponse(Psr17Factory $responses): ResponseInterface
     {

@@ -33,12 +33,12 @@ use Lemonade\Framework\View\ViewHelpers;
 use LogicException;
 
 /**
- * Vykresluje konkretni typovana pole AdminEditoru do stabilniho HTML kontraktu
+ * Renders typed AdminEditor fields using the stable HTML contract
  */
 final readonly class AdminEditorFieldRenderer
 {
     /**
-     * Nastavi volitelne lokalizacni a upload zavislosti
+     * Configures optional localization and upload dependencies
      */
     public function __construct(
         private ?ViewHelpers $helpers = null,
@@ -46,7 +46,7 @@ final readonly class AdminEditorFieldRenderer
     ) {}
 
     /**
-     * Vykresli pole podle jeho konkretniho typu a runtime kontextu
+     * Renders the field based on its specific type and runtime context
      */
     public function render(
         AdminEditorFieldDefinition $field,
@@ -100,7 +100,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Dispatchuje rendering explicitne podle konkretni field family
+     * Renders the control based on the specific field family
      *
      * @param list<string> $describedBy
      * @param list<string> $errors
@@ -131,7 +131,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli boolean field jako checkbox nebo switch
+     * Renders a boolean field as a checkbox or switch
      *
      * @param list<string> $describedBy
      * @param list<string> $errors
@@ -148,7 +148,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli textarea vcetne rich-text upload atributu
+     * Renders a textarea, including rich-text upload attributes
      *
      * @param list<string> $describedBy
      * @param list<string> $errors
@@ -171,7 +171,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli single nebo multiple select
+     * Renders a single or multiple select control
      *
      * @param list<string> $describedBy
      * @param list<string> $errors
@@ -198,7 +198,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli select a jeho samostatnou action
+     * Renders the select control and its associated action
      *
      * @param list<string> $describedBy
      * @param list<string> $errors
@@ -237,7 +237,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli nativni textovy input
+     * Renders a native text input control
      *
      * @param list<string> $describedBy
      * @param list<string> $errors
@@ -257,7 +257,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli odemykatelny readonly input a jeho marker
+     * Renders a readonly input field and its associated marker
      *
      * @param list<string> $describedBy
      * @param list<string> $errors
@@ -282,7 +282,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli URL segment a jeho samostatnou action
+     * Renders the URL segment and its associated action
      *
      * @param list<string> $describedBy
      * @param list<string> $errors
@@ -331,7 +331,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli readonly textovy vystup
+     * Renders a read-only text output
      */
     private function readonlyDisplayControl(ReadonlyDisplayField $field, mixed $value, string $inputId): string
     {
@@ -345,7 +345,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli status vystup
+     * Displays the status output
      *
      * @param list<string> $describedBy
      */
@@ -361,7 +361,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli skryty transportni field
+     * Renders the hidden transport field
      */
     private function hidden(HiddenField $field, AdminEditorRenderContext $context, string $editorId): string
     {
@@ -369,7 +369,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Sestavi atributy sdilene formularovymi vstupy
+     * Constructs attributes for shared form inputs
      *
      * @param list<string> $describedBy
      * @param list<string> $errors
@@ -403,7 +403,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Pripoji prezentacni tridy bez nahrazeni standardniho Bootstrap controlu
+     * Attaches presentation classes without replacing the standard Bootstrap control
      */
     private function customClass(AdminEditorInputFieldDefinition $field): string
     {
@@ -412,7 +412,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Rozhodne zda readonly field pouziva disabled HTML control
+     * Determine whether the readonly field uses a disabled HTML control
      */
     private function readonlyAsDisabled(AdminEditorInputFieldDefinition $field): bool
     {
@@ -420,7 +420,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli hidden hodnotu zachovavajici readonly disabled control
+     * Renders the hidden value of the disabled read-only control
      */
     private function preservedValue(BooleanField|SelectField $field, mixed $value): string
     {
@@ -432,7 +432,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vybere runtime hodnotu podle canonical precedence
+     * Selects the runtime value based on canonical precedence
      */
     private function value(AdminEditorFieldDefinition $field, AdminEditorRenderContext $context): mixed
     {
@@ -447,7 +447,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Sestavi rich-text image upload target z runtime kontextu
+     * Constructs a rich-text image upload target from the runtime context
      */
     private function richTextImageUploadAttribute(TextareaField $field, AdminEditorRenderContext $context): string
     {
@@ -464,7 +464,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Sestavi rich-text file upload target z runtime kontextu
+     * Constructs a rich-text file upload target from the runtime context
      */
     private function richTextFileUploadAttribute(TextareaField $field, AdminEditorRenderContext $context): string
     {
@@ -481,7 +481,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Normalizuje multiple hodnotu na seznam stringu
+     * Normalizes multiple values into a string array
      *
      * @return list<string>
      */
@@ -495,7 +495,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vrati text nebo jeho lokalizovanou variantu
+     * Returns the text or its localized variant
      */
     private function text(?string $value, ?string $key): ?string
     {
@@ -507,7 +507,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vrati lokalizovanou nebo runtime display hodnotu
+     * Returns the localized or runtime display value
      */
     private function displayValue(?string $key, mixed $value): string
     {
@@ -519,7 +519,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli placeholder podporovaneho textoveho controlu
+     * Renders the placeholder for the supported text control
      */
     private function placeholder(TextInputField|TextareaField|ReadonlyEditableField $field): string
     {
@@ -529,7 +529,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli prekladovy data atribut
+     * Renders the translation attribute data
      */
     private function translationAttribute(?string $key, string $attribute = 'data-lemonade-i18n'): string
     {
@@ -537,7 +537,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Vykresli povolene HTML atributy
+     * Renders the permitted HTML attributes
      *
      * @param array<string, scalar|bool|null> $attributes
      */
@@ -555,7 +555,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Normalizuje hodnotu pro HTML id
+     * Normalizes the value for an HTML ID
      */
     private function id(string $value): string
     {
@@ -563,7 +563,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Prevede scalarni nebo Stringable hodnotu na string
+     * Converts a scalar or Stringable value to a string
      */
     private function stringValue(mixed $value): string
     {
@@ -571,7 +571,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Prevede canonical databazovy datetime na native HTML hodnotu
+     * Converts the canonical database datetime to a native HTML value
      */
     private function datetimeLocalValue(mixed $value): string
     {
@@ -584,7 +584,7 @@ final readonly class AdminEditorFieldRenderer
     }
 
     /**
-     * Escapuje text pro bezpecne vlozeni do HTML
+     * Escapes text for safe insertion into HTML
      */
     private function escape(string $value): string
     {

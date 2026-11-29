@@ -17,6 +17,6 @@ namespace Lemonade\Admin\System\Users\Exceptions;
 use RuntimeException;
 
 /**
- * Oznamuje optimistic-lock konflikt pri ulozeni uzivatelskeho editoru
+ * Indicates an optimistic lock conflict when saving a user editor
  */
 final class UserRecordConflictException extends RuntimeException {}

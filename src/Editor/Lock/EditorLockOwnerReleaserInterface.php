@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\Lock;
 
 /**
- * Uvolnuje vsechny editacni zamky vlastnene lokalnim uzivatelem
+ * Releases all editing locks owned by the local user
  */
 interface EditorLockOwnerReleaserInterface
 {
     /**
-     * Uvolnuje zamky vlastnene zadanym lokalnim uzivatelem
+     * Releases locks owned by the specified local user
      */
     public function releaseOwnedByUser(int $userId): void;
 }

@@ -15,17 +15,17 @@ declare(strict_types=1);
 namespace Lemonade\Admin\DataGrid\Cell;
 
 /**
- * Zobrazuje kodovou hodnotu bunky
+ * Displays the cell's code value
  */
 final readonly class CodeCell implements DataGridCell
 {
     /**
-     * Vytvori kodovou hodnotu bunky
+     * Creates the cell code value
      */
     public function __construct(private string $value) {}
 
     /**
-     * Vrati kodovou hodnotu bunky
+     * Returns the cell's code value
      */
     public function value(): string
     {

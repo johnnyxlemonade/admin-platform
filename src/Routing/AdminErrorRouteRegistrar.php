@@ -20,12 +20,12 @@ use Lemonade\Framework\Routing\ControllerAction;
 use Lemonade\Framework\Routing\Router;
 
 /**
- * Zachytava neznamou administracni cestu pred verejnym CMS fallbackem
+ * Captures an unknown administrative route before the public CMS fallback
  */
 final readonly class AdminErrorRouteRegistrar implements AdminRouteRegistrarInterface
 {
     /**
-     * Vrati stabilni identifikator registrace rout
+     * Returns a stable registration identifier
      */
     public function id(): string
     {
@@ -33,7 +33,7 @@ final readonly class AdminErrorRouteRegistrar implements AdminRouteRegistrarInte
     }
 
     /**
-     * Vrati prioritu pred verejnym fallbackem
+     * Returns the priority over the public fallback
      */
     public function priority(): int
     {
@@ -41,7 +41,7 @@ final readonly class AdminErrorRouteRegistrar implements AdminRouteRegistrarInte
     }
 
     /**
-     * Zaregistruje chraneny fallback pro nezname admin cesty
+     * Registers a protected fallback route for unknown admin paths
      */
     public function registerRoutes(Router $router): void
     {

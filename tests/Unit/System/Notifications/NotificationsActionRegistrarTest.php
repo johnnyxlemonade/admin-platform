@@ -80,7 +80,7 @@ final class NotificationsActionRegistrarTest extends TestCase
     }
 
     /**
-     * Vrati verejne dohledatelne akce registrovane pro modul notifikaci
+     * Returns publicly accessible actions registered for the notification module
      *
      * @return list<array{definition:\Lemonade\Admin\Action\ModuleActionDefinition,handlerServiceId:string}>
      */

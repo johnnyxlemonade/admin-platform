@@ -50,7 +50,7 @@ use Lemonade\Framework\Database\Migration\MigrationRegistry;
 use LogicException;
 
 /**
- * Sklada internu infrastrukturu budouciho Admin package
+ * Defines the internal infrastructure for the future Admin package
  */
 final class AdminPackageServiceProvider implements ServiceProviderInterface, BootableServiceProviderInterface
 {
@@ -60,7 +60,7 @@ final class AdminPackageServiceProvider implements ServiceProviderInterface, Boo
     private ?ModuleBootstrapServiceProvider $moduleBootstrap = null;
 
     /**
-     * Registruje Admin capability, jejich Core podpory a manifestove moduly ve stabilnim poradi
+     * Registers the Admin capability, its core support, and manifest modules in a stable order
      */
     public function register(ContainerBuilderInterface $container): void
     {
@@ -87,7 +87,7 @@ final class AdminPackageServiceProvider implements ServiceProviderInterface, Boo
     }
 
     /**
-     * Dokonci runtime contributions manifestovych modulu po framework container freeze
+     * Completes the runtime contributions of the manifest module after the framework container has been frozen
      */
     public function boot(ContainerInterface $container): void
     {
@@ -103,7 +103,7 @@ final class AdminPackageServiceProvider implements ServiceProviderInterface, Boo
     }
 
     /**
-     * Registruje stabilni schema Admin platformy
+     * Registers the stable Admin platform schema
      */
     private function registerPlatformMigrations(MigrationRegistry $migrations): void
     {
@@ -121,7 +121,7 @@ final class AdminPackageServiceProvider implements ServiceProviderInterface, Boo
     }
 
     /**
-     * Registruje interne skladany provider a uchova jeho boot lifecycle ve stabilnim poradi.
+     * Registers the internally nested provider and maintains its boot lifecycle in a stable order
      */
     private function registerProvider(ServiceProviderInterface $provider, ContainerBuilderInterface $container): void
     {

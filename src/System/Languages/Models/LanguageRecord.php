@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\System\Languages\Models;
 
 /**
- * Nese nemenny detail systemoveho jazyka pro editor a service
+ * Represents the immutable detail of the system language for the editor and service
  */
 final readonly class LanguageRecord
 {
@@ -29,7 +29,7 @@ final readonly class LanguageRecord
     ) {}
 
     /**
-     * Prevadi databazovy radek na typed detailovy zaznam
+     * Converts a database row into a typed detailed record
      *
      * @param array<string, mixed> $row
      */

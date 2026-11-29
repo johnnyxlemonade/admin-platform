@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Page;
 
 /**
- * Registruje indexove a full-page editorove capability admin modulu
+ * Registers index and full-page editor capabilities for the admin module
  */
 final class ModulePageRegistry
 {
@@ -29,7 +29,7 @@ final class ModulePageRegistry
     private array $modalEditorProviders = [];
 
     /**
-     * Registruje service ID indexove stranky pod kodem modulu
+     * Registers the index page service ID under the module code
      */
     public function registerIndex(string $moduleCode, string $providerServiceId): void
     {
@@ -37,7 +37,7 @@ final class ModulePageRegistry
     }
 
     /**
-     * Rozhoduje, zda ma modul zaregistrovanou indexovou stranku
+     * Determines whether the module has a registered index page
      */
     public function hasIndex(string $moduleCode): bool
     {
@@ -45,7 +45,7 @@ final class ModulePageRegistry
     }
 
     /**
-     * Vraci service ID indexove stranky zaregistrovane pod kodem modulu
+     * Returns the index page service ID registered under the module code
      */
     public function indexProviderServiceId(string $moduleCode): string
     {
@@ -53,7 +53,7 @@ final class ModulePageRegistry
     }
 
     /**
-     * Registruje service ID full-page editoru pod kodem modulu
+     * Registers the full-page editor service ID under the module code
      */
     public function registerEditor(string $moduleCode, string $providerServiceId): void
     {
@@ -61,7 +61,7 @@ final class ModulePageRegistry
     }
 
     /**
-     * Rozhoduje, zda ma modul zaregistrovany full-page editor
+     * Determines whether the module has a full-page editor registered
      */
     public function hasEditor(string $moduleCode): bool
     {
@@ -69,7 +69,7 @@ final class ModulePageRegistry
     }
 
     /**
-     * Vraci service ID full-page editoru zaregistrovaneho pod kodem modulu
+     * Returns the service ID of the full-page editor registered under the module's code
      */
     public function editorProviderServiceId(string $moduleCode): string
     {
@@ -77,7 +77,7 @@ final class ModulePageRegistry
     }
 
     /**
-     * Registruje service ID modalniho editoru pod kodem modulu
+     * Registers the modal editor service ID under the module code
      */
     public function registerModalEditor(string $moduleCode, string $providerServiceId): void
     {
@@ -85,7 +85,7 @@ final class ModulePageRegistry
     }
 
     /**
-     * Rozhoduje, zda ma modul zaregistrovany modalni editor
+     * Determines whether the module has a registered modal editor
      */
     public function hasModalEditor(string $moduleCode): bool
     {
@@ -93,7 +93,7 @@ final class ModulePageRegistry
     }
 
     /**
-     * Vraci service ID modalniho editoru zaregistrovaneho pod kodem modulu
+     * Returns the service ID of the modal editor registered under the module's code
      */
     public function modalEditorProviderServiceId(string $moduleCode): string
     {

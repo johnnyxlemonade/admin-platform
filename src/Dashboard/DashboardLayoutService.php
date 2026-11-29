@@ -22,12 +22,12 @@ use Lemonade\Admin\Event\TransactionalEventCollector;
 use Lemonade\Admin\Event\TransactionalEventProcessor;
 
 /**
- * Sklada rozlozeni osobniho dashboardu
+ * Defines the layout of the personal dashboard
  */
 final readonly class DashboardLayoutService
 {
     /**
-     * Nastavi sluzby pro osobni rozlozeni dashboardu
+     * Configures the service for the personal dashboard layout
      */
     public function __construct(
         private DashboardWidgetResolver $widgets,
@@ -37,7 +37,7 @@ final readonly class DashboardLayoutService
     ) {}
 
     /**
-     * Vrati osobne pripnute widgety dostupne pro kontext
+     * Returns the widgets that are directly attached to the context
      *
      * @return list<DashboardResolvedWidget>
      */
@@ -66,7 +66,7 @@ final readonly class DashboardLayoutService
     }
 
     /**
-     * Pripne dostupny widget na zadanou pozici
+     * Attaches the available widget to the requested position
      */
     public function pin(DashboardWidgetContext $context, string $widgetCode, int $position): void
     {
@@ -89,7 +89,7 @@ final readonly class DashboardLayoutService
     }
 
     /**
-     * Odebere osobni pripnuti widgetu
+     * Removes user-pinned widgets
      */
     public function unpin(DashboardWidgetContext $context, string $widgetCode): void
     {
@@ -105,7 +105,7 @@ final readonly class DashboardLayoutService
     }
 
     /**
-     * Zmeni velikost pripnuteho widgetu
+     * Changes the size of attached widgets
      */
     public function updateSize(DashboardWidgetContext $context, string $widgetCode, DashboardWidgetSize $size): void
     {
@@ -129,7 +129,7 @@ final readonly class DashboardLayoutService
     }
 
     /**
-     * Ulozi nove poradi pripnutych widgetu
+     * Saves the new order of attached widgets
      *
      * @param list<string> $widgetCodes
      */
@@ -155,7 +155,7 @@ final readonly class DashboardLayoutService
     }
 
     /**
-     * Vrati podporovanou velikost z preference nebo definice widgetu
+     * Returns the supported size based on preferences or widget definitions
      *
      * @param array<string, mixed>|null $preference
      */
@@ -169,7 +169,7 @@ final readonly class DashboardLayoutService
     }
 
     /**
-     * Vytvori auditniho actora pro zmenu rozlozeni
+     * Creates an auditing actor for modifying the layout
      */
     private function actor(DashboardWidgetContext $context): AuditActor
     {
@@ -177,7 +177,7 @@ final readonly class DashboardLayoutService
     }
 
     /**
-     * Vytvori udalost pro zmenu rozlozeni
+     * Creates an event for layout changes
      *
      * @param array<string, bool|float|int|string|null> $payload
      */

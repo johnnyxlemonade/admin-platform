@@ -21,7 +21,7 @@ use Lemonade\Framework\Localization\TranslationResourceRegistry;
 use ReflectionClass;
 
 /**
- * Pocita verzi klientskych prekladu z jejich zdrojovych souboru
+ * Determines the client translation version from its source file
  */
 final class ClientTranslationVersion
 {
@@ -29,7 +29,7 @@ final class ClientTranslationVersion
     private array $revisions = [];
 
     /**
-     * Nastavuje cesty aplikace, lokalizaci a registrovane zdroje prekladu
+     * Configures application paths, localization, and registered translation sources
      */
     public function __construct(
         private readonly ApplicationContext $context,
@@ -42,7 +42,7 @@ final class ClientTranslationVersion
     }
 
     /**
-     * Vraci verze skupiny pro oba jazyky administrace
+     * Returns the versions for the administration group for both languages
      *
      * @return array<string, string>
      */
@@ -57,7 +57,7 @@ final class ClientTranslationVersion
     }
 
     /**
-     * Vypocita otisk zdroju skupiny pro pozadovany jazyk
+     * Calculates the source resource fingerprint for the specified language
      */
     public function version(string $group, string $locale): string
     {
@@ -87,7 +87,7 @@ final class ClientTranslationVersion
     }
 
     /**
-     * Vraci soubory, ktere ovlivnuji otisk skupiny a jazyka
+     * Returns files that affect the group and language fingerprint
      *
      * @return list<string>
      */
@@ -113,7 +113,7 @@ final class ClientTranslationVersion
     }
 
     /**
-     * Vraci locale kandidaty ve stejnem fallback poradi jako frameworkovy prekladac
+     * Returns locale candidates in the same fallback order as the framework's translator
      *
      * @return list<string>
      */
@@ -125,7 +125,7 @@ final class ClientTranslationVersion
     }
 
     /**
-     * Vraci jednou nactenou revizi overrides pro jazyk a skupinu
+     * Returns the previously loaded override revision for the language and group
      */
     private function revision(string $locale, string $group): int
     {
@@ -139,7 +139,7 @@ final class ClientTranslationVersion
     }
 
     /**
-     * Odstrani request-local revision zmenene override skupiny
+     * Removes request-local revision of modified override groups
      */
     public function forget(string $locale, string $group): void
     {

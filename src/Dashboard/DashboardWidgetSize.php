@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Dashboard;
 
 /**
- * Nabizi velikosti pouzitelne pro rozlozeni dashboardoveho widgetu
+ * Provides the sizes that can be used for arranging dashboard widgets
  */
 enum DashboardWidgetSize: string
 {

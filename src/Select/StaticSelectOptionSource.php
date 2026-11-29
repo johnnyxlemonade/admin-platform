@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Select;
 use InvalidArgumentException;
 
 /**
- * Poskytuje predem deklarovane a jedinecne volby vyberu
+ * Provides pre-defined and unique selection options
  */
 final readonly class StaticSelectOptionSource
 {
     /**
-     * Overuje seznam voleb s jedinecnymi hodnotami
+     * Verifies the list of options with unique values
      *
      * @param list<SelectOptionDefinition> $options
      */
@@ -47,7 +47,7 @@ final readonly class StaticSelectOptionSource
     }
 
     /**
-     * Vraci deklarovane volby ve stanovenem poradi
+     * Returns the declared options in the specified order
      *
      * @return list<SelectOptionDefinition>
      */
@@ -57,7 +57,7 @@ final readonly class StaticSelectOptionSource
     }
 
     /**
-     * Vraci hodnoty vsech deklarovanych voleb
+     * Returns all values of all declared options
      *
      * @return list<string>
      */

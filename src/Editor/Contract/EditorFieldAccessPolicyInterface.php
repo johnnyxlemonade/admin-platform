@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\Contract;
 
 /**
- * Umoznuje editoru rozhodnout o pristupu k poli konkretniho zaznamu
+ * Allows the editor to determine access to a specific record's field
  */
 interface EditorFieldAccessPolicyInterface
 {
     /**
-     * Vrati rozhodnuti o pristupu k poli nebo jej prenecha dispeceru
+     * Returns the decision regarding access to the field or delegates the decision to the dispatcher
      */
     public function fieldAccessDecision(int $id, string $field): ?bool;
 }

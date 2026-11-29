@@ -15,17 +15,17 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor\AdminEditor\Field;
 
 /**
- * Poskytuje stateless factory vstupni bod pro konkretni editorova pole
+ * Provides a stateless factory entry point for specific editor fields
  */
 final class Field
 {
     /**
-     * Brani vytvareni instanci stateless factory facade
+     * Prevents the creation of a stateless factory facade instance
      */
     private function __construct() {}
 
     /**
-     * Vytvori jednoradkovy textovy vstup
+     * Creates a single-line text input
      */
     public static function text(string $name, string $label = '', ?string $labelKey = null): TextInputField
     {
@@ -33,7 +33,7 @@ final class Field
     }
 
     /**
-     * Vytvori emailovy vstup
+     * Creates an email input field
      */
     public static function email(string $name, string $label = '', ?string $labelKey = null): TextInputField
     {
@@ -41,7 +41,7 @@ final class Field
     }
 
     /**
-     * Vytvori telefonni vstup
+     * Creates a telephone input field
      */
     public static function tel(string $name, string $label = '', ?string $labelKey = null): TextInputField
     {
@@ -49,7 +49,7 @@ final class Field
     }
 
     /**
-     * Vytvori ciselny vstup
+     * Creates a numerical input
      */
     public static function number(string $name, string $label = '', ?string $labelKey = null): TextInputField
     {
@@ -57,7 +57,7 @@ final class Field
     }
 
     /**
-     * Vytvori vstup data
+     * Creates a date input
      */
     public static function date(string $name, string $label = '', ?string $labelKey = null): TextInputField
     {
@@ -65,7 +65,7 @@ final class Field
     }
 
     /**
-     * Vytvori vstup lokalniho data a casu
+     * Creates a local date and time input
      */
     public static function datetimeLocal(string $name, string $label = '', ?string $labelKey = null): TextInputField
     {
@@ -73,7 +73,7 @@ final class Field
     }
 
     /**
-     * Vytvori vice radkovy textovy vstup
+     * Creates a multi-line text input
      */
     public static function textarea(string $name, string $label = '', ?string $labelKey = null): TextareaField
     {
@@ -81,7 +81,7 @@ final class Field
     }
 
     /**
-     * Vytvori select vstup
+     * Creates a select input
      */
     public static function select(string $name, string $label = '', ?string $labelKey = null): SelectField
     {
@@ -89,7 +89,7 @@ final class Field
     }
 
     /**
-     * Vytvori single select se samostatnou module action
+     * Creates a single select with a separate module action
      */
     public static function actionSelect(
         string $name,
@@ -110,7 +110,7 @@ final class Field
     }
 
     /**
-     * Vytvori checkbox vstup
+     * Creates a checkbox input
      */
     public static function checkbox(string $name, string $label = '', ?string $labelKey = null): BooleanField
     {
@@ -118,7 +118,7 @@ final class Field
     }
 
     /**
-     * Vytvori toggle vstup
+     * Creates a toggle input
      */
     public static function toggle(string $name, string $label = '', ?string $labelKey = null): BooleanField
     {
@@ -126,7 +126,7 @@ final class Field
     }
 
     /**
-     * Vytvori skryty transportni vstup
+     * Creates a hidden transport input
      */
     public static function hidden(string $name): HiddenField
     {
@@ -134,7 +134,7 @@ final class Field
     }
 
     /**
-     * Vytvori needitovatelny textovy vystup
+     * Creates a displayable text output
      */
     public static function readonlyDisplay(string $name, string $label = '', ?string $labelKey = null): ReadonlyDisplayField
     {
@@ -142,7 +142,7 @@ final class Field
     }
 
     /**
-     * Vytvori stavovy vystup
+     * Creates a status display
      */
     public static function statusDisplay(
         string $name,
@@ -154,7 +154,7 @@ final class Field
     }
 
     /**
-     * Vytvori explicitne odemykatelny readonly vstup
+     * Creates a field that can be explicitly unlocked
      */
     public static function readonlyEditable(string $name, string $label = '', ?string $labelKey = null): ReadonlyEditableField
     {
@@ -162,7 +162,7 @@ final class Field
     }
 
     /**
-     * Vytvori URL segment s oddelenym action transportem
+     * Creates a URL segment with a separate action transport
      */
     public static function urlSegment(
         string $name,

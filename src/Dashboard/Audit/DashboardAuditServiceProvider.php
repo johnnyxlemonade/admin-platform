@@ -22,12 +22,12 @@ use Lemonade\Framework\Core\DependentServiceProviderInterface;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Registruje sluzby auditni casti dashboardu
+ * Registers the audit components of the dashboard
  */
 final readonly class DashboardAuditServiceProvider implements ServiceProviderInterface, DependentServiceProviderInterface, BootableServiceProviderInterface
 {
     /**
-     * Urcuje registry potrebne pro dashboardove auditni presentation
+     * Specifies the registry required for the dashboard audit presentation
      *
      * @return list<class-string>
      */
@@ -37,7 +37,7 @@ final readonly class DashboardAuditServiceProvider implements ServiceProviderInt
     }
 
     /**
-     * Zaregistruje auditni zobrazeni dashboardu
+     * Registers the dashboard audit view
      */
     public function register(ContainerBuilderInterface $container): void {}
 

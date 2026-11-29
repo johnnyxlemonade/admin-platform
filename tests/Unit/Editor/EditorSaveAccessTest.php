@@ -36,12 +36,12 @@ use Lemonade\Framework\Validation\ValidationSchema;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje oddelena prava cteni a mutace sdileneho file editoru
+ * Verifies separate read and write permissions for the shared file editor
  */
 final class EditorSaveAccessTest extends TestCase
 {
     /**
-     * Ctenar otevre data editoru, ale mutacni file transport nesmi projit
+     * A reader can open the editor data but cannot execute file mutations
      */
     public function testReadAccessDoesNotGrantSaveAccess(): void
     {

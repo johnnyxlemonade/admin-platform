@@ -17,7 +17,7 @@ namespace Lemonade\Admin\Cms\Content;
 use Lemonade\Cms\CmsPublicationState;
 
 /**
- * Vraci ulozene publikacni hodnoty ve formatu editorovych poli.
+ * Returns the stored publication values in the format of editor fields
  */
 final class CmsPublicationEditorValues
 {

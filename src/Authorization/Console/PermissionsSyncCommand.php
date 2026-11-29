@@ -18,17 +18,17 @@ use Lemonade\Admin\Authorization\PermissionSyncService;
 use Lemonade\Framework\Cli\CommandInterface;
 
 /**
- * Synchronizuje katalog opravneni deklarovany Admin moduly
+ * Synchronizes the permission catalog declared by Admin modules
  */
 final readonly class PermissionsSyncCommand implements CommandInterface
 {
     /**
-     * Prijima sluzbu pro synchronizaci katalogu opravneni
+     * Accepts a service for synchronizing the permission catalog
      */
     public function __construct(private readonly PermissionSyncService $permissions) {}
 
     /**
-     * Vraci nemenny nazev synchronizacniho prikazu
+     * Returns the immutable name of the synchronization command
      */
     public function name(): string
     {
@@ -36,7 +36,7 @@ final readonly class PermissionsSyncCommand implements CommandInterface
     }
 
     /**
-     * Popisuje synchronizaci katalogu v CLI napovede
+     * Describes synchronization of the catalog in the CLI help
      */
     public function description(): string
     {
@@ -44,7 +44,7 @@ final readonly class PermissionsSyncCommand implements CommandInterface
     }
 
     /**
-     * Synchronizuje katalog a vypise vysledek jednotlivych zmen
+     * Synchronizes the catalog and displays the results of individual changes
      */
     public function run(array $args): int
     {

@@ -17,18 +17,18 @@ namespace Lemonade\Admin\Notification;
 use Lemonade\Admin\Auth\AuthenticatedUser;
 
 /**
- * Popisuje data administracniho oznameni
+ * Describes the data for the administrative notification
  */
 final readonly class NotificationRecipientIdentity
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani oznameni
+     * Configures the dependencies required for notification processing
      * @param list<string> $roleCodes
      */
     private function __construct(private string $key, private int $localUserId, private array $roleCodes) {}
 
     /**
-     * Zpracovava hodnotu local pro oznameni
+     * Processes the value of local for notifications
      * @param list<string> $roleCodes
      */
     public static function local(AuthenticatedUser $user, array $roleCodes): self
@@ -37,7 +37,7 @@ final readonly class NotificationRecipientIdentity
     }
 
     /**
-     * Zpracovava hodnotu key pro oznameni
+     * Processes the value of the key for the notification
      */
     public function key(): string
     {
@@ -45,7 +45,7 @@ final readonly class NotificationRecipientIdentity
     }
 
     /**
-     * Zpracovava hodnotu localuserid pro oznameni
+     * Processes the localUserId value for notifications
      */
     public function localUserId(): int
     {
@@ -53,7 +53,7 @@ final readonly class NotificationRecipientIdentity
     }
 
     /**
-     * Zpracovava hodnotu rolecodes pro oznameni
+     * Handles role codes for notifications
      * @return list<string>
      */
     public function roleCodes(): array

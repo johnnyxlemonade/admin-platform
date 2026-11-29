@@ -19,7 +19,7 @@ use Lemonade\Admin\Routing\AdminRoutingConfiguration;
 use Lemonade\Framework\Session\Contract\SessionInterface;
 
 /**
- * Uklada kratkodoby neautentizovany MFA krok lokalniho prihlaseni
+ * Stores the temporary, unauthenticated MFA challenge for local login
  */
 final readonly class MfaLoginChallengeStore
 {
@@ -32,7 +32,7 @@ final readonly class MfaLoginChallengeStore
     ) {}
 
     /**
-     * Zalozi challenge pouze s bezpecnou interní cilovou cestou
+     * Creates a challenge only with a safe internal target path
      */
     public function begin(int $userId, string $kind, ?string $intendedPath): void
     {
@@ -45,7 +45,7 @@ final readonly class MfaLoginChallengeStore
     }
 
     /**
-     * Vrati platny challenge nebo zahodi expirovany a poskozeny stav
+     * Returns a valid challenge or discards an expired and corrupted state
      *
      * @return array{userId:int,kind:string,intendedPath:string|null}|null
      */
@@ -65,7 +65,7 @@ final readonly class MfaLoginChallengeStore
     }
 
     /**
-     * Odstrani challenge pred zalozenim finální identity session
+     * Removes the challenge before establishing the final session identity
      */
     public function clear(): void
     {

@@ -23,12 +23,12 @@ use Lemonade\Framework\Http\Response\Responses;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro editorlock
+ * Handles HTTP requests for editor lock
  */
 final readonly class EditorLockController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private AdminModuleRouteResolver $routes,
@@ -39,7 +39,7 @@ final readonly class EditorLockController
     ) {}
 
     /**
-     * Zpracovava krok release v HTTP toku administrace
+     * Handles the release step in the administration HTTP flow
      */
     public function release(string $module, string $id): ResponseInterface
     {
@@ -47,7 +47,7 @@ final readonly class EditorLockController
     }
 
     /**
-     * Zpracovava krok cleanup v HTTP toku administrace
+     * Handles the cleanup step in the administration HTTP flow
      */
     public function cleanup(): ResponseInterface
     {
@@ -57,7 +57,7 @@ final readonly class EditorLockController
     }
 
     /**
-     * Zpracovava krok respond v HTTP toku administrace
+     * Handles the response step in the administration HTTP flow
      */
     private function respond(string $segment, string $id): ResponseInterface
     {

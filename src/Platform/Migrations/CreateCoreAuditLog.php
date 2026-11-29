@@ -19,12 +19,12 @@ use Lemonade\Framework\Database\Schema\Blueprint\TableBlueprint;
 use Lemonade\Framework\Database\Schema\Schema;
 
 /**
- * Vytvari auditni historii lokalnich akteru a systemu
+ * Creates an audit history for local actors and the system
  */
 final readonly class CreateCoreAuditLog implements MigrationInterface
 {
     /**
-     * Vraci stabilni identifikator migrace
+     * Returns a stable migration identifier
      */
     public static function identifier(): string
     {
@@ -32,7 +32,7 @@ final readonly class CreateCoreAuditLog implements MigrationInterface
     }
 
     /**
-     * Vytvari tabulku auditni historie
+     * Creates the audit log table
      */
     public function up(Schema $schema): void
     {

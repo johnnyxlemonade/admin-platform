@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Auth\Mfa;
 use InvalidArgumentException;
 
 /**
- * Popisuje hostem zvolenou povinnost lokalniho TOTP prihlaseni
+ * Describes the locally configured TOTP authentication requirement chosen by the host application
  */
 final readonly class AdminMfaConfiguration
 {
     /**
-     * Overi povoleny rezim a zavislosti aktivni MFA capability
+     * Verifies that the enabled MFA mode and dependencies are active
      */
     public function __construct(
         public string $localRequirement = 'disabled',
@@ -45,7 +45,7 @@ final readonly class AdminMfaConfiguration
     }
 
     /**
-     * Rozhoduje zda je MFA capability aktivni
+     * Determines whether MFA capability is enabled
      */
     public function enabled(): bool
     {
@@ -53,7 +53,7 @@ final readonly class AdminMfaConfiguration
     }
 
     /**
-     * Vraci binarni klic pouze pro aktivni MFA capability
+     * Returns the binary encryption key only for the active MFA capability
      */
     public function binaryEncryptionKey(): string
     {

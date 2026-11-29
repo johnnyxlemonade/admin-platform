@@ -17,12 +17,12 @@ namespace Lemonade\Admin\Editor;
 use InvalidArgumentException;
 
 /**
- * Popisuje nemennou konfiguraci editor
+ * Describes the immutable editor configuration
  */
 final readonly class EditorDefinition
 {
     /**
-     * Nastavuje zavislosti a overuje vstupni hodnoty objektu
+     * Sets dependencies and validates input values for the object
      * @param list<EditorFieldDefinition> $fields
      */
     public function __construct(
@@ -50,7 +50,7 @@ final readonly class EditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu loadpermission v konfiguraci editoru
+     * Processes the loadpermission value in the editor configuration
      */
     public function loadPermission(): string
     {
@@ -58,7 +58,7 @@ final readonly class EditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu savepermission v konfiguraci editoru
+     * Processes the savepermission value in the editor configuration
      */
     public function savePermission(): string
     {
@@ -66,7 +66,7 @@ final readonly class EditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu createpermission v konfiguraci editoru
+     * Processes the `createpermission` value in the editor configuration
      */
     public function createPermission(): string
     {
@@ -74,7 +74,7 @@ final readonly class EditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu fields v konfiguraci editoru
+     * Processes the `fields` value in the editor configuration
      * @return list<EditorFieldDefinition>
      */
     public function fields(): array
@@ -83,7 +83,7 @@ final readonly class EditorDefinition
     }
 
     /**
-     * Zpracovava hodnotu field v konfiguraci editoru
+     * Processes the value of the field in the editor configuration
      */
     public function field(string $name): ?EditorFieldDefinition
     {
@@ -97,7 +97,7 @@ final readonly class EditorDefinition
     }
 
     /**
-     * Odmita prazdnou povinnou hodnotu definice
+     * Rejects an empty required value for the definition
      */
     private function assertNonEmpty(string $value, string $label): void
     {
@@ -107,7 +107,7 @@ final readonly class EditorDefinition
     }
 
     /**
-     * Odmita hodnotu, ktera nema sekvencni seznamove indexy
+     * Rejects a value that does not have a sequential list index
      * @param list<EditorFieldDefinition> $items
      */
     private function assertList(array $items, string $label): void

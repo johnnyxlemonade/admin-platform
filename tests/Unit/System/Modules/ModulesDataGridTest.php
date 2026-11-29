@@ -25,12 +25,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje read-only Composer prehled modulu
+ * Verifies the read-only Composer module view
  */
 final class ModulesDataGridTest extends TestCase
 {
     /**
-     * Zobrazuje package metadata a pouziva kod jako stabilni tie-breaker
+     * Displays package metadata and uses a unique identifier as a stable tie-breaker
      */
     public function testItProjectsComposerMetadataWithoutLifecycleActions(): void
     {
@@ -67,7 +67,7 @@ final class ModulesDataGridTest extends TestCase
     }
 
     /**
-     * Vytvori izolovany Composer katalog pro DataGrid test
+     * Creates an isolated Composer catalog for the DataGrid test
      *
      * @return array{ModuleCatalog, callable():void}
      */
@@ -96,12 +96,12 @@ final class ModulesDataGridTest extends TestCase
 }
 
 /**
- * Deklaruje prvni modul pro stabilni razeni
+ * Declares the first module for stable sorting
  */
 final class FirstModuleManifestFixture extends ModuleManifestDefinition
 {
     /**
-     * Nastavuje kod a shodny lokalizacni klic prvniho modulu
+     * Sets the code and corresponding localization key for the first module
      */
     public function __construct()
     {
@@ -110,12 +110,12 @@ final class FirstModuleManifestFixture extends ModuleManifestDefinition
 }
 
 /**
- * Deklaruje druhy modul pro stabilni razeni
+ * Declares the second module for stable sorting
  */
 final class SecondModuleManifestFixture extends ModuleManifestDefinition
 {
     /**
-     * Nastavuje kod a shodny lokalizacni klic druheho modulu
+     * Sets the code and corresponding localization key for the second module
      */
     public function __construct()
     {
@@ -124,12 +124,12 @@ final class SecondModuleManifestFixture extends ModuleManifestDefinition
 }
 
 /**
- * Poskytuje validni runtime provider testovacich manifestu
+ * Provides a valid runtime provider for test manifest
  */
 final class ModulesDataGridProviderFixture implements ServiceProviderInterface
 {
     /**
-     * Nepridava zadne runtime contributions
+     * Does not add any runtime contributions
      */
     public function register(ContainerBuilderInterface $container): void {}
 }

@@ -236,7 +236,7 @@ final class OidcIdTokenVerifierTest extends TestCase
     }
 
     /**
-     * Vytvori RSA klic a jeho verejnou JWKS reprezentaci
+     * Creates an RSA key and its corresponding public JWKS representation
      *
      * @return array{privateKey: string, jwk: array<string, string>}
      */
@@ -263,7 +263,7 @@ final class OidcIdTokenVerifierTest extends TestCase
     }
 
     /**
-     * Zakoduje binarni hodnotu pro testovaci JWK fixture
+     * Encodes a binary value for the test JWK fixture
      */
     private function base64UrlEncode(string $value): string
     {

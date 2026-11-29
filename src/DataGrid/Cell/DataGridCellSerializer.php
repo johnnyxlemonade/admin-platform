@@ -17,12 +17,12 @@ namespace Lemonade\Admin\DataGrid\Cell;
 use LogicException;
 
 /**
- * Preklada bunky tabulky do podoby pro zobrazeni
+ * Converts table cells into a format suitable for display
  */
 final readonly class DataGridCellSerializer
 {
     /**
-     * Prevede typed bunku na hodnotu pro DataGrid JSON transport
+     * Converts a typed cell value to a JSON value for DataGrid transport
      *
      * @return string|int|list<array{type:string,value:string,url?:string|null,download?:bool,modalUrl?:string|null,modalSize?:string|null,class?:string,translationKey?:string,secondary?:string,thumbnail?:array{url:string|null,alt:string,fallback:string|null,size:string,shape:string}}>
      */

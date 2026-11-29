@@ -32,12 +32,12 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 /**
- * Overuje canonical requestovou identitu auth a authorization sluzeb
+ * Verifies the canonical identity of the request from the authentication and authorization services
  */
 final class RequestIdentityScopeTest extends TestCase
 {
     /**
-     * Overuje sdilenou identitu v requestu a izolaci dvou requestu
+     * Verifies the shared identity within a request and isolates two requests
      */
     public function testIdentityAndAuthorizationAreCanonicalOnlyInsideOneRequest(): void
     {
@@ -65,7 +65,7 @@ final class RequestIdentityScopeTest extends TestCase
     }
 
     /**
-     * Vytvori konstruktorove nezavisly objekt pro identity test
+     * Creates an object independent of the constructor, for identity testing
      *
      * @template T of object
      * @param class-string<T> $class
@@ -78,7 +78,7 @@ final class RequestIdentityScopeTest extends TestCase
 }
 
 /**
- * Poskytuje requestove session uloziste pro identity test
+ * Provides a session storage for requests related to identity testing
  */
 final class RequestIdentitySessionStub implements SessionInterface
 {

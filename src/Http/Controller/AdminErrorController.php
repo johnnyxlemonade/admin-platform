@@ -19,19 +19,19 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Obsluhuje HTTP pozadavky pro adminerror
+ * Handles HTTP requests for admin error
  */
 final readonly class AdminErrorController
 {
     /**
-     * Nastavuje zavislosti potrebne pro zpracovani pozadavku
+     * Configures the dependencies required for request processing
      */
     public function __construct(
         private AdminResponseFactory $responses,
     ) {}
 
     /**
-     * Vraci odpoved pro nenalezeny administracni cil
+     * Returns a response for a not found administrative target
      */
     public function notFound(ServerRequestInterface $request): ResponseInterface
     {

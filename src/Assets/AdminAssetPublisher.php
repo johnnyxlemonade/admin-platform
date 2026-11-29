@@ -21,12 +21,12 @@ use RecursiveIteratorIterator;
 use RuntimeException;
 
 /**
- * Publikuje hotovou Admin distribuci do public rootu host aplikace
+ * Publishes the complete Admin distribution to the public root of the host application
  */
 final readonly class AdminAssetPublisher
 {
     /**
-     * Nastavuje host public root a package distribuci urcenou k publikaci
+     * Sets the public root host and the package distribution configured for publishing
      */
     public function __construct(
         private ApplicationContext $context,
@@ -35,7 +35,7 @@ final readonly class AdminAssetPublisher
     ) {}
 
     /**
-     * Zkopiruje overenou package distribuci a odstrani zastarale soubory cile
+     * Copies the verified package distribution and removes outdated files in the target directory
      */
     public function publish(): void
     {
@@ -48,7 +48,7 @@ final readonly class AdminAssetPublisher
     }
 
     /**
-     * Vraci package-owned root hotove Admin distribuce
+     * Returns the root of the Admin distribution owned by the package
      */
     public static function distributionPath(): string
     {
@@ -56,7 +56,7 @@ final readonly class AdminAssetPublisher
     }
 
     /**
-     * Overuje manifest a vsechny nim odkazovane soubory pred zmenou host ciloveho adresare
+     * Verifies the manifest and all files referenced by it before changing the target host application directory
      */
     private function assertValidDistribution(string $source): void
     {
@@ -85,7 +85,7 @@ final readonly class AdminAssetPublisher
     }
 
     /**
-     * Rozhoduje, zda manifest odkazuje pouze do vlastni distribuce
+     * Determines whether the manifest only references assets from the current distribution
      */
     private function isSafeAssetPath(string $path): bool
     {
@@ -93,7 +93,7 @@ final readonly class AdminAssetPublisher
     }
 
     /**
-     * Vymaze pouze dosavadni Admin destination pred uplnou synchronizaci
+     * Deletes only the previously created Admin destination before a complete synchronization
      */
     private function clearDirectory(string $directory): void
     {
@@ -117,7 +117,7 @@ final readonly class AdminAssetPublisher
     }
 
     /**
-     * Zkopiruje vsechny package soubory pri zachovani jejich relativnich cest
+     * Copies all package files while preserving their relative paths
      */
     private function copyDirectory(string $source, string $destination): void
     {

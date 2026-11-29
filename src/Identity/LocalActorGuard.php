@@ -35,7 +35,7 @@ final readonly class LocalActorGuard
     }
 
     /**
-     * Vrati canonical auditni identitu lokalniho Admin uzivatele
+     * Returns the canonical audit identity for the local admin user
      */
     public function requireAuditActor(): AuditActor
     {

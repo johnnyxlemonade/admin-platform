@@ -29,7 +29,7 @@ use Lemonade\Framework\Routing\Router;
 use Lemonade\Framework\Security\Csrf\CsrfMiddleware;
 
 /**
- * Registruje routy prihlaseni administrace
+ * Registers administrator login routes
  */
 final readonly class AdminAuthRouteRegistrar implements AdminRouteRegistrarInterface
 {

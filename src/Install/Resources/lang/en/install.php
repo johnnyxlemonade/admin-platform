@@ -119,6 +119,7 @@ return [
         'credentials' => 'Root account credentials are required.',
         'step_order' => 'Installation steps must be executed in order.',
         'step_invalid' => 'Installation step is invalid.',
+        'already_installed' => 'Installation is already complete.',
         'operation_failed' => 'The operation failed without a diagnostic message.',
     ],
 

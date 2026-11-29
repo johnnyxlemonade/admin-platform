@@ -17,48 +17,48 @@ namespace Lemonade\Admin\Authorization;
 use Lemonade\Admin\Auth\AuthenticatedUser;
 
 /**
- * Definuje rozhrani pro overeni opravneni
+ * Defines the interface for authorization verification
  */
 interface AuthorizationResolverInterface
 {
     /**
-     * Overi, zda je uzivatel superadmin
+     * Verifies if the user is a super administrator
      */
     public function isSuperAdmin(AuthenticatedUser $user): bool;
 
     /**
-     * Overi, zda je role superadmin
+     * Verifies if the role is superadmin
      */
     public function isSuperAdminRole(int $roleId): bool;
 
     /**
-     * Overi existenci role
+     * Verifies the existence of a role
      */
     public function roleExists(int $roleId): bool;
 
     /**
-     * Overi existenci zadanych opravneni
+     * Verifies the existence of the specified permissions
      *
      * @param list<string> $permissionCodes
      */
     public function permissionCodesExist(array $permissionCodes): bool;
 
     /**
-     * Vrati efektivni opravneni uzivatele
+     * Returns the effective permissions for the user
      *
      * @return list<string>
      */
     public function effectivePermissionsForUser(AuthenticatedUser $user): array;
 
     /**
-     * Vrati efektivni opravneni role
+     * Returns the effective permissions for a role
      *
      * @return list<string>
      */
     public function effectivePermissionsForRole(int $roleId): array;
 
     /**
-     * Vrati opravneni pro zadane role
+     * Returns the permissions for the specified roles
      *
      * @param list<int> $roleIds
      * @return array<int, list<string>>
@@ -66,14 +66,14 @@ interface AuthorizationResolverInterface
     public function permissionCodesForRoles(array $roleIds): array;
 
     /**
-     * Vrati podrobnosti efektivnich opravneni uzivatele
+     * Returns the effective permissions details for the user
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */
     public function effectivePermissionDetailsForUser(AuthenticatedUser $user): array;
 
     /**
-     * Vrati podrobnosti efektivnich opravneni role
+     * Returns effective role permissions details
      *
      * @return list<array{code:string,name_key:string,module_code:string}>
      */

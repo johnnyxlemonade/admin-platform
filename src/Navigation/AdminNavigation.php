@@ -22,12 +22,12 @@ use Lemonade\Admin\Module\AdminModuleRouteResolver;
 use Lemonade\Framework\Localization\TranslatorInterface;
 
 /**
- * Sestavuje dostupne polozky navigace administrace
+ * Assembles available navigation items for the administration
  */
 final readonly class AdminNavigation
 {
     /**
-     * Nastavuje hodnoty potrebne pro zobrazeni navigace
+     * Sets the values required for displaying the navigation
      */
     public function __construct(
         private AuthorizationService $authorization,
@@ -39,7 +39,7 @@ final readonly class AdminNavigation
     ) {}
 
     /**
-     * Vraci serazene a autorizovane polozky navigace
+     * Returns the sorted and authorized navigation items
      * @return list<AdminNavigationEntryInterface>
      */
     public function items(): array

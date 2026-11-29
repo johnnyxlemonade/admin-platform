@@ -18,12 +18,12 @@ use Lemonade\Framework\Container\ContainerBuilderInterface;
 use Lemonade\Framework\Core\ServiceProviderInterface;
 
 /**
- * Registruje localni actor policy a vazby externich identit na uzivatele
+ * Registers the local actor policy and external identity bindings to users
  */
 final readonly class CoreIdentityServiceProvider implements ServiceProviderInterface
 {
     /**
-     * Zapisuje sluzby pro localni a externi application identity
+     * Registers services for local and external application identities
      */
     public function register(ContainerBuilderInterface $container): void
     {

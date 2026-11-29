@@ -22,12 +22,12 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje sdilene typed cteni canonical katalogu souboru
+ * Verifies shared typed access to the canonical file catalog
  */
 final class FileReadModelTest extends TestCase
 {
     /**
-     * Nacte vice usage jednoho vlastnika v canonical poradi
+     * Loads multiple usages of a single owner in canonical order
      */
     public function testListsEntityUsagesInCanonicalOrder(): void
     {
@@ -78,7 +78,7 @@ final class FileReadModelTest extends TestCase
     }
 
     /**
-     * Nacte nejnovejsi image kazde entity jednim davkovym dotazem
+     * Loads the latest image for each entity in a single batch query
      */
     public function testFindsLatestImagesForEntitiesWithoutNPlusOneQueries(): void
     {
@@ -113,7 +113,7 @@ final class FileReadModelTest extends TestCase
     }
 
     /**
-     * Prazdny batch ani prazdny seznam usage neotevre databazovy dotaz
+     * An empty batch or an empty usage list does not trigger a database query
      */
     public function testSkipsQueriesForEmptySelections(): void
     {
@@ -126,7 +126,7 @@ final class FileReadModelTest extends TestCase
     }
 
     /**
-     * Vytvori database driver s pripravenym vysledkem
+     * Creates a database driver with a prepared result
      */
     private function driver(): DatabaseDriverInterface&MockObject
     {
@@ -139,7 +139,7 @@ final class FileReadModelTest extends TestCase
     }
 
     /**
-     * Vrati uplny system_file radek s volitelnymi zmenami
+     * Returns the complete system_file row with optional modifications
      *
      * @param array<string,int|string|null> $overrides
      * @return array<string,int|string|null>

@@ -30,12 +30,12 @@ use Lemonade\Framework\Container\ScopeKind;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Overuje root-safe katalog dashboard provideru
+ * Verifies that the dashboard provider catalog is root-safe
  */
 final class DashboardWidgetRegistryTest extends TestCase
 {
     /**
-     * Overuje registraci service ID bez runtime instance a duplicit
+     * Verifies the registration of service IDs without runtime instances and duplicates
      */
     public function testRegistryKeepsOnlyUniqueProviderServiceIds(): void
     {
@@ -48,7 +48,7 @@ final class DashboardWidgetRegistryTest extends TestCase
     }
 
     /**
-     * Overuje materializaci widget provideru s authorization stavem aktualniho requestu
+     * Verifies the instantiation of widget providers based on the authorization status of the current request
      */
     public function testResolverUsesCurrentRequestProviderGraph(): void
     {
@@ -76,12 +76,12 @@ final class DashboardWidgetRegistryTest extends TestCase
 }
 
 /**
- * Predstavuje requestovy authorization stav dashboardu
+ * Represents the authorization status of a dashboard request
  */
 final class DashboardAuthorizationMarker {}
 
 /**
- * Poskytuje widget zavisly na authorization stavu aktualniho requestu
+ * Provides a widget that depends on the authorization status of the current request
  */
 final readonly class ScopedDashboardProviderStub implements DashboardWidgetProviderInterface
 {

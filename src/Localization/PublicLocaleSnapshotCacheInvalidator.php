@@ -18,17 +18,17 @@ use Lemonade\Admin\Event\DomainEvent;
 use Lemonade\Admin\Event\DomainEventListenerInterface;
 
 /**
- * Po commitu zrusi public snapshot pri zmene systemovych jazyku
+ * Invalidates the public snapshot after a change to system languages commits
  */
 final readonly class PublicLocaleSnapshotCacheInvalidator implements DomainEventListenerInterface
 {
     /**
-     * Nastavuje registry s persistentnim public locale snapshotem
+     * Sets the registry with a persistent public locale snapshot
      */
     public function __construct(private readonly LanguageRegistry $languages) {}
 
     /**
-     * Invaliduje snapshot pouze pro udalosti menici public locale semantics
+     * Invalidates the snapshot only for events that modify public locale semantics
      */
     public function handle(DomainEvent $event): void
     {

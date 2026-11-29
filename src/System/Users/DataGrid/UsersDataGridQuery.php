@@ -23,12 +23,12 @@ use Lemonade\Admin\DataGrid\Query\QueryPage;
 use Lemonade\Admin\System\Users\Models\UserModel;
 
 /**
- * Nacita radky prehledu uzivatelu a urcuje neautoritativni presentation dostupnost akci
+ * Retrieves user overview rows and determines the availability of unauthorized presentation actions
  */
 final readonly class UsersDataGridQuery
 {
     /**
-     * Nastavuje zdroje uzivatelskych radku a aktualni authorization kontext
+     * Sets the user row resources and the current authorization context
      */
     public function __construct(
         private UserModel $users,
@@ -38,7 +38,7 @@ final readonly class UsersDataGridQuery
     ) {}
 
     /**
-     * Doplni stranku uzivatelu o neautoritativni dostupnost akci radku
+     * Populates the user data grid with non-authoritative access for the specified row
      *
      * @return QueryPage<array<string,mixed>>
      */
@@ -58,7 +58,7 @@ final readonly class UsersDataGridQuery
     }
 
     /**
-     * Urci, zda presentation muze nabidnout lifecycle akce nebo reset MFA pro kazdy radek
+     * Determines whether the presentation can offer lifecycle actions or MFA reset for each row
      *
      * @param list<array<string,mixed>> $users
      * @return array<int, array{deactivate:bool,delete:bool,mfa_reset:bool}>

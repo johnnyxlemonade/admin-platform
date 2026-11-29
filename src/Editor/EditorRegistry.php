@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Editor;
 
 /**
- * Registruje service ID provideru editoru podle kodu modulu
+ * Registers the service ID of editor providers based on the module code
  */
 final class EditorRegistry
 {
@@ -23,7 +23,7 @@ final class EditorRegistry
     private array $providers = [];
 
     /**
-     * Registruje service ID provideru pod kodem modulu
+     * Registers the service ID of providers under the module code
      */
     public function register(string $moduleCode, string $providerServiceId): void
     {
@@ -31,7 +31,7 @@ final class EditorRegistry
     }
 
     /**
-     * Rozhoduje, zda je pozadovana definice zaregistrovana
+     * Determines whether the requested definition is registered
      */
     public function has(string $moduleCode): bool
     {
@@ -39,7 +39,7 @@ final class EditorRegistry
     }
 
     /**
-     * Vraci registrovane service ID provideru pro kod modulu
+     * Returns the registered service ID provider for the module code
      */
     public function providerServiceId(string $moduleCode): string
     {
@@ -47,7 +47,7 @@ final class EditorRegistry
     }
 
     /**
-     * Zpracovava hodnotu modulecodes v konfiguraci editoru
+     * Processes the module codes within the editor configuration
      * @return list<string>
      */
     public function moduleCodes(): array

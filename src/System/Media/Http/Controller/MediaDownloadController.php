@@ -23,12 +23,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Odesila autorizovanemu administratorovi puvodni soubor z katalogu medii
+ * Sends the original file from the media catalog to an authorized administrator
  */
 final readonly class MediaDownloadController
 {
     /**
-     * Nastavuje authorization, shared file metadata, storage resolvery a download odpovedi
+     * Configures authorization, shared file metadata, storage resolvers, and download responses
      */
     public function __construct(
         private AuthorizationService $authorization,
@@ -39,7 +39,7 @@ final readonly class MediaDownloadController
     ) {}
 
     /**
-     * Overi pristup a odesle existujici image nebo generic original jako attachment
+     * Verifies access and sends the existing image or generic original as an attachment
      */
     public function download(int $file, ServerRequestInterface $request): ResponseInterface
     {
@@ -65,7 +65,7 @@ final readonly class MediaDownloadController
     }
 
     /**
-     * Vrati bezpecny uzivatelsky nazev attachmentu z ulozenych metadata
+     * Returns a safe user attachment name from stored metadata
      *
      * @param array<string,mixed> $metadata
      */

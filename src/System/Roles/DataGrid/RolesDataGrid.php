@@ -36,12 +36,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Poskytuje DataGrid roli s neautoritativni presentation dostupnych akci
+ * Provides a DataGrid role with restricted access to available actions
  */
 final readonly class RolesDataGrid implements DataGridProviderInterface
 {
     /**
-     * Nastavuje data, authorization a action presentation prehledu
+     * Sets the data, authorization, and action presentation for the data grid view
      */
     public function __construct(
         private RoleService $roles,
@@ -53,7 +53,7 @@ final readonly class RolesDataGrid implements DataGridProviderInterface
     ) {}
 
     /**
-     * Deklaruje sloupce, status filtr a razeni prehledu
+     * Declares columns, status filter, and the data grid's sort order
      */
     public function dataGridDefinition(): DataGridDefinition
     {
@@ -107,7 +107,7 @@ final readonly class RolesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Urci pravo nutne pro cteni DataGridu
+     * Determines the permission required to read the DataGrid
      */
     public function permission(): string
     {
@@ -115,7 +115,7 @@ final readonly class RolesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Promita filtrovany vysledek do typed radku DataGridu
+     * Projects filtered results into typed DataGrid rows
      */
     public function execute(DataGridQuery $query): DataGridResult
     {
@@ -130,7 +130,7 @@ final readonly class RolesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada radek a neautoritativni viditelnost action podle stavu a opravneni
+     * Constructs and displays the action based on the state and permissions
      *
      * @param array{id:int,code:string,name:string,description:string|null,is_system:int,is_super_admin:int,deleted_at:string|null,user_count:int} $role
      */
@@ -181,7 +181,7 @@ final readonly class RolesDataGrid implements DataGridProviderInterface
     }
 
     /**
-     * Sklada canonical URL editoru role
+     * Constructs the canonical URL for the editor role
      */
     private function editUrl(int $id): string
     {

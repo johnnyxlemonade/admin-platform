@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Authorization;
 
 /**
- * Rozlisuje prezentacni sekce opravneni bez vlivu na jejich vyhodnoceni
+ * Distinguishes presentation sections for permissions without affecting their evaluation
  */
 enum PermissionSection: string
 {

@@ -21,12 +21,12 @@ use Lemonade\Admin\Event\DomainEvent;
 use Lemonade\Framework\Database\Database;
 
 /**
- * Ridi MFA rozhodnuti, finalni kontrolu uzivatele a bezpecne auditni udalosti
+ * Manages MFA decision-making, final user authentication, and secure audit events
  */
 final readonly class MfaAuthenticationService
 {
     /**
-     * Nastavuje MFA policy, credentialy, audit a overeni lokalniho uctu
+     * Configures MFA policy, credentials, audit, and local account verification
      */
     public function __construct(
         private AdminMfaConfiguration $configuration,
@@ -36,7 +36,7 @@ final readonly class MfaAuthenticationService
     ) {}
 
     /**
-     * Rozhodne dalsi krok po uspesnem lokalnim hesle
+     * The next step after successful local password authentication
      */
     public function loginRequirement(AuthenticatedUser $user): string
     {
@@ -52,7 +52,7 @@ final readonly class MfaAuthenticationService
     }
 
     /**
-     * Znovu nacte ucet pro finalni local login a odmitne zmeneny lifecycle
+     * Reloads the account for the final local login and rejects lifecycle changes
      */
     public function eligibleUser(int $userId): ?AuthenticatedUser
     {
@@ -68,7 +68,7 @@ final readonly class MfaAuthenticationService
     }
 
     /**
-     * Zapise MFA enrollment bez citlivych hodnot
+     * Records MFA enrollment without sensitive values
      */
     public function enrolled(int $userId): void
     {
@@ -76,7 +76,7 @@ final readonly class MfaAuthenticationService
     }
 
     /**
-     * Zapise MFA disable bez citlivych hodnot
+     * Records MFA disable without sensitive values
      */
     public function disabled(int $userId): void
     {
@@ -84,7 +84,7 @@ final readonly class MfaAuthenticationService
     }
 
     /**
-     * Zapise administrativni reset bez citlivych hodnot
+     * Writes an administrative reset without sensitive values
      */
     public function reset(int $actorUserId, int $targetUserId): void
     {
@@ -95,7 +95,7 @@ final readonly class MfaAuthenticationService
     }
 
     /**
-     * Zapise pouze terminalni selhani login challenge
+     * Records only terminal login challenge failures
      */
     public function challengeFailed(int $userId): void
     {
@@ -103,7 +103,7 @@ final readonly class MfaAuthenticationService
     }
 
     /**
-     * Zapise self-service MFA udalost se stejnym actorem i cilem
+     * Records a self-service MFA event with the same actor and target
      */
     private function event(string $code, int $userId): void
     {

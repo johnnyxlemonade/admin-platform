@@ -33,12 +33,12 @@ use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Routing\UrlGenerator;
 
 /**
- * Sklada management index, editorove stranky a jejich audience presentation
+ * Creates the management index, editor pages, and their presentation for the target audience
  */
 final readonly class NotificationsModulePageProvider implements ModuleIndexPageProviderInterface, ModuleModalEditorPageProviderInterface
 {
     /**
-     * Nastavuje management DataGrid, audience data a definice modalniho editoru
+     * Configures the DataGrid for management, audience data, and the modal editor definition
      */
     public function __construct(
         private NotificationsDataGrid $grid,
@@ -57,7 +57,7 @@ final readonly class NotificationsModulePageProvider implements ModuleIndexPageP
     }
 
     /**
-     * Pridava publish action jen pro aktera s prislusnym management opravnenim
+     * Adds the publish action only for an actor with the appropriate management permission
      */
     public function index(string $locale): ModulePage
     {
@@ -90,7 +90,7 @@ final readonly class NotificationsModulePageProvider implements ModuleIndexPageP
     }
 
     /**
-     * Sklada modalni definici s rolemi delegovatelnymi aktualnimu aktorovi
+     * Defines a modal definition with delegable roles for the current actor
      */
     public function modalDefinition(EditorLoaded $editor, bool $editing): AdminEditorDefinition
     {
@@ -108,7 +108,7 @@ final readonly class NotificationsModulePageProvider implements ModuleIndexPageP
     }
 
     /**
-     * Sklada modalni create presentation management oznameni
+     * Creates a modal presentation for creating notifications
      */
     public function modalCreate(EditorLoaded $editor, string $locale): ModulePage
     {
@@ -116,7 +116,7 @@ final readonly class NotificationsModulePageProvider implements ModuleIndexPageP
     }
 
     /**
-     * Sklada modalni edit presentation management oznameni
+     * Presents the modal edit presentation management notification
      */
     public function modalEdit(EditorLoaded $editor, string $locale): ModulePage
     {
@@ -124,7 +124,7 @@ final readonly class NotificationsModulePageProvider implements ModuleIndexPageP
     }
 
     /**
-     * Sklada data view modalniho editoru podle create nebo edit rezimu
+     * Builds the modal editor view data for create or edit mode
      */
     private function modalPage(EditorLoaded $editor, string $locale, bool $editing): ModulePage
     {
@@ -154,7 +154,7 @@ final readonly class NotificationsModulePageProvider implements ModuleIndexPageP
     }
 
     /**
-     * Omezuje aktivni role na cilove role povolene delegacni politikou
+     * Limits active roles to target roles permitted by the delegation policy
      *
      * @return list<array{id:int,code:string,name:string,is_super_admin:int}>
      */
