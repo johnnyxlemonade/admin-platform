@@ -23,7 +23,7 @@ use Lemonade\Framework\Database\Database;
  */
 final readonly class LanguageRegistry
 {
-    private const string PUBLIC_LOCALE_SNAPSHOT_CACHE_KEY = 'admin.public-locale-snapshot.v1';
+    private const string PUBLIC_LOCALE_SNAPSHOT_CACHE_KEY = 'admin.public-locale-snapshot.v2';
 
     /**
      * Configures language persistence and shared persistent cache for snapshot public snapshots
@@ -38,15 +38,40 @@ final readonly class LanguageRegistry
      */
     public function publicLocaleSnapshot(): PublicLocaleSnapshot
     {
-        /** @var list<array{code:mixed,enabled:mixed,is_default:mixed}> $rows */
+        return PublicLocaleSnapshot::fromRows($this->publicLocaleRows());
+    }
+
+    /**
+     * Returns enabled public language codes in the configured switcher order
+     *
+     * @return list<string>
+     */
+    public function enabledLocaleCodes(): array
+    {
+        $codes = [];
+        foreach ($this->publicLocaleRows() as $row) {
+            if ((bool) $row['enabled']) {
+                $codes[] = $row['code'];
+            }
+        }
+
+        return $codes;
+    }
+
+    /**
+     * @return list<array{code:string,enabled:int,is_default:int}>
+     */
+    private function publicLocaleRows(): array
+    {
+        /** @var list<array{code:string,enabled:int,is_default:int}> $rows */
         $rows = $this->cache->rememberForever(
             self::PUBLIC_LOCALE_SNAPSHOT_CACHE_KEY,
             fn(): array => $this->database->select(
-                'SELECT code, enabled, is_default FROM system_language',
+                'SELECT code, enabled, is_default FROM system_language ORDER BY sort_order, code',
             ),
         );
 
-        return PublicLocaleSnapshot::fromRows($rows);
+        return $rows;
     }
 
     /**

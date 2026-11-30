@@ -51,8 +51,29 @@ test("respects the field maximum length without a trailing separator", () => {
     assert.equal(normalizeUrlSegment("abc def", 4), "abc");
 });
 
+test("a custom URL can be replaced by typing a hyphenated segment character by character", () => {
+    const input = new FakeElement();
+    input.value = "verejnost";
+    new UrlSegment(input);
+
+    input.value = "";
+    for (const character of "pro-verejnost") {
+        input.value += character;
+        input.listeners.get("input")();
+        if (character === "-") {
+            assert.equal(input.value, "pro-");
+        }
+    }
+    input.listeners.get("change")();
+    assert.equal(input.value, "pro-verejnost");
+
+    input.value += "-";
+    input.listeners.get("input")();
+    input.listeners.get("change")();
+    assert.equal(input.value, "pro-verejnost");
+});
+
 test("normalizes typing, change and paste on the shared field", () => {
-    globalThis.window = { setTimeout: (callback) => callback() };
     const root = new FakeElement();
     const input = new FakeElement();
     input.root = root;
@@ -68,7 +89,7 @@ test("normalizes typing, change and paste on the shared field", () => {
     assert.equal(input.value, "zmena-hodnoty");
 
     input.value = " Vložený / text ";
-    component.handlePaste();
+    input.listeners.get("input")({ inputType: "insertFromPaste" });
     assert.equal(input.value, "vlozeny-text");
 });
 

@@ -144,7 +144,11 @@ final readonly class AdminEditorFieldRenderer
             ? $this->preservedValue($field, $value)
             : '';
 
-        return '<div class="form-check' . ($field->isToggle() ? ' form-switch' : '') . '"><input class="form-check-input' . $this->customClass($field) . '" type="checkbox" value="1"' . $common . $checked . '></div>' . $preservedValue;
+        $uncheckedValue = $field->submitsUnchecked() && !$field->isDisabled() && !$this->readonlyAsDisabled($field)
+            ? '<input name="' . $this->escape($field->name()) . '" type="hidden" value="0" data-lemonade-action-fallback>'
+            : '';
+
+        return $uncheckedValue . '<div class="form-check' . ($field->isToggle() ? ' form-switch' : '') . '"><input class="form-check-input' . $this->customClass($field) . '" type="checkbox" value="1"' . $common . $checked . '></div>' . $preservedValue;
     }
 
     /**

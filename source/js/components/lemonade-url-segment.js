@@ -15,7 +15,7 @@ const replacements = {
     "ł": "l", "đ": "d", "ı": "i"
 };
 
-export function normalizeUrlSegment(value, maximumLength = 180) {
+function editableUrlSegment(value, maximumLength) {
     const normalized = typeof String.prototype.normalize === "function"
         ? String(value || "").normalize("NFKD")
         : String(value || "");
@@ -29,7 +29,11 @@ export function normalizeUrlSegment(value, maximumLength = 180) {
         .trim()
         .replace(/[\s-]+/g, "-");
 
-    return slug.slice(0, Math.max(0, maximumLength)).replace(/-+$/g, "");
+    return slug.slice(0, Math.max(0, maximumLength));
+}
+
+export function normalizeUrlSegment(value, maximumLength = 180) {
+    return editableUrlSegment(value, maximumLength).replace(/-+$/g, "");
 }
 
 export class UrlSegment {
@@ -42,17 +46,15 @@ export class UrlSegment {
         this.source = this.findSource();
         this.handleInput = this.handleInput.bind(this);
         this.handleChange = this.handleChange.bind(this);
-        this.handlePaste = this.handlePaste.bind(this);
         this.handleCompositionStart = () => { this.composing = true; };
         this.handleCompositionEnd = () => {
             this.composing = false;
-            this.normalizeInput(true);
+            this.handleInput();
         };
         this.handleSourceInput = this.handleSourceInput.bind(this);
         this.handleActionSuccess = this.handleActionSuccess.bind(this);
         this.input.addEventListener("input", this.handleInput);
         this.input.addEventListener("change", this.handleChange);
-        this.input.addEventListener("paste", this.handlePaste);
         this.input.addEventListener("compositionstart", this.handleCompositionStart);
         this.input.addEventListener("compositionend", this.handleCompositionEnd);
         this.source?.addEventListener("input", this.handleSourceInput);
@@ -61,14 +63,13 @@ export class UrlSegment {
         if (!this.manual) {
             this.applySource();
         } else {
-            this.normalizeInput(false);
+            this.handleChange();
         }
     }
 
     destroy() {
         this.input.removeEventListener("input", this.handleInput);
         this.input.removeEventListener("change", this.handleChange);
-        this.input.removeEventListener("paste", this.handlePaste);
         this.input.removeEventListener("compositionstart", this.handleCompositionStart);
         this.input.removeEventListener("compositionend", this.handleCompositionEnd);
         this.source?.removeEventListener("input", this.handleSourceInput);
@@ -92,21 +93,15 @@ export class UrlSegment {
         if (this.composing) {
             return;
         }
-        this.normalizeInput(true);
+        this.manual = true;
+        const segment = editableUrlSegment(this.input.value, this.maximumLength());
+        if (segment !== this.input.value) {
+            this.input.value = segment;
+        }
     }
 
     handleChange() {
-        this.normalizeInput(true);
-    }
-
-    handlePaste() {
-        window.setTimeout(() => this.normalizeInput(true), 0);
-    }
-
-    normalizeInput(manual) {
-        if (manual) {
-            this.manual = true;
-        }
+        this.manual = true;
         this.input.value = normalizeUrlSegment(this.input.value, this.maximumLength());
     }
 

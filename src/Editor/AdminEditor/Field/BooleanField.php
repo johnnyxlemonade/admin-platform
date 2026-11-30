@@ -26,6 +26,7 @@ final readonly class BooleanField extends AdminEditorInputFieldDefinition
         AdminEditorFieldCommon $common,
         AdminEditorInputState $input,
         private bool $toggle,
+        private bool $submitUnchecked = false,
     ) {
         parent::__construct($common, $input);
     }
@@ -47,11 +48,24 @@ final readonly class BooleanField extends AdminEditorInputFieldDefinition
     }
 
     /**
+     * Submits an explicit zero when the editable control is unchecked
+     */
+    public function submitUnchecked(): self
+    {
+        return new self($this->common(), $this->input(), $this->toggle, submitUnchecked: true);
+    }
+
+    public function submitsUnchecked(): bool
+    {
+        return $this->submitUnchecked;
+    }
+
+    /**
      * Creates a field with new common data
      */
     protected function withCommon(AdminEditorFieldCommon $common): static
     {
-        return new self($common, $this->input(), $this->toggle);
+        return new self($common, $this->input(), $this->toggle, $this->submitUnchecked);
     }
 
     /**
@@ -59,6 +73,6 @@ final readonly class BooleanField extends AdminEditorInputFieldDefinition
      */
     protected function withInputState(AdminEditorInputState $input): static
     {
-        return new self($this->common(), $input, $this->toggle);
+        return new self($this->common(), $input, $this->toggle, $this->submitUnchecked);
     }
 }

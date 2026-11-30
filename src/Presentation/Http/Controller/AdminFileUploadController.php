@@ -449,11 +449,16 @@ final readonly class AdminFileUploadController
     private function authorizeSession(array $context, bool $requireUsage = true): ?ResponseInterface
     {
         $target = $this->targetContext($context);
+        // Editor authorization loads deferred module contributions, including their file usages
+        if (($response = $this->authorize($target['module'], $target['entity'])) !== null) {
+            return $response;
+        }
+
         if ($requireUsage) {
             $this->usages->require($target['module'], $target['usage']);
         }
 
-        return $this->authorize($target['module'], $target['entity']);
+        return null;
     }
 
     /**

@@ -24,7 +24,9 @@ use Lemonade\Cms\Content\CmsContentInput;
 use Lemonade\Framework\Localization\TranslatorInterface;
 use Lemonade\Framework\Validation\ValidationSchema;
 
-/** Shared root display metadata for nonhierarchical CMS editors. */
+/**
+ * Provides shared root display metadata for nonhierarchical CMS editors
+ */
 final class CmsDisplaySettings
 {
     private function __construct() {}
@@ -69,6 +71,7 @@ final class CmsDisplaySettings
             }
             $columns[] = new FieldColumn(
                 Field::toggle($name, labelKey: 'admin.cms_display.fields.' . $name)
+                    ->submitUnchecked()
                     ->help('', 'admin.cms_display.fields.' . $name . '_help'),
                 md: 6,
             );
@@ -82,6 +85,7 @@ final class CmsDisplaySettings
                     id: 'recommendation-settings',
                     blocks: [new FieldGroupBlock([new FieldColumn(
                         Field::toggle('recommended', labelKey: 'admin.cms_display.fields.recommended')
+                            ->submitUnchecked()
                             ->help('', 'admin.cms_display.fields.recommended_help'),
                         md: 12,
                     )])],

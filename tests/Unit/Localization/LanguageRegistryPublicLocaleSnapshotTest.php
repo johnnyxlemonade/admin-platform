@@ -43,6 +43,7 @@ final class LanguageRegistryPublicLocaleSnapshotTest extends TestCase
         self::assertTrue($snapshot->isEnabledNonDefault('en'));
         self::assertFalse($snapshot->isEnabledNonDefault('cs'));
         self::assertTrue($snapshot->isKnownLocale('de'));
+        self::assertSame(['cs', 'en'], $registry->enabledLocaleCodes());
         self::assertSame(1, $reads);
     }
 
@@ -92,7 +93,7 @@ final class LanguageRegistryPublicLocaleSnapshotTest extends TestCase
         $connection = self::createStub(ConnectionInterface::class);
         $connection->method('select')->willReturnCallback(function (string $sql) use (&$reads): array {
             ++$reads;
-            self::assertSame('SELECT code, enabled, is_default FROM system_language', $sql);
+            self::assertSame('SELECT code, enabled, is_default FROM system_language ORDER BY sort_order, code', $sql);
 
             return [
                 ['code' => 'cs', 'enabled' => 1, 'is_default' => 1],
