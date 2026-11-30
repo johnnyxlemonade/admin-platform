@@ -53,11 +53,13 @@ return [
     'seo' => [
         'tab' => 'SEO',
         'section' => 'Nastavení pro vyhledávače',
-        'section_help' => 'Titulek, popis a adresa stránky pro vyhledávače',
+        'section_help' => 'Titulek, popis, klíčová slova a adresa stránky pro vyhledávače',
         'page_title' => 'Titulek stránky',
         'page_title_help' => 'Doporučená délka je 50–60 znaků. Tento název se zobrazí ve výsledcích vyhledávání.',
         'meta_description' => 'Popis pro vyhledávače',
         'meta_description_help' => 'Doporučená délka je 120–160 znaků. Tento popis se zobrazí ve výsledcích vyhledávání.',
+        'keywords' => 'Klíčová slova',
+        'keywords_help' => 'Jednotlivá klíčová slova oddělte čárkou.',
     ],
 
     'url_segment' => [

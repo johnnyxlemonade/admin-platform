@@ -50,6 +50,12 @@ final class SeoSection
                         md: 12,
                     ),
                     new FieldColumn(
+                        Field::text('keywords', labelKey: 'admin.seo.keywords')
+                            ->attributes(['maxlength' => '180'])
+                            ->help('', 'admin.seo.keywords_help'),
+                        md: 12,
+                    ),
+                    new FieldColumn(
                         Field::urlSegment('url_segment')
                             ->attributes(['maxlength' => '180'])
                             ->prefix($pathPrefix)

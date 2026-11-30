@@ -53,11 +53,13 @@ return [
     'seo' => [
         'tab' => 'SEO',
         'section' => 'Search settings',
-        'section_help' => 'Page title, description and URL for search engines',
+        'section_help' => 'Page title, description, keywords and URL for search engines',
         'page_title' => 'Page title',
         'page_title_help' => 'Recommended length is 50–60 characters. This title appears in search results.',
         'meta_description' => 'Meta description',
         'meta_description_help' => 'Recommended length is 120–160 characters. This description appears in search results.',
+        'keywords' => 'Keywords',
+        'keywords_help' => 'Separate individual keywords with commas.',
     ],
 
     'url_segment' => [
