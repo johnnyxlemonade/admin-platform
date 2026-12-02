@@ -93,6 +93,11 @@ import { Message } from "./lemonade-message.js";
             return form !== null && form.hasAttribute("data-lemonade-submitting");
         }
 
+        /**
+         * Builds the action request from successful form controls
+         *
+         * @returns {object|undefined}
+         */
         getPayload() {
             const formId = this.element.getAttribute("data-lemonade-form");
             if (formId) {
@@ -104,7 +109,7 @@ import { Message } from "./lemonade-message.js";
 
                 const payload = {};
                 const fallbacks = {};
-                Array.prototype.slice.call(form.elements).forEach(function (control) {
+                Array.prototype.slice.call(form.elements).forEach((control) => {
                     if (!control.name || control.disabled || control.name === "_token" || control.name === "LEMONADE_CSRF") {
                         return;
                     }
@@ -118,25 +123,7 @@ import { Message } from "./lemonade-message.js";
                     const values = control.tagName === "SELECT" && control.multiple
                         ? Array.prototype.slice.call(control.options).filter(function (option) { return option.selected; }).map(function (option) { return option.value; })
                         : [control.value];
-                    values.forEach(function (value) {
-                        const array = /^([^\[]+)\[\]$/.exec(control.name);
-                        if (array) {
-                            payload[array[1]] = payload[array[1]] || [];
-                            payload[array[1]].push(value);
-                            return;
-                        }
-                        const nested = /^([^\[]+)\[([^\]]+)\]$/.exec(control.name);
-                        if (nested) {
-                            payload[nested[1]] = payload[nested[1]] || {};
-                            payload[nested[1]][nested[2]] = value;
-                            return;
-                        }
-                        if (Object.prototype.hasOwnProperty.call(payload, control.name)) {
-                            payload[control.name] = Array.isArray(payload[control.name]) ? payload[control.name].concat(value) : [payload[control.name], value];
-                            return;
-                        }
-                        payload[control.name] = value;
-                    });
+                    values.forEach((value) => this.addPayloadValue(payload, control.name, value));
                 });
                 Object.keys(fallbacks).forEach(function (name) {
                     if (!Object.prototype.hasOwnProperty.call(payload, name)) {
@@ -175,6 +162,70 @@ import { Message } from "./lemonade-message.js";
             } catch (error) {
                 return undefined;
             }
+        }
+
+        /**
+         * Adds one form value while expanding supported bracket notation
+         *
+         * @param {object} payload
+         * @param {string} name
+         * @param {string} value
+         * @returns {void}
+         */
+        addPayloadValue(payload, name, value) {
+            const field = /^([^\[\]]+)((?:\[[^\[\]]+\])*)(\[\])?$/.exec(name);
+            if (!field || (field[2] === "" && field[3] === undefined)) {
+                this.addFlatPayloadValue(payload, name, value);
+                return;
+            }
+
+            const path = [field[1], ...Array.from(field[2].matchAll(/\[([^\[\]]+)\]/g), (match) => match[1])];
+            if (path.some((segment) => ["__proto__", "prototype", "constructor"].includes(segment))) {
+                this.addFlatPayloadValue(payload, name, value);
+                return;
+            }
+
+            let target = payload;
+            for (const segment of path.slice(0, -1)) {
+                if (!Object.prototype.hasOwnProperty.call(target, segment)) {
+                    target[segment] = {};
+                } else if (target[segment] === null || typeof target[segment] !== "object" || Array.isArray(target[segment])) {
+                    this.addFlatPayloadValue(payload, name, value);
+                    return;
+                }
+                target = target[segment];
+            }
+
+            const key = path[path.length - 1];
+            if (field[3] !== undefined) {
+                if (!Object.prototype.hasOwnProperty.call(target, key)) {
+                    target[key] = [];
+                } else if (!Array.isArray(target[key])) {
+                    this.addFlatPayloadValue(payload, name, value);
+                    return;
+                }
+                target[key].push(value);
+                return;
+            }
+
+            target[key] = value;
+        }
+
+        /**
+         * Adds one literal form value and preserves duplicate control values
+         *
+         * @param {object} payload
+         * @param {string} name
+         * @param {string} value
+         * @returns {void}
+         */
+        addFlatPayloadValue(payload, name, value) {
+            if (Object.prototype.hasOwnProperty.call(payload, name)) {
+                payload[name] = Array.isArray(payload[name]) ? payload[name].concat(value) : [payload[name], value];
+                return;
+            }
+
+            payload[name] = value;
         }
 
         fullPageCreateEditUrl(response, form) {
