@@ -20,19 +20,22 @@ applications. The host configures branding and the Admin base path.
 
 - PHP 8.3 or newer, tested on PHP 8.3–8.6.
 - PHP extensions `fileinfo`, `mbstring`, `openssl` and `PDO`.
-- Lemonade Framework, CMS Core and Admin Image (`dev-main`).
+- Lemonade Framework, CMS Core and Admin Image `^1.0`.
 
 ## Installation
 
 ```bash
-composer require johnnyxlemonade/admin-platform:dev-main
+composer require johnnyxlemonade/admin-platform:^1.0
 ```
 
 Register `Lemonade\Admin\AdminPackageServiceProvider` in the host. Configure the
-Admin base path and assets, then run migrations and sync permissions. Publish
-the prebuilt Admin assets into the host's public root.
+Admin base path and assets, then run migrations and sync permissions. Build the
+Admin assets from the installed package and publish them into the host's public
+root.
 
 ```bash
+npm --prefix vendor/johnnyxlemonade/admin-platform ci
+npm --prefix vendor/johnnyxlemonade/admin-platform run build
 php vendor/bin/lemonade admin:assets:publish
 ```
 

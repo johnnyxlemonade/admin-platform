@@ -122,7 +122,7 @@ final class SelfPasswordChangeServiceTest extends TestCase
      */
     private function connection(array $user): ConnectionInterface
     {
-        $connection = $this->createMock(ConnectionInterface::class);
+        $connection = self::createStub(ConnectionInterface::class);
         $connection->method('select')->willReturnCallback(static function (string $sql) use ($user): array {
             return str_contains($sql, 'system_user_identity') ? [] : [$user];
         });

@@ -10,9 +10,9 @@
     "ext-openssl": "*",
     "ext-pdo": "*",
     "guzzlehttp/guzzle": "^7.10",
-    "johnnyxlemonade/framework": "dev-main",
-    "johnnyxlemonade/cms-core": "dev-main",
-    "johnnyxlemonade/admin-image": "dev-main",
+    "johnnyxlemonade/framework": "^1.0",
+    "johnnyxlemonade/cms-core": "^1.0",
+    "johnnyxlemonade/admin-image": "^1.0",
     "league/oauth2-client": "^2.9",
     "nyholm/psr7": "^1.8",
     "psr/http-client": "^1.0",
@@ -64,7 +64,5 @@
     "platform": {
       "php": "8.3.0"
     }
-  },
-  "minimum-stability": "dev",
-  "prefer-stable": true
+  }
 }
