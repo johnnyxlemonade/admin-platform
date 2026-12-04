@@ -24,14 +24,14 @@ import { I18n } from "../core/lemonade-i18n.js";
             this.allowCreate = element.multiple && element.hasAttribute("data-lemonade-allow-create");
             this.ordered = element.multiple && element.hasAttribute("data-lemonade-ordered");
             this.clearable = !element.multiple && element.hasAttribute("data-lemonade-clearable");
-            this.emptyOptionLabel = Array.from(element.options).find((option) => option.value === "")?.text || null;
+            this.emptyOptionLabel = this.findEmptyOptionLabel();
             this.createLabelKey = element.getAttribute("data-lemonade-create-label-key") || "admin.select.create";
             this.noResultsKey = element.getAttribute("data-lemonade-no-results-key") || "admin.select.no_results";
             this.page = 1;
             this.query = "";
             this.requestId = 0;
             this.loaded = this.sourceType !== "async";
-            this.localOptions = Array.from(element.options).map(function (option) { return { value: option.value, label: option.text }; });
+            this.localOptions = this.readLocalOptions();
             this.resultOptions = this.localOptions;
             this.stateKey = this.resultOptions.length === 0 ? "admin.select.no_options" : "";
             this.controller = null;
@@ -98,6 +98,7 @@ import { I18n } from "../core/lemonade-i18n.js";
                 EventHelper.on(this.trigger, "keydown", this.keydown.bind(this)),
                 EventHelper.on(this.more, "click", this.nextPage.bind(this)),
                 EventHelper.on(document, "click", this.closeOutside.bind(this)),
+                EventHelper.on(document, "lemonade:locale:changed", this.handleLocaleChange.bind(this)),
                 EventHelper.on(window, "resize", viewportChange),
                 EventHelper.on(document, "scroll", viewportChange, { capture: true }),
                 viewportChange.cancel,
@@ -209,6 +210,28 @@ import { I18n } from "../core/lemonade-i18n.js";
 
         handleViewportChange() {
             this.positionDropdown();
+        }
+
+        handleLocaleChange() {
+            this.emptyOptionLabel = this.findEmptyOptionLabel();
+
+            if (this.sourceType === "static") {
+                this.localOptions = this.readLocalOptions();
+                this.filterLocalOptions(this.query);
+                return;
+            }
+
+            this.render();
+        }
+
+        findEmptyOptionLabel() {
+            return Array.from(this.element.options).find((option) => option.value === "")?.text || null;
+        }
+
+        readLocalOptions() {
+            return Array.from(this.element.options).map(function (option) {
+                return { value: option.value, label: option.text };
+            });
         }
 
         handleInput() {

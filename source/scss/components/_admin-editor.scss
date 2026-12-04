@@ -205,16 +205,19 @@
 }
 
 .admin-shell .admin-editor-sidebar {
+    position: sticky;
+    top: var(--lm-space-4);
     display: flex;
     flex: 0 1 360px;
     flex-direction: column;
+    max-height: calc(var(--lm-viewport-height) - var(--lm-space-6));
     min-width: 260px;
     gap: var(--lm-space-4);
+    overflow-y: auto;
+    @include mixins.lemonade-scrollbar;
 }
 
 .admin-shell .admin-editor-sidebar > .admin-editor-section {
-    position: sticky;
-    top: var(--lm-space-4);
     margin-bottom: 0 !important;
 }
 
@@ -582,7 +585,9 @@
         width: 100%;
     }
 
-    .admin-shell .admin-editor-sidebar > .admin-editor-section {
+    .admin-shell .admin-editor-sidebar {
         position: static;
+        max-height: none;
+        overflow: visible;
     }
 }
