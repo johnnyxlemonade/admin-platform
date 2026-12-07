@@ -19,6 +19,8 @@ use Lemonade\Admin\Auth\AuthenticatedUser;
 use Lemonade\Admin\Auth\AuthenticationService;
 use Lemonade\Admin\Auth\LocalAuthenticationProvider;
 use Lemonade\Admin\Authorization\CurrentPrincipalProviderInterface;
+use Lemonade\Admin\Authorization\PermissionSyncService;
+use Lemonade\Admin\Editor\Lock\EditorLockManager;
 use Lemonade\Admin\Http\Middleware\AdminAuthenticationMiddleware;
 use Lemonade\Admin\Routing\AdminRoutingConfiguration;
 use Lemonade\Framework\Database\Connection\ConnectionInterface;
@@ -135,6 +137,8 @@ final class AdminAuthenticationMiddlewareTest extends TestCase
             $session,
             new Psr17Factory(),
             $this->routing(),
+            (new \ReflectionClass(PermissionSyncService::class))->newInstanceWithoutConstructor(),
+            (new \ReflectionClass(EditorLockManager::class))->newInstanceWithoutConstructor(),
         );
     }
 

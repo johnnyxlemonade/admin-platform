@@ -811,6 +811,23 @@
     .lm-field-builder-canvas [data-builder-layout] {
         position: relative;
     }
+    .lm-field-builder-layout-tabs > .lm-tabs-list {
+        width: 100%;
+        margin-bottom: 10px;
+        overflow-x: auto;
+        .lm-tab {
+            min-width: 120px;
+        }
+    }
+    .lm-field-builder-layout-tabs > .lm-tab-panels {
+        min-width: 0;
+    }
+    .lm-field-builder-tab-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
     // The first drop target stays usable in the shared header gap without shifting the first row.
     .lm-field-builder-canvas [data-builder-layout] > .lm-form-layout-drop-zone:first-child:not(.lm-field-builder-drop-last) {
         position: absolute;
@@ -826,6 +843,7 @@
         gap: 4px;
     }
     .lm-form-layout-row {
+        position: relative;
         padding: 4px;
         border: 1px solid var(--lm-line);
         background: var(--lm-surface-soft);
@@ -1039,6 +1057,11 @@
         button {
             text-align: left;
         }
+    }
+    .lm-field-builder-row-menu {
+        display: block;
+        width: max-content;
+        margin: 0 0 4px auto;
     }
     .lm-field-builder-archived {
         margin-top: 16px;

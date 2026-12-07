@@ -143,13 +143,16 @@ final class RoleModel extends Model
      */
     public function replacePermissions(int $id, array $permissionCodes): void
     {
-        $this->rolePermissionQuery()->where('role_id', $id)->delete();
+        $this->db->query(
+            'DELETE assignments FROM system_role_permission assignments INNER JOIN system_permission permission ON permission.id = assignments.permission_id WHERE assignments.role_id = ? AND permission.deleted_at IS NULL',
+            [$id],
+        );
         if ($permissionCodes === []) {
             return;
         }
 
         $placeholders = implode(', ', array_fill(0, count($permissionCodes), '?'));
-        $this->db->query('INSERT INTO system_role_permission (role_id, permission_id) SELECT ?, id FROM system_permission WHERE code IN (' . $placeholders . ')', [$id, ...$permissionCodes]);
+        $this->db->query('INSERT INTO system_role_permission (role_id, permission_id) SELECT ?, id FROM system_permission WHERE code IN (' . $placeholders . ') AND deleted_at IS NULL', [$id, ...$permissionCodes]);
     }
 
     /**
@@ -182,13 +185,5 @@ final class RoleModel extends Model
         }
 
         return $query;
-    }
-
-    /**
-     * Prepares a query for assigning permissions to a role
-     */
-    private function rolePermissionQuery(): QueryBuilder
-    {
-        return $this->withDeleted()->query()->from('system_role_permission');
     }
 }

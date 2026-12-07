@@ -36,6 +36,7 @@ final class UserPermissionOverrideModel extends Model
             ->select(['p.code', 'up.effect'])
             ->joinOn('system_permission p', 'p.id', '=', 'up.permission_id')
             ->where('up.user_id', $userId)
+            ->where('p.deleted_at', null)
             ->orderBy('p.code')
             ->getArray();
         $overrides = [];
@@ -53,7 +54,10 @@ final class UserPermissionOverrideModel extends Model
      */
     public function replaceForUser(int $userId, array $overrides): void
     {
-        $this->clearForUser($userId);
+        $this->db->query(
+            'DELETE overrides FROM system_user_permission overrides INNER JOIN system_permission permission ON permission.id = overrides.permission_id WHERE overrides.user_id = ? AND permission.deleted_at IS NULL',
+            [$userId],
+        );
         if ($overrides === []) {
             return;
         }
@@ -61,6 +65,7 @@ final class UserPermissionOverrideModel extends Model
         $permissionRows = $this->permissionQuery()
             ->select(['id', 'code'])
             ->whereIn('code', array_keys($overrides))
+            ->where('deleted_at', null)
             ->getArray();
         $permissionIds = [];
         foreach ($permissionRows as $permission) {

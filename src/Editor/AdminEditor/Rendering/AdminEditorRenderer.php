@@ -26,6 +26,7 @@ use Lemonade\Admin\Editor\AdminEditor\Header\AdminEditorHeaderContextItem;
 use Lemonade\Admin\Editor\AdminEditor\Header\AdminEditorHeaderDefinition;
 use Lemonade\Admin\Editor\AdminEditor\Layout\AdminEditorSidebarDefinition;
 use Lemonade\Admin\Editor\AdminEditor\Layout\AdminEditorTab;
+use Lemonade\Admin\Editor\AdminEditor\Layout\AdminEditorTabsBlock;
 use Lemonade\Admin\Editor\AdminEditor\Layout\CustomViewBlock;
 use Lemonade\Admin\Editor\AdminEditor\Layout\FieldColumn;
 use Lemonade\Admin\Editor\AdminEditor\Layout\FieldGroupBlock;
@@ -195,10 +196,21 @@ final readonly class AdminEditorRenderer
         if ($editor->tabs() === []) {
             return '';
         }
+
+        return $this->tabList($editor->id(), $editor->tabs());
+    }
+
+    /**
+     * Renders one scoped list of tab controls
+     *
+     * @param list<AdminEditorTab> $tabs
+     */
+    private function tabList(string $scope, array $tabs): string
+    {
         $html = '<div class="lm-tabs-list" role="tablist">';
-        foreach ($editor->tabs() as $tab) {
+        foreach ($tabs as $tab) {
             $active = $tab->default();
-            $html .= '<button id="' . $this->escape($this->tabButtonId($editor, $tab)) . '" class="lm-tab' . ($active ? ' is-active' : '') . '" type="button" role="tab" aria-controls="' . $this->escape($this->tabPaneId($editor, $tab)) . '" aria-selected="' . ($active ? 'true' : 'false') . '" tabindex="' . ($active ? '0' : '-1') . '"' . $this->translationAttribute($tab->labelKey()) . '>' . $this->escape($this->text($tab->label(), $tab->labelKey()));
+            $html .= '<button id="' . $this->escape($this->tabButtonId($scope, $tab)) . '" class="lm-tab' . ($active ? ' is-active' : '') . '" type="button" role="tab" aria-controls="' . $this->escape($this->tabPaneId($scope, $tab)) . '" aria-selected="' . ($active ? 'true' : 'false') . '" tabindex="' . ($active ? '0' : '-1') . '"' . $this->translationAttribute($tab->labelKey()) . '>' . $this->escape($this->text($tab->label(), $tab->labelKey()));
             $badge = $tab->badge();
             if ($badge !== null) {
                 $html .= '<span class="tab-count">' . $this->escape($badge) . '</span>';
@@ -224,7 +236,7 @@ final readonly class AdminEditorRenderer
         }
 
         $tabs = $this->tabs($editor);
-        $panels = $this->tabContent($editor, $context, $form);
+        $panels = $this->tabContent($editor->id(), $editor->tabs(), $editor, $context, $form);
         return '<div class="lm-tabs admin-editor-tabs" data-lemonade-tabs data-lemonade-tabs-overflow>' . $tabs . $this->layout($panels, $sidebar, $editor, $context, $form, afterTabs: true) . '</div>';
     }
 
@@ -252,15 +264,19 @@ final readonly class AdminEditorRenderer
 
     /**
      * Processes the value of the tabContent in the editor configuration
+     *
+     * @param list<AdminEditorTab> $tabs
      */
     private function tabContent(
+        string $scope,
+        array $tabs,
         AdminEditorDefinition $editor,
         AdminEditorRenderContext $context,
         AdminActionFormDefinition $form,
     ): string {
         $html = '<div class="lm-tab-panels">';
-        foreach ($editor->tabs() as $tab) {
-            $html .= '<section class="lm-tab-panel" id="' . $this->escape($this->tabPaneId($editor, $tab)) . '" role="tabpanel" aria-labelledby="' . $this->escape($this->tabButtonId($editor, $tab)) . '"' . ($tab->default() ? '' : ' hidden') . '>' . $this->blocks($tab->blocks(), $editor, $context, $form) . '</section>';
+        foreach ($tabs as $tab) {
+            $html .= '<section class="lm-tab-panel" id="' . $this->escape($this->tabPaneId($scope, $tab)) . '" role="tabpanel" aria-labelledby="' . $this->escape($this->tabButtonId($scope, $tab)) . '"' . ($tab->default() ? '' : ' hidden') . '>' . $this->blocks($tab->blocks(), $editor, $context, $form) . '</section>';
         }
         return $html . '</div>';
     }
@@ -293,10 +309,32 @@ final readonly class AdminEditorRenderer
                 $html .= $this->section($block, $editor, $context, $form);
                 continue;
             }
+            if ($block instanceof AdminEditorTabsBlock) {
+                $html .= $this->nestedTabs($block, $editor, $context, $form);
+                continue;
+            }
 
             throw new \LogicException(sprintf('Unsupported AdminEditor block "%s".', $block::class));
         }
         return $html;
+    }
+
+    /**
+     * Renders nested tabs through the same tab markup and component lifecycle
+     */
+    private function nestedTabs(
+        AdminEditorTabsBlock $block,
+        AdminEditorDefinition $editor,
+        AdminEditorRenderContext $context,
+        AdminActionFormDefinition $form,
+    ): string {
+        $scope = $editor->id() . '-tabs-' . $block->id();
+        $tabs = $block->tabs();
+
+        return '<div class="lm-tabs admin-editor-nested-tabs" data-lemonade-tabs data-lemonade-tabs-overflow>'
+            . $this->tabList($scope, $tabs)
+            . $this->tabContent($scope, $tabs, $editor, $context, $form)
+            . '</div>';
     }
 
     /**
@@ -456,17 +494,17 @@ final readonly class AdminEditorRenderer
     /**
      * Processes the tabPaneId value in the editor configuration
      */
-    private function tabPaneId(AdminEditorDefinition $editor, AdminEditorTab $tab): string
+    private function tabPaneId(string $scope, AdminEditorTab $tab): string
     {
-        return $editor->id() . '-tab-' . $tab->id();
+        return $scope . '-tab-' . $tab->id();
     }
 
     /**
      * Handles the value of tabbuttonid in the editor configuration
      */
-    private function tabButtonId(AdminEditorDefinition $editor, AdminEditorTab $tab): string
+    private function tabButtonId(string $scope, AdminEditorTab $tab): string
     {
-        return $editor->id() . '-tab-button-' . $tab->id();
+        return $scope . '-tab-button-' . $tab->id();
     }
 
     /**

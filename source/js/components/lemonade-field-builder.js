@@ -10,7 +10,9 @@
  * @license   Apache-2.0 - see LICENSE
  */
 import { I18n } from "../core/lemonade-i18n.js";
+import { Modal } from "./lemonade-modal.js";
 import { Sortable } from "./lemonade-sortable.js";
+import { Tabs } from "./lemonade-tabs.js";
 import { normalizeUrlSegment } from "./lemonade-url-segment.js";
 import { mountComponents, destroyComponents } from "../lemonade-admin-components.js";
 import { FieldBuilderItemEditor } from "./lemonade-field-builder-item-editor.js";
@@ -78,7 +80,7 @@ export class FieldBuilder {
      * @returns {object|null}
      */
     get modal() {
-        return this.itemEditor.modal;
+        return this.tabModal || this.itemEditor.modal;
     }
 
     /**
@@ -88,6 +90,10 @@ export class FieldBuilder {
      */
     resetState() {
         this.state = JSON.parse(this.input.value);
+        this.state.tabs = Array.isArray(this.state.tabs) ? this.state.tabs : [];
+        this.activeTab = this.state.tabs.some((tab) => tab.key === this.activeTab)
+            ? this.activeTab
+            : this.state.tabs[0]?.key;
         this.selected = this.state.fields.find((field) => !field.archived)?.key;
     }
 
@@ -109,6 +115,7 @@ export class FieldBuilder {
         this.layout.addEventListener("dragend", () => this.handleLayoutDragEnd(), options);
         this.layout.addEventListener("lemonade:sortable:change", (event) => this.sorted(event), options);
         this.layout.addEventListener("lemonade:sortable:drop-zone", (event) => this.handleLayoutDropZone(event), options);
+        this.layout.addEventListener("lemonade:tabs:activated", (event) => this.handleLayoutTabActivated(event), options);
         this.inspector.addEventListener("input", (event) => this.inspect(event), options);
         this.inspector.addEventListener("change", (event) => this.inspect(event), options);
         this.form.addEventListener("lemonade:dirty-state:discard", () => this.handleDiscard(), options);
@@ -168,9 +175,10 @@ export class FieldBuilder {
             return;
         }
         event.preventDefault();
-        const position = event.target.closest("[data-position]")?.dataset.position;
-        const rowIndex = position === undefined ? this.state.rows.length : Number(position);
-        this.add(this.dragKind, rowIndex);
+        const target = event.target.closest("[data-position]");
+        const position = target === null ? null : Number(target.dataset.position);
+        const tabKey = target?.dataset.tab || this.activeTab;
+        this.add(this.dragKind, position, tabKey);
         this.dragKind = null;
     }
 
@@ -214,10 +222,24 @@ export class FieldBuilder {
         for (const row of this.state.rows) {
             row.columns = row.columns.filter((column) => column.field !== field.key);
         }
-        this.state.rows.splice(Number(event.target.dataset.position), 0, {
+        this.insertRow({
             columns: [{ field: field.key, span: Number(field.span || 12) }],
-        });
+            ...(event.target.dataset.tab ? { tab: event.target.dataset.tab } : {}),
+        }, Number(event.target.dataset.position), event.target.dataset.tab);
         this.changed();
+    }
+
+    /**
+     * Remembers the active layout tab selected by the shared tabs component
+     *
+     * @param {CustomEvent} event
+     * @returns {void}
+     */
+    handleLayoutTabActivated(event) {
+        const tabKey = event.target.dataset.builderTabPanel;
+        if (tabKey) {
+            this.activeTab = tabKey;
+        }
     }
 
     /**
@@ -227,6 +249,7 @@ export class FieldBuilder {
      */
     handleDiscard() {
         this.itemEditor.close();
+        this.tabModal?.close();
         this.resetState();
         this.render();
         this.showInspector();
@@ -284,10 +307,11 @@ export class FieldBuilder {
      * Adds one field at a selected layout row position
      *
      * @param {string} kind
-     * @param {number} position
+     * @param {number|null} position
+     * @param {string|null} tabKey
      * @returns {void}
      */
-    add(kind, position = this.state.rows.length) {
+    add(kind, position = null, tabKey = this.activeTab) {
         const template = this.root.querySelector(`[data-builder-inspector-template="${kind}"]`);
         const localizable = template.content.querySelector('[name="localized"]') !== null;
         const field = {
@@ -308,10 +332,42 @@ export class FieldBuilder {
             field.decimal_places = 2;
         }
         this.state.fields.push(field);
-        this.state.rows.splice(position, 0, { columns: [{ field: field.key, span: 12 }] });
+        this.insertRow({ columns: [{ field: field.key, span: 12 }] }, position, tabKey);
         this.selected = field.key;
         this.changed();
         this.showInspector();
+    }
+
+    /**
+     * Inserts a row at a local position in the selected tab or flat layout
+     *
+     * @param {object} row
+     * @param {number|null} position
+     * @param {string|null} tabKey
+     * @returns {void}
+     */
+    insertRow(row, position = null, tabKey = this.activeTab) {
+        if (this.state.tabs.length === 0) {
+            this.state.rows.splice(position ?? this.state.rows.length, 0, row);
+            return;
+        }
+
+        const selectedTab = this.state.tabs.some((tab) => tab.key === tabKey)
+            ? tabKey
+            : this.state.tabs[0].key;
+        row.tab = selectedTab;
+        const tabRows = this.state.rows
+            .map((item, index) => ({ item: item, index: index }))
+            .filter((entry) => entry.item.tab === selectedTab);
+        if (position !== null && position < tabRows.length) {
+            this.state.rows.splice(tabRows[position].index, 0, row);
+            return;
+        }
+        if (tabRows.length > 0) {
+            this.state.rows.splice(tabRows[tabRows.length - 1].index + 1, 0, row);
+            return;
+        }
+        this.state.rows.push(row);
     }
 
     /**
@@ -321,6 +377,20 @@ export class FieldBuilder {
      */
     changed() {
         this.state.rows = this.state.rows.filter((row) => row.columns.length);
+        if (this.state.tabs.length > 0) {
+            const tabKeys = new Set(this.state.tabs.map((tab) => tab.key));
+            const fallbackTab = this.state.tabs[0].key;
+            this.state.rows.forEach((row) => {
+                if (!tabKeys.has(row.tab)) {
+                    row.tab = fallbackTab;
+                }
+            });
+            this.state.rows = this.state.tabs.flatMap(
+                (tab) => this.state.rows.filter((row) => row.tab === tab.key),
+            );
+        } else {
+            this.state.rows.forEach((row) => delete row.tab);
+        }
         const order = this.state.rows.flatMap((row) => row.columns.map((column) => column.field));
         const position = (field) => {
             const index = order.indexOf(field.key);
@@ -333,13 +403,27 @@ export class FieldBuilder {
     }
 
     /**
-     * Applies the current shared Sortable order to builder state
+     * Applies the current shared Sortable order to tabs or layout rows
      *
      * @param {CustomEvent} event
      * @returns {void}
      */
     sorted(event) {
         event.stopPropagation();
+        if (event.target.matches("[data-builder-tab-list]")) {
+            const tabsByKey = new Map(this.state.tabs.map((tab) => [tab.key, tab]));
+            const orderedTabs = event.detail.orderedIds
+                .map((tabKey) => tabsByKey.get(tabKey))
+                .filter((tab) => tab !== undefined);
+            if (orderedTabs.length !== this.state.tabs.length) {
+                this.render();
+                return;
+            }
+            this.state.tabs = orderedTabs;
+            this.changed();
+            return;
+        }
+
         const rows = [...this.layout.querySelectorAll("[data-builder-row]")].map((node) => {
             const original = this.state.rows[Number(node.dataset.builderRow)];
             const columns = [...node.querySelectorAll(":scope > [data-lemonade-sortable-item]")]
@@ -454,8 +538,11 @@ export class FieldBuilder {
      * @returns {void}
      */
     move(fieldKey, offset) {
-        const positions = this.state.rows.flatMap((row) => row.columns.map(
-            (column, index) => ({ row, column, index }),
+        const rows = this.state.tabs.length === 0
+            ? this.state.rows
+            : this.state.rows.filter((row) => row.tab === this.activeTab);
+        const positions = rows.flatMap((row) => row.columns.map(
+            (column, index) => ({ row: row, column: column, index: index }),
         ));
         const index = positions.findIndex((item) => item.column.field === fieldKey);
         const source = positions[index];
@@ -514,7 +601,10 @@ export class FieldBuilder {
         const row = this.state.rows[index];
         const column = row.columns.find((item) => item.field === fieldKey);
         row.columns = row.columns.filter((item) => item !== column);
-        this.state.rows.splice(index + 1, 0, { columns: [column] });
+        this.state.rows.splice(index + 1, 0, {
+            columns: [column],
+            ...(row.tab ? { tab: row.tab } : {}),
+        });
         this.changed();
         this.focusHandle(fieldKey);
     }
@@ -525,11 +615,18 @@ export class FieldBuilder {
      * @returns {void}
      */
     render() {
+        Tabs.destroy(this.layout);
         Sortable.destroy(this.layout);
         this.list.replaceChildren();
         this.layout.replaceChildren();
+        this.layout.classList.remove("lm-tabs", "lm-field-builder-layout-tabs");
+        this.layout.removeAttribute("data-lemonade-tabs");
         this.renderArchivedFields();
 
+        if (this.state.tabs.length > 0) {
+            this.renderTabbedLayout();
+            return;
+        }
         if (!this.state.rows.length) {
             this.layout.append(this.emptyState("window-plus", "empty_title", "empty", true));
             return;
@@ -543,6 +640,264 @@ export class FieldBuilder {
             );
         });
         Sortable.mount(this.layout);
+    }
+
+    /**
+     * Renders configured layout tabs and their complete in-DOM row panels
+     *
+     * @returns {void}
+     */
+    renderTabbedLayout() {
+        this.layout.classList.add("lm-tabs", "lm-field-builder-layout-tabs");
+        this.layout.dataset.lemonadeTabs = "";
+        const tabList = element("div", "lm-tabs-list");
+        tabList.setAttribute("role", "tablist");
+        tabList.dataset.builderTabList = "";
+        tabList.dataset.lemonadeSortable = "";
+        tabList.dataset.lemonadeSortableAxis = "horizontal";
+        const panels = element("div", "lm-tab-panels");
+
+        for (const tab of this.state.tabs) {
+            const active = tab.key === this.activeTab;
+            const panelId = `${this.input.id}-layout-${tab.key}`;
+            const buttonId = `${panelId}-button`;
+            const control = element("button", `lm-tab${active ? " is-active" : ""}`);
+            control.type = "button";
+            control.id = buttonId;
+            control.dataset.lemonadeSortableItem = tab.key;
+            control.setAttribute("role", "tab");
+            control.setAttribute("aria-controls", panelId);
+            control.setAttribute("aria-selected", String(active));
+            control.tabIndex = active ? 0 : -1;
+            const handle = element("span");
+            handle.dataset.lemonadeSortableHandle = "";
+            handle.setAttribute("aria-hidden", "true");
+            handle.append(element("i", "bi bi-grip-vertical"));
+            control.append(handle, document.createTextNode(tab.name));
+            tabList.append(control);
+
+            const panel = element("section", "lm-tab-panel");
+            panel.id = panelId;
+            panel.dataset.builderTabPanel = tab.key;
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", buttonId);
+            panel.hidden = !active;
+            this.renderTabRows(panel, tab);
+            panels.append(panel);
+        }
+
+        this.layout.append(tabList, this.createTabActions(), panels);
+        Tabs.create(this.layout);
+        Sortable.mount(this.layout);
+    }
+
+    /**
+     * Renders rows belonging to one layout tab while preserving global row identities
+     *
+     * @param {HTMLElement} panel
+     * @param {object} tab
+     * @returns {void}
+     */
+    renderTabRows(panel, tab) {
+        const rows = this.state.rows
+            .map((row, index) => ({ row: row, index: index }))
+            .filter((entry) => entry.row.tab === tab.key);
+        const layout = element("div", "lm-form-layout-rows");
+        if (rows.length === 0) {
+            layout.append(this.emptyState("window-plus", "tab_empty_title", "tab_empty", true));
+            panel.append(layout);
+            return;
+        }
+
+        layout.append(this.createLayoutDropZone(0, tab.key, false));
+        rows.forEach((entry, position) => {
+            layout.append(
+                this.createLayoutRow(entry.row, entry.index),
+                this.createLayoutDropZone(position + 1, tab.key, position === rows.length - 1),
+            );
+        });
+        panel.append(layout);
+    }
+
+    /**
+     * Creates controls for the active layout tab
+     *
+     * @returns {HTMLElement}
+     */
+    createTabActions() {
+        const actions = element("div", "lm-field-builder-tab-actions");
+        const activeIndex = this.state.tabs.findIndex((tab) => tab.key === this.activeTab);
+        actions.append(
+            this.action("add_tab", () => this.editTab(), "btn btn-outline-primary btn-sm", "plus-lg"),
+            this.action("rename_tab", () => this.editTab(this.state.tabs[activeIndex]), "btn btn-light btn-sm", "pencil"),
+            this.action("move_tab_left", () => this.moveTab(activeIndex, -1), "btn btn-light btn-sm", "arrow-left"),
+            this.action("move_tab_right", () => this.moveTab(activeIndex, 1), "btn btn-light btn-sm", "arrow-right"),
+            this.action("remove_tab", () => this.removeTab(this.state.tabs[activeIndex]), "btn btn-outline-danger btn-sm", "trash"),
+        );
+        actions.children[2].disabled = activeIndex <= 0;
+        actions.children[3].disabled = activeIndex < 0 || activeIndex >= this.state.tabs.length - 1;
+        return actions;
+    }
+
+    /**
+     * Opens the shared modal for creating or renaming one layout tab
+     *
+     * @param {object|null} tab
+     * @returns {void}
+     */
+    editTab(tab = null) {
+        this.tabModal?.destroy();
+        const modal = Modal.create({ size: "small", centered: true });
+        const content = element("div", "lm-field-builder-options");
+        const heading = element("div", "lm-field-builder-modal-heading");
+        const title = this.textNode("h2", tab === null ? "add_tab" : "rename_tab", "h5");
+        title.dataset.lemonadeModalTitle = "";
+        const close = button("", () => modal.close(), "btn lm-field-builder-icon-button");
+        close.append(element("i", "bi bi-x-lg"), this.textNode("span", "cancel", "visually-hidden"));
+        heading.append(title, close);
+
+        const field = this.root.querySelector("[data-builder-tab-template]").content.cloneNode(true);
+        const input = field.querySelector("input");
+        input.removeAttribute("name");
+        input.value = tab?.name || "";
+        const error = element("p", "text-danger");
+        error.setAttribute("role", "alert");
+        const actions = element("div", "lm-field-builder-modal-footer");
+        actions.append(
+            this.action("cancel", () => modal.close()),
+            this.action("apply", () => this.applyTab(modal, input, error, tab), "btn btn-primary btn-sm"),
+        );
+        content.append(heading, field, error, actions);
+
+        modal.setContent(content);
+        modal.element.addEventListener("close", () => {
+            modal.destroy();
+            if (this.tabModal === modal) {
+                this.tabModal = null;
+            }
+        }, { once: true });
+        this.tabModal = modal;
+        modal.open({ initialFocus: () => input });
+    }
+
+    /**
+     * Applies a valid tab name and creates the first tabbed layout when needed
+     *
+     * @param {Modal} modal
+     * @param {HTMLInputElement} input
+     * @param {HTMLElement} error
+     * @param {object|null} tab
+     * @returns {void}
+     */
+    applyTab(modal, input, error, tab) {
+        const name = input.value.trim();
+        if (name === "" || Array.from(name).length > 180) {
+            error.textContent = this.labels.invalid_tab_name;
+            input.focus();
+            return;
+        }
+
+        if (tab === null) {
+            const tabKey = key();
+            this.state.tabs.push({ key: tabKey, name: name });
+            if (this.state.tabs.length === 1) {
+                this.state.rows.forEach((row) => {
+                    row.tab = tabKey;
+                });
+            }
+            this.activeTab = tabKey;
+        } else {
+            tab.name = name;
+        }
+        this.status.textContent = "";
+        this.changed();
+        modal.close();
+    }
+
+    /**
+     * Reorders one layout tab and its rows
+     *
+     * @param {number} index
+     * @param {number} offset
+     * @returns {void}
+     */
+    moveTab(index, offset) {
+        const target = index + offset;
+        if (index < 0 || target < 0 || target >= this.state.tabs.length) {
+            return;
+        }
+        [this.state.tabs[index], this.state.tabs[target]] = [
+            this.state.tabs[target],
+            this.state.tabs[index],
+        ];
+        this.changed();
+    }
+
+    /**
+     * Removes an empty tab or returns the last tab to the flat layout
+     *
+     * @param {object} tab
+     * @returns {void}
+     */
+    removeTab(tab) {
+        const rows = this.state.rows.filter((row) => row.tab === tab.key);
+        if (this.state.tabs.length > 1 && rows.length > 0) {
+            this.status.textContent = this.labels.tab_not_empty;
+            return;
+        }
+
+        if (this.state.tabs.length === 1) {
+            this.state.tabs = [];
+            this.state.rows.forEach((row) => delete row.tab);
+            this.activeTab = null;
+        } else {
+            const index = this.state.tabs.indexOf(tab);
+            this.state.tabs = this.state.tabs.filter((item) => item !== tab);
+            this.activeTab = this.state.tabs[Math.min(index, this.state.tabs.length - 1)].key;
+        }
+        this.status.textContent = "";
+        this.changed();
+    }
+
+    /**
+     * Moves one field into its own row in another layout tab
+     *
+     * @param {string} fieldKey
+     * @param {string} tabKey
+     * @returns {void}
+     */
+    moveFieldToTab(fieldKey, tabKey) {
+        let column = null;
+        for (const row of this.state.rows) {
+            const candidate = row.columns.find((item) => item.field === fieldKey);
+            if (candidate) {
+                column = candidate;
+                row.columns = row.columns.filter((item) => item !== candidate);
+                break;
+            }
+        }
+        if (!column) {
+            return;
+        }
+
+        this.activeTab = tabKey;
+        this.insertRow({ columns: [column] }, null, tabKey);
+        this.changed();
+        this.focusHandle(fieldKey);
+    }
+
+    /**
+     * Moves one complete row into another layout tab
+     *
+     * @param {object} row
+     * @param {string} tabKey
+     * @returns {void}
+     */
+    moveRowToTab(row, tabKey) {
+        this.state.rows = this.state.rows.filter((item) => item !== row);
+        this.activeTab = tabKey;
+        this.insertRow(row, null, tabKey);
+        this.changed();
     }
 
     /**
@@ -567,10 +922,12 @@ export class FieldBuilder {
      * Creates one drop zone between layout rows
      *
      * @param {number} position
+     * @param {string|null} tabKey
+     * @param {boolean|null} lastInLayout
      * @returns {HTMLElement}
      */
-    createLayoutDropZone(position) {
-        const last = position === this.state.rows.length;
+    createLayoutDropZone(position, tabKey = null, lastInLayout = null) {
+        const last = lastInLayout ?? position === this.state.rows.length;
         const className = `lm-form-layout-drop-zone${last ? " lm-field-builder-drop-last" : ""}`;
         const zone = element("div", className);
         if (last) {
@@ -582,6 +939,9 @@ export class FieldBuilder {
         zone.dataset.lemonadeSortableDropZone = "";
         zone.dataset.lemonadeSortableGroup = this.input.id;
         zone.dataset.position = position;
+        if (tabKey !== null) {
+            zone.dataset.tab = tabKey;
+        }
         return zone;
     }
 
@@ -602,8 +962,33 @@ export class FieldBuilder {
         for (const column of row.columns) {
             columns.append(this.createLayoutColumn(column));
         }
+        if (this.state.tabs.length > 1) {
+            shell.append(this.createRowMenu(row));
+        }
         shell.append(columns);
         return shell;
+    }
+
+    /**
+     * Creates row-level actions for moving a complete row between tabs
+     *
+     * @param {object} row
+     * @returns {HTMLElement}
+     */
+    createRowMenu(row) {
+        const menu = element("details", "lm-field-builder-menu lm-field-builder-row-menu");
+        const summary = element("summary");
+        summary.setAttribute("aria-label", this.labels.row_actions);
+        summary.append(element("i", "bi bi-three-dots"));
+        const actions = element("div");
+        this.state.tabs.filter((tab) => tab.key !== row.tab).forEach((tab) => {
+            actions.append(button(
+                this.labels.move_to_tab.replace("{tab}", tab.name),
+                () => this.moveRowToTab(row, tab.key),
+            ));
+        });
+        menu.append(summary, actions);
+        return menu;
     }
 
     /**
@@ -693,6 +1078,16 @@ export class FieldBuilder {
             this.action("move_down", () => this.move(field.key, 1)),
             this.action("own_row", () => this.ownRow(field.key)),
         );
+        if (this.state.tabs.length === 0) {
+            actions.append(this.action("add_tab", () => this.editTab()));
+        } else {
+            this.state.tabs.filter((tab) => tab.key !== this.activeTab).forEach((tab) => {
+                actions.append(button(
+                    this.labels.move_to_tab.replace("{tab}", tab.name),
+                    () => this.moveFieldToTab(field.key, tab.key),
+                ));
+            });
+        }
         menu.append(summary, actions);
         return menu;
     }
@@ -809,7 +1204,7 @@ export class FieldBuilder {
      */
     restoreField(field) {
         field.archived = false;
-        this.state.rows.push({ columns: [{ field: field.key, span: 12 }] });
+        this.insertRow({ columns: [{ field: field.key, span: 12 }] });
         this.changed();
         this.showInspector();
     }
@@ -1042,10 +1437,13 @@ export class FieldBuilder {
      */
     async destroy() {
         this.abort.abort();
+        this.tabModal?.destroy();
+        this.tabModal = null;
         this.itemEditor.destroy();
         await this.inspectorQueue;
         this.unbindRichText?.();
         await destroyComponents(this.inspector);
+        Tabs.destroy(this.layout);
         Sortable.destroy(this.layout);
     }
 }

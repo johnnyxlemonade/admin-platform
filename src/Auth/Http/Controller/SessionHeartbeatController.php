@@ -16,6 +16,7 @@ namespace Lemonade\Admin\Auth\Http\Controller;
 
 use Lemonade\Admin\Auth\AdminSessionState;
 use Lemonade\Admin\Auth\AuthenticationService;
+use Lemonade\Admin\Editor\Lock\EditorLockManager;
 use Lemonade\Admin\Http\Middleware\AdminAuthenticationMiddleware;
 use Lemonade\Framework\Http\HttpStatus;
 use Nyholm\Psr7\Factory\Psr17Factory;
@@ -31,6 +32,7 @@ final readonly class SessionHeartbeatController
      */
     public function __construct(
         private AuthenticationService $authentication,
+        private EditorLockManager $editorLocks,
         private Psr17Factory $responses,
     ) {}
 
@@ -46,6 +48,8 @@ final readonly class SessionHeartbeatController
 
             return AdminAuthenticationMiddleware::unauthenticatedApiResponse($this->responses);
         }
+
+        $this->editorLocks->heartbeatCurrentUser();
 
         return $this->responses->createResponse(HttpStatus::NO_CONTENT->value);
     }

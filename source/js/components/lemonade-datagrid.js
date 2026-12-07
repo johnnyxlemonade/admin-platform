@@ -1224,8 +1224,12 @@ import { StorageHelper } from "../core/lemonade-storage-helper.js";
                 if (part.type === "datetime") {
                     const time = document.createElement("time");
                     time.dateTime = part.value || "";
-                    time.setAttribute("data-lemonade-i18n-datetime", "");
-                    time.textContent = part.value || "";
+                    if (typeof part.displayValue === "string") {
+                        time.textContent = part.displayValue;
+                    } else {
+                        time.setAttribute("data-lemonade-i18n-datetime", "");
+                        time.textContent = part.value || "";
+                    }
                     cell.appendChild(time);
                     return;
                 }

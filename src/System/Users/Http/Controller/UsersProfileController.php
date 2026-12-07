@@ -147,8 +147,6 @@ final readonly class UsersProfileController
             );
         }
 
-        $this->locks->release('system.users', (string) $userId);
-
         return $this->responses->redirect($this->profileUrl());
     }
 
@@ -257,7 +255,7 @@ final readonly class UsersProfileController
         }
 
         if ($section === 'basic') {
-            $this->locks->acquire('system.users', (string) $userId);
+            $this->locks->acquireEditor('system.users', (string) $userId);
         }
 
         return $this->renderProfile(

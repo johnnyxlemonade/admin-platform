@@ -130,8 +130,13 @@
 }
 
 .admin-shell .lm-select-token-remove {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
     font-size: var(--lm-font-size-15);
     line-height: var(--lm-line-height-icon);
+    cursor: pointer;
 }
 
 .lm-select-dropdown {

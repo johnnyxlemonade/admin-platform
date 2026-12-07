@@ -47,15 +47,6 @@ final readonly class EditorLockRouteRegistrar implements AdminRouteRegistrarInte
     public function registerRoutes(Router $router): void
     {
         $router->postNamed(
-            name: 'admin.api.editor.cleanup',
-            path: '/api/editor/cleanup',
-            action: ControllerAction::for(
-                controllerClass: EditorLockController::class,
-                method: 'cleanup',
-            ),
-        )->middleware(AdminAuthenticationMiddleware::class, CsrfMiddleware::class);
-
-        $router->postNamed(
             name: 'admin.api.editor.release',
             path: '/api/editor/{module}/{id}/release',
             action: ControllerAction::for(

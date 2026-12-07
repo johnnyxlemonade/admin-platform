@@ -86,7 +86,6 @@ final class AdminRoutingConfigurationTest extends TestCase
         self::assertSame($basePath . '/api/modal/languages/create', $router->url('admin.api.modal.create', ['module' => 'languages']));
         self::assertSame($basePath . '/api/modal/languages/15/edit', $router->url('admin.api.modal.edit', ['module' => 'languages', 'id' => 15]));
         self::assertSame($basePath . '/api/editor/languages/15/release', $router->url('admin.api.editor.release', ['module' => 'languages', 'id' => 15]));
-        self::assertSame($basePath . '/api/editor/cleanup', $router->url('admin.api.editor.cleanup'));
         self::assertSame($basePath . '/api/notifications/indicator', $router->url('admin.api.notifications.indicator'));
         self::assertSame($basePath . '/api/session/heartbeat', $router->url('admin.session.heartbeat'));
         self::assertSame($basePath . '/login', $router->url('admin.login'));

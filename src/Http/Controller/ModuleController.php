@@ -192,7 +192,6 @@ final readonly class ModuleController
                 HttpStatusCode::UNPROCESSABLE_ENTITY->value,
             );
         }
-        $this->locks->release($code, (string) $id);
         $editUrl = $outcome->result()->data()['editUrl'] ?? null;
 
         return $this->responses->redirect(is_string($editUrl)
@@ -225,7 +224,7 @@ final readonly class ModuleController
                 ? $this->responses->authorizationDenied($request)
                 : $this->responses->notFound($request);
         }
-        $acquisition = $this->locks->acquire($code, (string) $id);
+        $acquisition = $this->locks->acquireEditor($code, (string) $id);
         if (!$acquisition->acquired) {
             if ($this->editors->canBypassForeignLock($code, $id)) {
                 try {

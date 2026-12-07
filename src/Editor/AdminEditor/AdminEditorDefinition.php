@@ -20,6 +20,7 @@ use Lemonade\Admin\Editor\AdminEditor\Action\AdminEditorSaveBarDefinition;
 use Lemonade\Admin\Editor\AdminEditor\Header\AdminEditorHeaderDefinition;
 use Lemonade\Admin\Editor\AdminEditor\Layout\AdminEditorSidebarDefinition;
 use Lemonade\Admin\Editor\AdminEditor\Layout\AdminEditorTab;
+use Lemonade\Admin\Editor\AdminEditor\Layout\AdminEditorTabsBlock;
 use Lemonade\Admin\Editor\AdminEditor\Layout\SectionBlock;
 
 /**
@@ -141,10 +142,25 @@ final readonly class AdminEditorDefinition
      * Verifies the assertUniqueSectionIds condition and throws an exception if it is violated
      * @param list<AdminEditorBlock> $blocks
      * @param array<string, true> $sectionIds
+     * @param array<string, true> $tabBlockIds
      */
-    private function assertUniqueSectionIds(array $blocks, array &$sectionIds = []): void
-    {
+    private function assertUniqueSectionIds(
+        array $blocks,
+        array &$sectionIds = [],
+        array &$tabBlockIds = [],
+    ): void {
         foreach ($blocks as $block) {
+            if ($block instanceof AdminEditorTabsBlock) {
+                if (isset($tabBlockIds[$block->id()])) {
+                    throw new InvalidArgumentException('Editor nested tab block IDs must be unique.');
+                }
+                $tabBlockIds[$block->id()] = true;
+                foreach ($block->tabs() as $tab) {
+                    $this->assertUniqueSectionIds($tab->blocks(), $sectionIds, $tabBlockIds);
+                }
+
+                continue;
+            }
             if (!$block instanceof SectionBlock) {
                 continue;
             }
@@ -152,7 +168,7 @@ final readonly class AdminEditorDefinition
                 throw new InvalidArgumentException('Editor section and panel IDs must be unique.');
             }
             $sectionIds[$block->id()] = true;
-            $this->assertUniqueSectionIds($block->blocks(), $sectionIds);
+            $this->assertUniqueSectionIds($block->blocks(), $sectionIds, $tabBlockIds);
         }
     }
 }

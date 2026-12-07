@@ -157,7 +157,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
         }
 
         $placeholders = implode(', ', array_fill(0, count($permissionCodes), '?'));
-        $rows = $this->database->select('SELECT COUNT(*) AS count FROM system_permission WHERE code IN (' . $placeholders . ')', $permissionCodes);
+        $rows = $this->database->select('SELECT COUNT(*) AS count FROM system_permission WHERE BINARY code IN (' . $placeholders . ') AND deleted_at IS NULL', $permissionCodes);
 
         return (int) ($rows[0]['count'] ?? 0) === count($permissionCodes);
     }
@@ -231,7 +231,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
         $permissions = array_fill_keys($roleIds, []);
         $placeholders = implode(', ', array_fill(0, count($roleIds), '?'));
         foreach ($this->database->select(
-            'SELECT rp.role_id, p.code FROM system_role_permission rp JOIN system_role r ON r.id = rp.role_id JOIN system_permission p ON p.id = rp.permission_id WHERE rp.role_id IN (' . $placeholders . ') AND r.deleted_at IS NULL ORDER BY rp.role_id, p.code',
+            'SELECT rp.role_id, p.code FROM system_role_permission rp JOIN system_role r ON r.id = rp.role_id JOIN system_permission p ON p.id = rp.permission_id WHERE rp.role_id IN (' . $placeholders . ') AND r.deleted_at IS NULL AND p.deleted_at IS NULL ORDER BY rp.role_id, p.code',
             $roleIds,
         ) as $row) {
             $roleId = (int) $row['role_id'];
@@ -270,7 +270,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
         }
 
         $rows = $this->database->select(
-            'SELECT p.code, p.name_key, p.module_code FROM system_role_permission rp JOIN system_role r ON r.id = rp.role_id JOIN system_permission p ON p.id = rp.permission_id WHERE rp.role_id = ? AND r.deleted_at IS NULL ORDER BY p.code',
+            'SELECT p.code, p.name_key, p.module_code FROM system_role_permission rp JOIN system_role r ON r.id = rp.role_id JOIN system_permission p ON p.id = rp.permission_id WHERE rp.role_id = ? AND r.deleted_at IS NULL AND p.deleted_at IS NULL ORDER BY p.code',
             [$roleId],
         );
         /** @var list<array{code:string,name_key:string,module_code:string}> $rows */
@@ -306,7 +306,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
             return $this->userOverrides[$userId];
         }
         $overrides = [];
-        foreach ($this->database->select('SELECT p.code, up.effect FROM system_user_permission up JOIN system_permission p ON p.id = up.permission_id WHERE up.user_id = ? ORDER BY p.code', [$userId]) as $row) {
+        foreach ($this->database->select('SELECT p.code, up.effect FROM system_user_permission up JOIN system_permission p ON p.id = up.permission_id WHERE up.user_id = ? AND p.deleted_at IS NULL ORDER BY p.code', [$userId]) as $row) {
             $overrides[(string) $row['code']] = (string) $row['effect'];
         }
 
@@ -372,7 +372,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
         if ($this->allPermissions !== null) {
             return $this->allPermissions;
         }
-        $rows = $this->database->select('SELECT code, name_key, module_code FROM system_permission ORDER BY code');
+        $rows = $this->database->select('SELECT code, name_key, module_code FROM system_permission WHERE deleted_at IS NULL ORDER BY code');
         /** @var list<array{code:string,name_key:string,module_code:string}> $rows */
 
         return $this->allPermissions = $rows;
@@ -387,7 +387,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     {
         /** @var list<array{code:string,name_key:string,module_code:string}> $rows */
         $rows = $this->database->select(
-            'SELECT DISTINCT p.code, p.name_key, p.module_code FROM system_user_role ur JOIN system_role r ON r.id = ur.role_id JOIN system_role_permission rp ON rp.role_id = ur.role_id JOIN system_permission p ON p.id = rp.permission_id WHERE ur.user_id = ? AND r.deleted_at IS NULL ORDER BY p.code',
+            'SELECT DISTINCT p.code, p.name_key, p.module_code FROM system_user_role ur JOIN system_role r ON r.id = ur.role_id JOIN system_role_permission rp ON rp.role_id = ur.role_id JOIN system_permission p ON p.id = rp.permission_id WHERE ur.user_id = ? AND r.deleted_at IS NULL AND p.deleted_at IS NULL ORDER BY p.code',
             [$userId],
         );
 
@@ -403,7 +403,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
     {
         /** @var list<array{code:string,name_key:string,module_code:string}> $rows */
         $rows = $this->database->select(
-            'SELECT DISTINCT p.code, p.name_key, p.module_code FROM system_user_role ur JOIN system_role r ON r.id = ur.role_id JOIN system_role_permission rp ON rp.role_id = ur.role_id JOIN system_permission p ON p.id = rp.permission_id WHERE ur.user_id = ? AND ur.role_id <> ? AND r.deleted_at IS NULL ORDER BY p.code',
+            'SELECT DISTINCT p.code, p.name_key, p.module_code FROM system_user_role ur JOIN system_role r ON r.id = ur.role_id JOIN system_role_permission rp ON rp.role_id = ur.role_id JOIN system_permission p ON p.id = rp.permission_id WHERE ur.user_id = ? AND ur.role_id <> ? AND r.deleted_at IS NULL AND p.deleted_at IS NULL ORDER BY p.code',
             [$userId, $excludedRoleId],
         );
 
@@ -422,7 +422,7 @@ final class AuthorizationService implements AuthorizationResolverInterface
         foreach ($permissions as $permission) {
             $effective[$permission['code']] = $permission;
         }
-        $query = 'SELECT p.code, p.name_key, p.module_code, up.effect FROM system_user_permission up JOIN system_permission p ON p.id = up.permission_id WHERE up.user_id = ?';
+        $query = 'SELECT p.code, p.name_key, p.module_code, up.effect FROM system_user_permission up JOIN system_permission p ON p.id = up.permission_id WHERE up.user_id = ? AND p.deleted_at IS NULL';
         if ($lock) {
             $query .= ' FOR UPDATE';
         }

@@ -36,7 +36,7 @@ final readonly class PermissionOverridesRule implements ValidationRuleInterface
             return false;
         }
         foreach ($value as $code => $effect) {
-            if (!is_string($code) || !in_array((string) $effect, ['0', '1'], true)) {
+            if (!is_string($code) || $code === '' || preg_match('/\s/', $code) === 1 || !in_array((string) $effect, ['0', '1'], true)) {
                 return false;
             }
         }

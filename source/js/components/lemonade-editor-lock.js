@@ -25,9 +25,6 @@ import { Message } from "./lemonade-message.js";
         }
         init() {
             if (!this.basePath || !this.module || !this.entity) { return false; }
-            this.listenerRemovers.push(EventHelper.on(document, "click", (event) => {
-                void this.releaseBeforeNavigation(event);
-            }));
             const modal = this.form.closest("[data-lemonade-modal-root]");
             if (modal) {
                 this.listenerRemovers.push(EventHelper.on(modal, "lemonade:modal:closed", () => {
@@ -35,25 +32,6 @@ import { Message } from "./lemonade-message.js";
                 }));
             }
             return true;
-        }
-        async releaseBeforeNavigation(event) {
-            if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-                return;
-            }
-            const link = event.target?.closest?.("a[href]");
-            if (!link || link.target || link.hasAttribute("download")) {
-                return;
-            }
-            let destination;
-            try { destination = new window.URL(link.href, window.location.href); }
-            catch (error) { return; }
-            if (destination.origin !== window.location.origin || destination.href === window.location.href) {
-                return;
-            }
-
-            event.preventDefault();
-            await this.release(false, false);
-            window.location.assign(destination.href);
         }
         release(keepalive, showError) {
             if (this.released) { return Promise.resolve(true); }

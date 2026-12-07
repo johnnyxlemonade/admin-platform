@@ -18,6 +18,8 @@ use Lemonade\Admin\Auth\AdminSessionState;
 use Lemonade\Admin\Auth\AuthenticationService;
 use Lemonade\Admin\Auth\InternalAdminDestination;
 use Lemonade\Admin\Authorization\CurrentPrincipalProviderInterface;
+use Lemonade\Admin\Authorization\PermissionSyncService;
+use Lemonade\Admin\Editor\Lock\EditorLockManager;
 use Lemonade\Admin\Http\AdminErrorCode;
 use Lemonade\Admin\Routing\AdminRoutingConfiguration;
 use Lemonade\Framework\Http\HttpStatus as HttpStatusCode;
@@ -44,6 +46,8 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
         private SessionInterface $session,
         private Psr17Factory $responses,
         private AdminRoutingConfiguration $routing,
+        private PermissionSyncService $permissions,
+        private EditorLockManager $editorLocks,
     ) {}
 
     /**
@@ -53,6 +57,13 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     {
         $sessionState = $this->authentication->sessionState();
         if ($sessionState === AdminSessionState::ACTIVE && $this->currentPrincipal->currentUser() !== null) {
+            if ($this->isDocumentNavigation($request)) {
+                if (!$this->isEditorDocumentNavigation($request)) {
+                    $this->editorLocks->releaseAllForCurrentUser();
+                }
+                $this->permissions->sync();
+            }
+
             return $handler->handle($request);
         }
 
@@ -100,6 +111,35 @@ final readonly class AdminAuthenticationMiddleware implements MiddlewareInterfac
     {
         return str_contains($request->getHeaderLine('Accept'), 'application/json')
             || str_contains($request->getHeaderLine('X-Requested-With'), 'XMLHttpRequest');
+    }
+
+    /**
+     * Distinguishes a browser page transition from API, AJAX, upload, and background requests
+     */
+    private function isDocumentNavigation(ServerRequestInterface $request): bool
+    {
+        if (strtoupper($request->getMethod()) !== 'GET' || self::isApiRequest($request, $this->routing)) {
+            return false;
+        }
+
+        $destination = strtolower($request->getHeaderLine('Sec-Fetch-Dest'));
+
+        return $destination === 'document'
+            || ($destination === '' && str_contains($request->getHeaderLine('Accept'), 'text/html'));
+    }
+
+    /**
+     * Leaves the current resource lock in place until the requested editor replaces it
+     */
+    private function isEditorDocumentNavigation(ServerRequestInterface $request): bool
+    {
+        $path = $request->getUri()->getPath();
+        if ($path === $this->routing->path('/system/users/profile')) {
+            return true;
+        }
+        $basePath = preg_quote(rtrim($this->routing->basePath, '/'), '#');
+
+        return preg_match('#^' . $basePath . '/(?:[^/]+/)?[^/]+/edit/[^/]+/?$#D', $path) === 1;
     }
 
     /**

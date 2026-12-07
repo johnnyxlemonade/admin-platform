@@ -164,12 +164,15 @@ final class PermissionSyncState
 
     /**
      * @param list<string> $bindings
-     * @return list<array<string, string>>
+     * @return list<array<string, mixed>>
      */
     public function select(string $sql, array $bindings = []): array
     {
-        if ($sql === 'SELECT code,module_code,name_key FROM system_permission') {
-            return array_values($this->permissions);
+        if ($sql === 'SELECT code,module_code,name_key,deleted_at FROM system_permission') {
+            return array_map(
+                static fn(array $permission): array => [...$permission, 'deleted_at' => null],
+                array_values($this->permissions),
+            );
         }
         return [];
     }
@@ -179,7 +182,7 @@ final class PermissionSyncState
     {
         if ($sql === 'INSERT INTO system_permission (code,module_code,name_key) VALUES (?,?,?)') {
             $this->permissions[$bindings[0]] = ['code' => $bindings[0], 'module_code' => $bindings[1], 'name_key' => $bindings[2]];
-        } elseif ($sql === 'UPDATE system_permission SET module_code=?,name_key=? WHERE code=?') {
+        } elseif ($sql === 'UPDATE system_permission SET module_code=?,name_key=?,deleted_at=NULL WHERE code=?') {
             $this->permissions[$bindings[2]] = ['code' => $bindings[2], 'module_code' => $bindings[0], 'name_key' => $bindings[1]];
         } elseif ($sql === 'DELETE FROM system_permission WHERE code IN (?)') {
             foreach ($bindings as $code) {

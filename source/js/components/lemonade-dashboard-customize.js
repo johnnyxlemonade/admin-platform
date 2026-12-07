@@ -47,6 +47,12 @@ import { Sortable } from "./lemonade-sortable.js";
         }
 
         destroy() {
+            const grid = this.element.querySelector(".lm-dashboard-widget-grid");
+            if (grid !== null) {
+                Sortable.destroy(grid);
+                grid.removeAttribute("data-lemonade-sortable");
+                grid.removeAttribute("data-lemonade-sortable-group");
+            }
             this.unbind.forEach(function (unbind) {
                 unbind();
             });
@@ -119,8 +125,9 @@ import { Sortable } from "./lemonade-sortable.js";
                 if (this.customizing) {
                     grid.setAttribute("data-lemonade-sortable", "");
                     grid.setAttribute("data-lemonade-sortable-group", "dashboard-widgets");
-                    Sortable.initAll(grid);
+                    Sortable.mount(grid);
                 } else {
+                    Sortable.destroy(grid);
                     grid.removeAttribute("data-lemonade-sortable");
                     grid.removeAttribute("data-lemonade-sortable-group");
                 }

@@ -54,6 +54,7 @@ return [
         'tab' => 'SEO',
         'section' => 'Nastavení pro vyhledávače',
         'section_help' => 'Titulek, popis, klíčová slova a adresa stránky pro vyhledávače',
+        'section_help_without_url' => 'Titulek, popis a klíčová slova pro vyhledávače',
         'page_title' => 'Titulek stránky',
         'page_title_help' => 'Doporučená délka je 50–60 znaků. Tento název se zobrazí ve výsledcích vyhledávání.',
         'meta_description' => 'Popis pro vyhledávače',
@@ -63,6 +64,9 @@ return [
     ],
 
     'url_segment' => [
+        'tab' => 'Veřejná URL',
+        'section' => 'Veřejná URL',
+        'section_help' => 'Kanonická adresa veřejné stránky',
         'label' => 'URL segment',
         'help' => 'Změna URL je samostatná operace. Pozdější změna názvu ji nepřepíše.',
         'save' => 'Uložit URL',
@@ -70,6 +74,7 @@ return [
         'invalid' => 'URL segment není platný.',
         'reserved' => 'Tato URL je vyhrazena aplikací.',
         'occupied' => 'Tato URL je již obsazena jiným obsahem.',
+        'disabled' => 'Správa veřejné URL není pro tento obsahový typ zapnutá.',
     ],
 
     'rich_text' => [

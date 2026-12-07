@@ -329,13 +329,21 @@ import { Message } from "./lemonade-message.js";
         }
 
         activateTabForField(field) {
-            const panel = DomHelper.closest(field, ".lm-tab-panel[role=\"tabpanel\"], [role=\"tabpanel\"]");
-            if (!panel || !panel.hidden) {
-                return;
+            const selector = ".lm-tab-panel[role=\"tabpanel\"], [role=\"tabpanel\"]";
+            const ancestors = [];
+            let panel = DomHelper.closest(field, selector);
+            while (panel) {
+                const tabsRoot = DomHelper.closest(panel, "[data-lemonade-tabs]");
+                if (!tabsRoot) {
+                    break;
+                }
+                ancestors.push({ panel: panel, tabsRoot: tabsRoot });
+                panel = DomHelper.closest(tabsRoot.parentElement, selector);
             }
 
-            const tabsRoot = DomHelper.closest(panel, "[data-lemonade-tabs]");
-            tabsRoot?.lemonadeTabs?.activate(panel.id);
+            ancestors.reverse().forEach(function (ancestor) {
+                ancestor.tabsRoot.lemonadeTabs?.activate(ancestor.panel.id);
+            });
         }
 
         clearValidationErrors(form) {

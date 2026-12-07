@@ -54,6 +54,7 @@ return [
         'tab' => 'SEO',
         'section' => 'Search settings',
         'section_help' => 'Page title, description, keywords and URL for search engines',
+        'section_help_without_url' => 'Page title, description and keywords for search engines',
         'page_title' => 'Page title',
         'page_title_help' => 'Recommended length is 50–60 characters. This title appears in search results.',
         'meta_description' => 'Meta description',
@@ -63,6 +64,9 @@ return [
     ],
 
     'url_segment' => [
+        'tab' => 'Public URL',
+        'section' => 'Public URL',
+        'section_help' => 'Canonical address of the public page',
         'label' => 'URL segment',
         'help' => 'Changing the URL is a separate operation. Later title changes do not overwrite it.',
         'save' => 'Save URL',
@@ -70,6 +74,7 @@ return [
         'invalid' => 'The URL segment is invalid.',
         'reserved' => 'This URL is reserved by the application.',
         'occupied' => 'This URL is already occupied by other content.',
+        'disabled' => 'Public URL management is not enabled for this content type.',
     ],
 
     'rich_text' => [

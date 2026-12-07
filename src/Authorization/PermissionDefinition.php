@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Lemonade\Admin\Authorization;
 
+use InvalidArgumentException;
+
 /**
  * Describes a permission and its dependencies
  */
@@ -26,7 +28,16 @@ final readonly class PermissionDefinition
         private PermissionDelegation $delegation = PermissionDelegation::Normally,
         /** @var list<string> $requires */
         private array $requires = [],
-    ) {}
+    ) {
+        if ($code === '' || preg_match('/\s/', $code) === 1) {
+            throw new InvalidArgumentException('Permission code must be non-empty and must not contain whitespace.');
+        }
+        foreach ($requires as $requiredCode) {
+            if ($requiredCode === '' || preg_match('/\s/', $requiredCode) === 1) {
+                throw new InvalidArgumentException('Required permission code must be non-empty and must not contain whitespace.');
+            }
+        }
+    }
 
     public function code(): string
     {

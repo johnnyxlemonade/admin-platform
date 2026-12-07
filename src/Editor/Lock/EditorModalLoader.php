@@ -36,7 +36,7 @@ final readonly class EditorModalLoader
     public function load(string $moduleCode, int $entityId): EditorLoaded
     {
         $editor = $this->editors->updateData($moduleCode, $entityId);
-        $acquisition = $this->locks->acquire($moduleCode, (string) $entityId);
+        $acquisition = $this->locks->acquireEditor($moduleCode, (string) $entityId);
 
         if (!$acquisition->acquired) {
             throw new EditorModalLockedException($acquisition->lockedBy);

@@ -106,8 +106,10 @@ function lemonadeVideoControl(component) {
 class JoditRichText {
     constructor(textarea) {
         this.textarea = textarea;
+        this.activationRoot = null;
         this.handleChange = this.handleChange.bind(this);
         this.handleThemeChange = this.handleThemeChange.bind(this);
+        this.handleTabActivated = this.handleTabActivated.bind(this);
         this.handleImage = this.handleImage.bind(this);
         this.handleFile = this.handleFile.bind(this);
         this.handleVideo = this.handleVideo.bind(this);
@@ -119,7 +121,40 @@ class JoditRichText {
         this.handlePaste = this.handlePaste.bind(this);
     }
 
+    /**
+     * Mounts immediately or waits until every containing tab panel is visible
+     */
     mount() {
+        if (this.textarea.closest(".lm-tab-panel[hidden]")) {
+            this.activationRoot = this.textarea.closest("form") || this.textarea.ownerDocument;
+            this.activationRoot.addEventListener("lemonade:tabs:activated", this.handleTabActivated);
+            return;
+        }
+
+        this.mountEditor();
+    }
+
+    /**
+     * Initializes the rich text editor after a deferred tab becomes visible
+     */
+    handleTabActivated() {
+        if (this.textarea.closest(".lm-tab-panel[hidden]")) {
+            return;
+        }
+
+        this.activationRoot?.removeEventListener("lemonade:tabs:activated", this.handleTabActivated);
+        this.activationRoot = null;
+        this.mountEditor();
+    }
+
+    /**
+     * Creates one persistent Jodit instance for the textarea
+     */
+    mountEditor() {
+        if (this.editor) {
+            return;
+        }
+
         this.imageTarget = imageTargetFor(this.textarea);
         this.fileTarget = fileTargetFor(this.textarea);
         this.editor = Jodit.make(this.textarea, {
@@ -606,6 +641,8 @@ class JoditRichText {
     }
 
     destroy() {
+        this.activationRoot?.removeEventListener("lemonade:tabs:activated", this.handleTabActivated);
+        this.activationRoot = null;
         this.themeObserver?.disconnect();
         this.imagePicker?.destroy();
         this.filePicker?.destroy();

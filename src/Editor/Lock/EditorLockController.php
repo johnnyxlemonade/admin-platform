@@ -47,16 +47,6 @@ final readonly class EditorLockController
     }
 
     /**
-     * Handles the cleanup step in the administration HTTP flow
-     */
-    public function cleanup(): ResponseInterface
-    {
-        $this->locks->releaseAllForCurrentUser();
-
-        return $this->httpResponses->json(['success' => true]);
-    }
-
-    /**
      * Handles the response step in the administration HTTP flow
      */
     private function respond(string $segment, string $id): ResponseInterface

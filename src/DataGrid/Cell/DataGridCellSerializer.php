@@ -24,7 +24,7 @@ final readonly class DataGridCellSerializer
     /**
      * Converts a typed cell value to a JSON value for DataGrid transport
      *
-     * @return string|int|list<array{type:string,value:string,url?:string|null,download?:bool,modalUrl?:string|null,modalSize?:string|null,class?:string,translationKey?:string,secondary?:string,thumbnail?:array{url:string|null,alt:string,fallback:string|null,size:string,shape:string}}>
+     * @return string|int|list<array{type:string,value:string,displayValue?:string,url?:string|null,download?:bool,modalUrl?:string|null,modalSize?:string|null,class?:string,translationKey?:string,secondary?:string,thumbnail?:array{url:string|null,alt:string,fallback:string|null,size:string,shape:string}}>
      */
     public static function serialize(DataGridCell $cell): string|int|array
     {
@@ -57,7 +57,13 @@ final readonly class DataGridCellSerializer
             return [['type' => 'translation', 'translationKey' => $cell->translationKey(), 'value' => $cell->value()]];
         }
         if ($cell instanceof DateTimeCell) {
-            return [['type' => 'datetime', 'value' => $cell->value()]];
+            $presentation = ['type' => 'datetime', 'value' => $cell->value()];
+            $displayValue = $cell->displayValue();
+            if ($displayValue !== null) {
+                $presentation['displayValue'] = $displayValue;
+            }
+
+            return [$presentation];
         }
         if ($cell instanceof StackedCell) {
             $presentation = [

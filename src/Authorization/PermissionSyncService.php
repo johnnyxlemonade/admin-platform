@@ -49,7 +49,7 @@ final readonly class PermissionSyncService
         $updated = 0;
         $unchanged = 0;
         $existing = [];
-        foreach ($this->database->select('SELECT code,module_code,name_key FROM system_permission') as $row) {
+        foreach ($this->database->select('SELECT code,module_code,name_key,deleted_at FROM system_permission') as $row) {
             $existing[(string) $row['code']] = $row;
         }
         $defined = [];
@@ -61,8 +61,8 @@ final readonly class PermissionSyncService
                 $inserted++;
                 continue;
             }
-            if ($row['module_code'] !== $definition->moduleCode() || $row['name_key'] !== $definition->nameKey()) {
-                $this->database->statement('UPDATE system_permission SET module_code=?,name_key=? WHERE code=?', [$definition->moduleCode(), $definition->nameKey(), $definition->code()]);
+            if ($row['module_code'] !== $definition->moduleCode() || $row['name_key'] !== $definition->nameKey() || $row['deleted_at'] !== null) {
+                $this->database->statement('UPDATE system_permission SET module_code=?,name_key=?,deleted_at=NULL WHERE code=?', [$definition->moduleCode(), $definition->nameKey(), $definition->code()]);
                 $updated++;
                 continue;
             }
@@ -70,6 +70,13 @@ final readonly class PermissionSyncService
         }
         $stale = $reportStale ? array_values(array_diff(array_keys($existing), $defined)) : [];
         sort($stale);
+        if ($stale !== []) {
+            $placeholders = implode(', ', array_fill(0, count($stale), '?'));
+            $this->database->statement(
+                'UPDATE system_permission SET deleted_at = ? WHERE code IN (' . $placeholders . ') AND deleted_at IS NULL',
+                [date('Y-m-d H:i:s'), ...$stale],
+            );
+        }
 
         return new PermissionSyncReport($inserted, $updated, $unchanged, $stale);
     }

@@ -191,7 +191,7 @@ async function initializeAuth() {
         Dropdown.mount(document);
         Message.init();
         Clock.initAll();
-        PasswordToggle.initAll();
+        PasswordToggle.mount(document);
         MfaQr.initAll();
         AuthLogin.initAll();
         document.querySelectorAll("[data-lemonade-session-lock-screen]").forEach(function (screen) {

@@ -23,6 +23,8 @@ use Throwable;
  */
 final readonly class EditorLockManager
 {
+    private const int EXPIRATION_SECONDS = 1200;
+
     /**
      * Sets dependencies and validates input values for the object
      */
@@ -42,24 +44,32 @@ final readonly class EditorLockManager
             return new EditorLockAcquisition(false);
         }
 
-        return $this->database->transaction(function () use ($resourceType, $resourceId, $identity): EditorLockAcquisition {
-            $rows = $this->lockRows($resourceType, $resourceId, true);
-            if ($rows !== [] && (string) $rows[0]['owner_key'] !== $identity->key()) {
-                return new EditorLockAcquisition(false, $this->owner($rows[0]));
-            }
-            if ($rows === []) {
-                try {
-                    $this->database->statement('INSERT INTO admin_editor_lock (resource_type, resource_id, owner_key, owner_user_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)', [$resourceType, $resourceId, $identity->key(), $identity->localUserId(), $this->now(), $this->now()]);
-                } catch (Throwable) {
-                    $retry = $this->lockRows($resourceType, $resourceId);
-                    if ($retry === [] || (string) $retry[0]['owner_key'] !== $identity->key()) {
-                        return new EditorLockAcquisition(false, $retry === [] ? null : $this->owner($retry[0]));
-                    }
-                }
-            }
-            $this->touch($resourceType, $resourceId, $identity->key());
+        $this->deleteExpired();
 
-            return new EditorLockAcquisition(true);
+        return $this->database->transaction(
+            fn(): EditorLockAcquisition => $this->acquireForIdentity($resourceType, $resourceId, $identity),
+        );
+    }
+
+    /**
+     * Replaces the current user's previous editor reservation with the requested editor lock
+     */
+    public function acquireEditor(string $resourceType, string $resourceId): EditorLockAcquisition
+    {
+        $identity = $this->currentIdentity();
+        if ($identity === null) {
+            return new EditorLockAcquisition(false);
+        }
+
+        $this->deleteExpired();
+
+        return $this->database->transaction(function () use ($resourceType, $resourceId, $identity): EditorLockAcquisition {
+            $this->database->statement(
+                'DELETE FROM admin_editor_lock WHERE owner_key = ? AND (resource_type <> ? OR resource_id <> ?)',
+                [$identity->key(), $resourceType, $resourceId],
+            );
+
+            return $this->acquireForIdentity($resourceType, $resourceId, $identity);
         });
     }
 
@@ -78,6 +88,7 @@ final readonly class EditorLockManager
      */
     public function allowsAction(string $resourceType, string $resourceId): bool
     {
+        $this->deleteExpired();
         $identity = $this->currentIdentity();
         $ownerKey = $this->ownerKey($resourceType, $resourceId);
 
@@ -89,6 +100,7 @@ final readonly class EditorLockManager
      */
     public function conflict(string $resourceType, string $resourceId): ?EditorLockOwner
     {
+        $this->deleteExpired();
         $rows = $this->lockRows($resourceType, $resourceId);
         if ($rows === []) {
             return null;
@@ -103,6 +115,7 @@ final readonly class EditorLockManager
      */
     private function refresh(string $resourceType, string $resourceId): bool
     {
+        $this->deleteExpired();
         $identity = $this->currentIdentity();
 
         if ($identity === null) {
@@ -129,6 +142,7 @@ final readonly class EditorLockManager
      */
     public function releaseAllForCurrentUser(): void
     {
+        $this->deleteExpired();
         $identity = $this->currentIdentity();
         if ($identity !== null) {
             $this->database->statement('DELETE FROM admin_editor_lock WHERE owner_key = ?', [$identity->key()]);
@@ -141,6 +155,56 @@ final readonly class EditorLockManager
     public function releaseOwnedByUser(int $userId): void
     {
         $this->ownerReleaser->releaseOwnedByUser($userId);
+    }
+
+    /**
+     * Extends every active editor lock owned by the current user
+     */
+    public function heartbeatCurrentUser(): void
+    {
+        $this->deleteExpired();
+        $identity = $this->currentIdentity();
+        if ($identity !== null) {
+            $this->database->statement(
+                'UPDATE admin_editor_lock SET updated_at = ? WHERE owner_key = ?',
+                [$this->now(), $identity->key()],
+            );
+        }
+    }
+
+    /**
+     * Acquires one resource for an already resolved identity inside the caller's transaction
+     */
+    private function acquireForIdentity(string $resourceType, string $resourceId, EditorLockIdentity $identity): EditorLockAcquisition
+    {
+        $rows = $this->lockRows($resourceType, $resourceId, true);
+        if ($rows !== [] && (string) $rows[0]['owner_key'] !== $identity->key()) {
+            return new EditorLockAcquisition(false, $this->owner($rows[0]));
+        }
+        if ($rows === []) {
+            try {
+                $this->database->statement('INSERT INTO admin_editor_lock (resource_type, resource_id, owner_key, owner_user_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)', [$resourceType, $resourceId, $identity->key(), $identity->localUserId(), $this->now(), $this->now()]);
+            } catch (Throwable) {
+                $retry = $this->lockRows($resourceType, $resourceId);
+                if ($retry === [] || (string) $retry[0]['owner_key'] !== $identity->key()) {
+                    return new EditorLockAcquisition(false, $retry === [] ? null : $this->owner($retry[0]));
+                }
+            }
+        }
+        $this->touch($resourceType, $resourceId, $identity->key());
+
+        return new EditorLockAcquisition(true);
+    }
+
+    /**
+     * Physically removes abandoned locks after the Admin idle timeout
+     */
+    private function deleteExpired(): void
+    {
+        $this->database->statement(
+            'DELETE FROM admin_editor_lock WHERE updated_at < ?',
+            [date('Y-m-d H:i:s', time() - self::EXPIRATION_SECONDS)],
+        );
     }
 
     /**

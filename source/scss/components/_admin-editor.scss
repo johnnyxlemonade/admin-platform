@@ -226,6 +226,15 @@
     margin: 0 0 var(--lm-space-5);
 }
 
+.admin-shell .admin-editor-nested-tabs {
+    margin-top: var(--lm-space-3);
+}
+
+.admin-shell .admin-editor-nested-tabs > .lm-tab-panels,
+.admin-shell .admin-editor-nested-tabs > .lm-tabs-navigation + .lm-tab-panels {
+    padding-top: var(--lm-space-4);
+}
+
 .admin-shell .admin-editor-tabs > .admin-editor-layout {
     margin-top: var(--lm-space-5);
 }
