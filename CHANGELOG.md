@@ -1,0 +1,37 @@
+# Changelog
+
+## 1.2.0 - 2026-12-07
+
+### Added
+
+- Added reusable AdminEditor tab layouts, nested field rendering context and sortable Field Builder
+  tabs.
+- Added locale-aware `DateTimeCell::fromDatabase()` formatting with separate raw and display values
+  and optional minute precision.
+- Added server-side editor lock replacement, navigation cleanup, heartbeat refresh and expired-lock
+  pruning.
+
+### Changed
+
+- Dynamic permission synchronization now updates only the permission catalog and never grants new
+  permissions to roles or users.
+- Permission updates reject non-canonical identifiers before dependency resolution.
+- Reworked Sortable, Select, Tabs, Message and PasswordToggle around the shared mount/destroy
+  lifecycle, deterministic cleanup and bounded global listeners.
+- Replaced the obsolete editor cleanup request with the authenticated administration navigation
+  lifecycle.
+- Refreshed frontend development dependencies and retained a single production asset build script.
+
+### CI/CD Security
+
+- Pinned external GitHub Actions to verified commit SHAs, disabled persisted checkout credentials in
+  read-only workflows and added Dependabot updates for GitHub Actions.
+
+### Development Dependencies
+
+- Pinned PHPStan to `2.4.0`.
+
+### Documentation
+
+- Documented AdminEditor tab layouts and nested rendering behavior.
+- Added a security policy for the current stable release and private vulnerability reporting.

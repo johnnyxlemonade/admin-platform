@@ -25,7 +25,7 @@ applications. The host configures branding and the Admin base path.
 ## Installation
 
 ```bash
-composer require johnnyxlemonade/admin-platform:^1.0
+composer require johnnyxlemonade/admin-platform:^1.2
 ```
 
 Register `Lemonade\Admin\AdminPackageServiceProvider` in the host. Configure the
