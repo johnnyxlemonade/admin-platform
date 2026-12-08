@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1 - 2026-12-08
+
+### Fixed
+
+- Fixed active layout-tab actions and native drag-and-drop lifecycle in the Field Builder.
+
+### Changed
+
+- Improved the layout-tab drag handle icon and spacing.
+
 ## 1.2.0 - 2026-12-07
 
 ### Added

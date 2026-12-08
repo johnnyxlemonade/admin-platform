@@ -479,7 +479,7 @@ export class Sortable {
         this.globalAbort = new AbortController();
         const options = { signal: this.globalAbort.signal };
         document.addEventListener("pointerup", () => this.clearArmed(), options);
-        document.addEventListener("pointercancel", () => this.cancel(), options);
+        document.addEventListener("pointercancel", () => this.clearArmed(), options);
         document.addEventListener("dragend", () => this.cancel(), options);
         document.addEventListener("dragover", (event) => this.handleDropZoneDragOver(event), options);
         document.addEventListener("drop", (event) => this.handleDropZoneDrop(event), options);

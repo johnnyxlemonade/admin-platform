@@ -817,6 +817,7 @@
         overflow-x: auto;
         .lm-tab {
             min-width: 120px;
+            gap: var(--lm-space-2);
         }
     }
     .lm-field-builder-layout-tabs > .lm-tab-panels {

@@ -239,6 +239,8 @@ export class FieldBuilder {
         const tabKey = event.target.dataset.builderTabPanel;
         if (tabKey) {
             this.activeTab = tabKey;
+            this.layout.querySelector(".lm-field-builder-tab-actions")
+                ?.replaceWith(this.createTabActions());
         }
     }
 
@@ -672,7 +674,7 @@ export class FieldBuilder {
             const handle = element("span");
             handle.dataset.lemonadeSortableHandle = "";
             handle.setAttribute("aria-hidden", "true");
-            handle.append(element("i", "bi bi-grip-vertical"));
+            handle.append(element("i", "bi bi-arrows-move"));
             control.append(handle, document.createTextNode(tab.name));
             tabList.append(control);
 
