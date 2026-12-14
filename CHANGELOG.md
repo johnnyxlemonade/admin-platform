@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2 - 2026-12-14
+
+### Fixed
+
+- Exposed the first layout-tab action for new and existing flat Field Builder definitions.
+
 ## 1.2.1 - 2026-12-08
 
 ### Fixed

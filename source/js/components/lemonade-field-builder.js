@@ -629,6 +629,8 @@ export class FieldBuilder {
             this.renderTabbedLayout();
             return;
         }
+
+        this.layout.append(this.createTabActions());
         if (!this.state.rows.length) {
             this.layout.append(this.emptyState("window-plus", "empty_title", "empty", true));
             return;
@@ -722,15 +724,19 @@ export class FieldBuilder {
     }
 
     /**
-     * Creates controls for the active layout tab
+     * Creates the first-tab action or complete controls for the active layout tab
      *
      * @returns {HTMLElement}
      */
     createTabActions() {
         const actions = element("div", "lm-field-builder-tab-actions");
         const activeIndex = this.state.tabs.findIndex((tab) => tab.key === this.activeTab);
+        actions.append(this.action("add_tab", () => this.editTab(), "btn btn-outline-primary btn-sm", "plus-lg"));
+        if (activeIndex < 0) {
+            return actions;
+        }
+
         actions.append(
-            this.action("add_tab", () => this.editTab(), "btn btn-outline-primary btn-sm", "plus-lg"),
             this.action("rename_tab", () => this.editTab(this.state.tabs[activeIndex]), "btn btn-light btn-sm", "pencil"),
             this.action("move_tab_left", () => this.moveTab(activeIndex, -1), "btn btn-light btn-sm", "arrow-left"),
             this.action("move_tab_right", () => this.moveTab(activeIndex, 1), "btn btn-light btn-sm", "arrow-right"),

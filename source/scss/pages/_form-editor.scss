@@ -830,7 +830,8 @@
         margin-bottom: 12px;
     }
     // The first drop target stays usable in the shared header gap without shifting the first row.
-    .lm-field-builder-canvas [data-builder-layout] > .lm-form-layout-drop-zone:first-child:not(.lm-field-builder-drop-last) {
+    .lm-field-builder-canvas [data-builder-layout] > .lm-form-layout-drop-zone:first-child:not(.lm-field-builder-drop-last),
+    .lm-field-builder-canvas [data-builder-layout] > .lm-field-builder-tab-actions:first-child + .lm-form-layout-drop-zone:not(.lm-field-builder-drop-last) {
         position: absolute;
         top: calc(-1 * var(--builder-content-gap));
         right: 0;
