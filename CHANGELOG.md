@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3 - 2026-12-14
+
+### Fixed
+
+- Included the compiled admin asset distribution required by Composer installations.
+
 ## 1.2.2 - 2026-12-14
 
 ### Fixed
