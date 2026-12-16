@@ -24,12 +24,12 @@ second asset/version-derived location.
 
 - PHP 8.3 or newer, tested on PHP 8.3–8.6.
 - PHP extensions `fileinfo`, `mbstring`, `openssl` and `PDO`.
-- Lemonade Framework, CMS Core and Admin Image `^1.0`.
+- Lemonade Framework, CMS Core and Admin Image `^2.0`.
 
 ## Installation
 
 ```bash
-composer require johnnyxlemonade/admin-platform:^1.2
+composer require johnnyxlemonade/admin-platform:^2.0
 ```
 
 Register `Lemonade\Admin\AdminPackageServiceProvider` in the host. Configure the

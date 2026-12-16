@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.0 - 2026-12-16
+
+### Uploads and Images
+
+- Persisted authoritative relative storage paths for file and image originals and removed the
+  redundant second publication of uploaded images.
+- Added replay-aware chunk append and completion handling while retaining transactional database
+  mutation and after-commit cleanup.
+- Updated file replacement, deletion and image resolution to use the unified storage contract.
+
+### Frontend
+
+- Updated Vite to `8.4.4` and Sass to `1.109.0`, and rebuilt the distributed administration assets.
+
+### Compatibility
+
+- Updated first-party Lemonade dependencies to `^2.0`.
+
 ## 1.2.3 - 2026-12-14
 
 ### Fixed
