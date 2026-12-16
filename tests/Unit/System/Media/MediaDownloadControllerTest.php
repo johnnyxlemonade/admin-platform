@@ -33,7 +33,7 @@ use Lemonade\Framework\Database\Database;
 use Lemonade\Framework\Database\DatabaseDriverInterface;
 use Lemonade\Framework\Database\DatabaseResultInterface;
 use Lemonade\Framework\Http\Response\Responses;
-use Lemonade\Framework\Image\ImageVariantPathResolver;
+use Lemonade\Framework\Upload\UploadPathPolicy;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
@@ -82,10 +82,9 @@ final class MediaDownloadControllerTest extends TestCase
             authorization: $this->authorization(),
             adminResponses: (new ReflectionClass(AdminResponseFactory::class))->newInstanceWithoutConstructor(),
             files: new AdminFileModel($this->driver(), new FileReadModel($this->driver())),
-            originals: new AdminFileOriginalPathResolver(
-                images: (new ReflectionClass(ImageVariantPathResolver::class))->newInstanceWithoutConstructor(),
-                context: new ApplicationContext(Environment::Testing, new Path($basePath, $basePath . '/public'), DebugMode::disabled()),
-            ),
+            originals: new AdminFileOriginalPathResolver(new UploadPathPolicy(
+                new ApplicationContext(Environment::Testing, new Path($basePath, $basePath . '/public'), DebugMode::disabled()),
+            )),
             responses: $this->responses(),
         );
 

@@ -47,10 +47,9 @@ use Lemonade\Framework\Filesystem\Manager\FileManager;
 use Lemonade\Framework\Filesystem\Manager\LockManager;
 use Lemonade\Framework\Image\ImageVariantCache;
 use Lemonade\Framework\Image\ImageVariantPathResolver;
-use Lemonade\Framework\Image\Value\ImageDimensions;
-use Lemonade\Framework\Image\Value\ImageFormat;
+use Lemonade\Framework\Upload\UploadPathPolicy;
 use Lemonade\Framework\Upload\ValueObject\UploadedFile;
-use Lemonade\Image\ImageOriginalMetadata;
+use Lemonade\Framework\Upload\ValueObject\UploadedImage;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
@@ -129,7 +128,7 @@ final class SingleMediaUploadTest extends TestCase
             $this->paths,
             new ImageVariantCache($this->filesystem, $this->paths),
             $this->filesystem,
-            $this->context,
+            new UploadPathPolicy($this->context),
             $this->database,
         );
     }
@@ -144,6 +143,43 @@ final class SingleMediaUploadTest extends TestCase
         return new UploadedFile($name, $path, $this->context->uploadRelativePath() . '/' . $name, 'application/pdf', 8);
     }
 
+    private function imageUpload(string $storagePath): UploadedImage
+    {
+        $path = $this->context->uploadPath($storagePath);
+        $this->filesystem->write($path, 'image', 0600);
+
+        return new UploadedImage(
+            basename($storagePath),
+            $path,
+            $this->context->uploadRelativePath($storagePath),
+            'image/png',
+            5,
+            1,
+            1,
+        );
+    }
+
+    public function testImageCompletionRetryReusesBindingAndReplacementKeepsAssetIdentity(): void
+    {
+        $first = $this->imageUpload('images/a1/b2/c3/first.png');
+        $id = $this->service->saveImageUpload('cms.type_1', 1, 'field_image', 'first.png', $first, false, true);
+        $initial = $this->files->findForEntity('cms.type_1', 1, 'field_image');
+        self::assertNotNull($initial);
+
+        self::assertSame($id, $this->service->saveImageUpload('cms.type_1', 1, 'field_image', 'first.png', $first, false, true));
+        self::assertCount(1, $this->files->listForEntity('cms.type_1', 1, 'field_image'));
+
+        $second = $this->imageUpload('images/d4/e5/f6/second.png');
+        self::assertSame($id, $this->service->saveImageUpload('cms.type_1', 1, 'field_image', 'second.png', $second, false, true));
+        $replaced = $this->files->findForEntity('cms.type_1', 1, 'field_image');
+        self::assertNotNull($replaced);
+        self::assertSame($initial['asset_id'], $replaced['asset_id']);
+        self::assertNotSame($initial['source_version'], $replaced['source_version']);
+        self::assertSame('images/d4/e5/f6/second.png', $replaced['storage_path']);
+        self::assertFileDoesNotExist($first->storedPath());
+        self::assertFileExists($second->storedPath());
+    }
+
     /**
      * Preserves file identity and removes old originals when changing file kind
      */
@@ -152,14 +188,24 @@ final class SingleMediaUploadTest extends TestCase
         $first = $this->upload('first.pdf');
         $id = $this->service->saveGenericUpload('cms.type_1', 1, 'field_1', 'first.pdf', $first, false);
         $other = $this->service->saveGenericUpload('cms.type_1', 1, 'field_2', 'other.pdf', $this->upload('other.pdf'), false);
-        $imagePath = $this->paths->originalPath(new \Lemonade\Framework\Image\Value\ImageAsset('asset', $this->paths->originalReference('asset', 'version', ImageFormat::Png, new ImageDimensions(1, 1))));
+        $imageStoragePath = 'images/a1/b2/c3/image.png';
+        $imagePath = $this->context->uploadPath($imageStoragePath);
         $this->filesystem->write($imagePath, 'image', 0600);
-        self::assertSame($id, $this->service->saveImageUpload('cms.type_1', 1, 'field_1', 'asset', 'version', new ImageOriginalMetadata('image.png', ImageFormat::Png, 5, 1, 1)));
+        $uploadedImage = new UploadedImage(
+            'image.png',
+            $imagePath,
+            $this->context->uploadRelativePath($imageStoragePath),
+            'image/png',
+            5,
+            1,
+            1,
+        );
+        self::assertSame($id, $this->service->saveImageUpload('cms.type_1', 1, 'field_1', 'image.png', $uploadedImage, false));
         self::assertFileDoesNotExist($first->storedPath());
         $image = $this->files->findForEntity('cms.type_1', 1, 'field_1');
         self::assertNotNull($image);
         self::assertSame('image', $image['kind']);
-        self::assertNull($image['storage_path']);
+        self::assertSame($imageStoragePath, $image['storage_path']);
         self::assertSame($id, $this->service->saveGenericUpload('cms.type_1', 1, 'field_1', 'last.pdf', $this->upload('last.pdf'), false));
         self::assertFileDoesNotExist($imagePath);
         $file = $this->files->findForEntity('cms.type_1', 1, 'field_1');
@@ -209,7 +255,9 @@ final class SingleMediaUploadTest extends TestCase
         $children = [];
         $this->files->withSingleTargetLock('cms.type_1', 1, 'field_9', function () use (&$children): void {
             for ($index = 0; $index < 2; ++$index) {
-                $code = 'require ' . var_export(dirname(__DIR__, 2) . '/vendor/autoload.php', true) . '; require ' . var_export(__FILE__, true) . '; '
+                $autoload = getenv('ADMIN_MEDIA_INTEGRATION_AUTOLOAD');
+                $autoload = is_string($autoload) && $autoload !== '' ? $autoload : dirname(__DIR__, 2) . '/vendor/autoload.php';
+                $code = 'require ' . var_export($autoload, true) . '; require ' . var_export(__FILE__, true) . '; '
                     . '\\' . self::class . '::uploadWorker(' . var_export($this->root, true) . ', ' . $index . ');';
                 $process = proc_open([PHP_BINARY, '-r', $code], [0 => ['file', '/dev/null', 'r'], 1 => ['file', $this->root . '/output-' . $index, 'w'], 2 => ['file', $this->root . '/failure-' . $index, 'w']], $pipes);
                 self::assertIsResource($process);

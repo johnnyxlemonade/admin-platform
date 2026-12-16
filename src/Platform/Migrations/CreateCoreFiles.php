@@ -45,7 +45,7 @@ final readonly class CreateCoreFiles implements MigrationInterface
             $table->string('media_category', 20)->default('other')->comment('Katalogova media kategorie image, document, video nebo other');
             $table->string('asset_id', 128)->nullable()->comment('Framework image asset identity pro image soubor');
             $table->string('source_version', 128)->nullable()->comment('Framework immutable source version pro image soubor');
-            $table->string('storage_path', 500)->nullable()->comment('Interni storage key generic souboru relativni k upload rootu');
+            $table->string('storage_path', 500)->nullable()->comment('Interni storage key originalu relativni k upload rootu');
             $table->string('original_filename', 255)->comment('Puvodni nazev nahraneho souboru');
             $table->string('display_name', 255)->nullable()->comment('Volitelny presentation nazev souboru');
             $table->string('caption', 500)->nullable()->comment('Volitelny kratky popisek souboru');

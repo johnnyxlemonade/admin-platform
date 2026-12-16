@@ -20,7 +20,6 @@ use Lemonade\Admin\Event\TransactionalEventCollector;
 use Lemonade\Admin\Event\TransactionalEventProcessor;
 use Lemonade\Admin\Identity\LocalActorGuard;
 use Lemonade\Admin\Presentation\Models\AdminFileModel;
-use Lemonade\Framework\Core\Context\ApplicationContext;
 use Lemonade\Framework\Database\Database;
 use Lemonade\Framework\Filesystem\Filesystem;
 use Lemonade\Framework\Image\ImageVariantCache;
@@ -28,7 +27,10 @@ use Lemonade\Framework\Image\ImageVariantPathResolver;
 use Lemonade\Framework\Image\Value\ImageAsset;
 use Lemonade\Framework\Image\Value\ImageDimensions;
 use Lemonade\Framework\Image\Value\ImageFormat;
+use Lemonade\Framework\Image\Value\ImageOriginalReference;
+use Lemonade\Framework\Upload\UploadPathPolicy;
 use Lemonade\Framework\Upload\ValueObject\UploadedFile;
+use Lemonade\Framework\Upload\ValueObject\UploadedImage;
 use Lemonade\Image\ImageOriginalMetadata;
 
 /**
@@ -46,63 +48,120 @@ final readonly class AdminFileMutationService
         private ImageVariantPathResolver $paths,
         private ImageVariantCache $variants,
         private Filesystem $filesystem,
-        private ApplicationContext $context,
+        private UploadPathPolicy $storagePaths,
         private Database $database,
     ) {}
 
     /**
-     * Returns the stable asset identity for a new immutable image source version
-     */
-    public function imageAssetId(string $module, int $entityId, string $usage): string
-    {
-        $this->actors->requireLocalUser();
-        $existing = $this->files->findActiveImageForEntity($module, $entityId, $usage);
-        if (is_string($existing['asset_id'] ?? null) && $existing['asset_id'] !== '') {
-            return $existing['asset_id'];
-        }
-
-        return bin2hex(random_bytes(16));
-    }
-
-    /**
-     * Persists image metadata and audit after the original has been written
+     * Binds one finalized image original to its owner without rewriting its payload
      */
     public function saveImageUpload(
         string $module,
         int $entityId,
         string $usage,
-        string $assetId,
-        string $sourceVersion,
-        ImageOriginalMetadata $metadata,
+        string $originalFilename,
+        UploadedImage $uploaded,
+        bool $multiple,
+        bool $retainOnFailure = false,
     ): int {
-        return $this->files->withSingleTargetLock($module, $entityId, $usage, fn(): int => $this->persistSingleImageUpload($module, $entityId, $usage, $assetId, $sourceVersion, $metadata));
+        $storagePath = $this->storageKey($uploaded);
+
+        try {
+            return $this->files->withStoragePathLock(
+                $storagePath,
+                function () use ($module, $entityId, $usage, $originalFilename, $uploaded, $multiple, $storagePath): int {
+                    $existingBinding = $this->files->findByStoragePath($storagePath);
+                    if ($existingBinding !== null) {
+                        if (
+                            $existingBinding['module_code'] !== $module
+                            || (int) $existingBinding['entity_id'] !== $entityId
+                            || $existingBinding['usage'] !== $usage
+                            || $existingBinding['kind'] !== 'image'
+                        ) {
+                            throw new \RuntimeException('Finalized image is already bound to another target.');
+                        }
+
+                        return (int) $existingBinding['id'];
+                    }
+
+                    if ($multiple) {
+                        return $this->persistImageUpload(
+                            $module,
+                            $entityId,
+                            $usage,
+                            $originalFilename,
+                            $uploaded,
+                            $storagePath,
+                            null,
+                        );
+                    }
+
+                    return $this->files->withSingleTargetLock(
+                        $module,
+                        $entityId,
+                        $usage,
+                        fn(): int => $this->persistImageUpload(
+                            $module,
+                            $entityId,
+                            $usage,
+                            $originalFilename,
+                            $uploaded,
+                            $storagePath,
+                            $this->files->findForEntity($module, $entityId, $usage),
+                        ),
+                    );
+                },
+            );
+        } catch (AdminFilePhysicalCleanupException $exception) {
+            throw $exception;
+        } catch (\Throwable $exception) {
+            if (!$retainOnFailure && $this->files->findByStoragePath($storagePath) === null) {
+                $this->filesystem->delete($uploaded->storedPath());
+            }
+
+            throw $exception;
+        }
     }
 
     /**
-     * Replaces a single original under its target lock, including changes of file kind
+     * Persists one immutable image source while holding the applicable target lock
+     *
+     * @param array<string,mixed>|null $existing
      */
-    private function persistSingleImageUpload(
+    private function persistImageUpload(
         string $module,
         int $entityId,
         string $usage,
-        string $assetId,
-        string $sourceVersion,
-        ImageOriginalMetadata $metadata,
+        string $originalFilename,
+        UploadedImage $uploaded,
+        string $storagePath,
+        ?array $existing,
     ): int {
-        $existing = $this->files->findForEntity($module, $entityId, $usage);
         $actor = $this->actors->requireLocalUser();
         $replacement = $existing !== null;
+        $assetId = $existing !== null && $existing['kind'] === 'image' && is_string($existing['asset_id']) && $existing['asset_id'] !== ''
+            ? $existing['asset_id']
+            : bin2hex(random_bytes(16));
+        $sourceVersion = bin2hex(random_bytes(32));
+        $format = ImageFormat::fromMimeType($uploaded->mimeType());
+        $metadata = new ImageOriginalMetadata(
+            originalFilename: basename($originalFilename),
+            format: $format,
+            size: $uploaded->sizeBytes(),
+            width: $uploaded->width(),
+            height: $uploaded->height(),
+        );
         $oldSourceVersion = $existing === null ? null : $this->sourceVersion($existing);
         $eventCode = $replacement ? 'system.files.replaced' : 'system.files.uploaded';
 
         return $this->events->execute(
             AuditActor::user($actor->id()),
-            function (TransactionalEventCollector $events) use ($module, $entityId, $usage, $assetId, $sourceVersion, $metadata, $replacement, $existing, $oldSourceVersion, $eventCode): int {
+            function (TransactionalEventCollector $events) use ($module, $entityId, $usage, $assetId, $sourceVersion, $storagePath, $metadata, $replacement, $existing, $oldSourceVersion, $eventCode): int {
                 $fileId = $replacement
                     ? (int) $existing['id']
                     : $this->files->createIdentity($module, $entityId, $usage, 'image');
-                $this->files->updateImageSource($fileId, $assetId, $sourceVersion, $metadata);
-                if ($replacement && $existing !== null && ($existing['kind'] !== 'image' || $oldSourceVersion !== $sourceVersion)) {
+                $this->files->updateImageSource($fileId, $assetId, $sourceVersion, $storagePath, $metadata);
+                if ($replacement && $existing !== null && ($existing['storage_path'] ?? null) !== $storagePath) {
                     $this->afterCommitDelete($existing);
                 }
                 $events->record(new DomainEvent(
@@ -137,16 +196,47 @@ final readonly class AdminFileMutationService
         string $originalFilename,
         UploadedFile $uploaded,
         bool $multiple,
+        bool $retainOnFailure = false,
     ): int {
-        if ($multiple) {
-            return $this->persistGenericUpload($module, $entityId, $usage, $originalFilename, $uploaded, true);
-        }
+        $storagePath = $this->storageKey($uploaded);
+
         try {
-            return $this->files->withSingleTargetLock($module, $entityId, $usage, fn(): int => $this->persistGenericUpload($module, $entityId, $usage, $originalFilename, $uploaded, false));
+            return $this->files->withStoragePathLock(
+                $storagePath,
+                function () use ($module, $entityId, $usage, $originalFilename, $uploaded, $multiple, $storagePath): int {
+                    $existingBinding = $this->files->findByStoragePath($storagePath);
+                    if ($existingBinding !== null) {
+                        if (
+                            $existingBinding['module_code'] !== $module
+                            || (int) $existingBinding['entity_id'] !== $entityId
+                            || $existingBinding['usage'] !== $usage
+                            || $existingBinding['kind'] !== 'file'
+                        ) {
+                            throw new \RuntimeException('Finalized file is already bound to another target.');
+                        }
+
+                        return (int) $existingBinding['id'];
+                    }
+
+                    if ($multiple) {
+                        return $this->persistGenericUpload($module, $entityId, $usage, $originalFilename, $uploaded, true);
+                    }
+
+                    return $this->files->withSingleTargetLock(
+                        $module,
+                        $entityId,
+                        $usage,
+                        fn(): int => $this->persistGenericUpload($module, $entityId, $usage, $originalFilename, $uploaded, false),
+                    );
+                },
+            );
         } catch (AdminFilePhysicalCleanupException $exception) {
             throw $exception;
         } catch (\Throwable $exception) {
-            $this->filesystem->delete($uploaded->storedPath());
+            if (!$retainOnFailure && $this->files->findByStoragePath($storagePath) === null) {
+                $this->filesystem->delete($uploaded->storedPath());
+            }
+
             throw $exception;
         }
     }
@@ -166,102 +256,45 @@ final readonly class AdminFileMutationService
         $extension = strtolower(pathinfo($originalFilename, PATHINFO_EXTENSION));
         $existing = $multiple ? null : $this->files->findForEntity($module, $entityId, $usage);
 
-        try {
-            return $this->events->execute(
-                AuditActor::user($actor->id()),
-                function (TransactionalEventCollector $events) use ($module, $entityId, $usage, $originalFilename, $extension, $uploaded, $existing): int {
-                    if ($existing !== null) {
-                        $fileId = (int) $existing['id'];
-                        $this->files->updateFile($fileId, $originalFilename, $extension, $uploaded->mimeType(), $uploaded->sizeBytes(), $this->storageKey($uploaded));
-                        $this->afterCommitDelete($existing);
-                    } else {
-                        $fileId = $this->files->createFile(
-                            module: $module,
-                            entityId: $entityId,
-                            usage: $usage,
-                            originalFilename: $originalFilename,
-                            extension: $extension,
-                            mimeType: $uploaded->mimeType(),
-                            fileSize: $uploaded->sizeBytes(),
-                            storagePath: $this->storageKey($uploaded),
-                        );
-                    }
-                    $events->record(new DomainEvent(
-                        $existing === null ? 'system.files.uploaded' : 'system.files.replaced',
-                        $module,
-                        'system_file',
-                        (string) $fileId,
-                        [
-                            'file_id' => $fileId,
-                            'module_code' => $module,
-                            'entity_id' => $entityId,
-                            'usage' => $usage,
-                            'kind' => 'file',
-                            'original_filename' => $originalFilename,
-                            'mime_type' => $uploaded->mimeType(),
-                            'file_size' => $uploaded->sizeBytes(),
-                        ],
-                    ));
-
-                    return $fileId;
-                },
-            );
-        } catch (AdminFilePhysicalCleanupException $exception) {
-            throw $exception;
-        } catch (\Throwable $exception) {
-            try {
-                $this->filesystem->delete($uploaded->storedPath());
-            } catch (\Throwable $cleanupException) {
-                throw new \RuntimeException('File persistence failed and canonical cleanup failed.', previous: $cleanupException);
-            }
-
-            throw $exception;
-        }
-    }
-
-    /**
-     * Creates an image identity for a multiple usage after original finalization
-     */
-    public function saveAdditionalImageUpload(
-        string $module,
-        int $entityId,
-        string $usage,
-        string $assetId,
-        string $sourceVersion,
-        ImageOriginalMetadata $metadata,
-    ): int {
-        $actor = $this->actors->requireLocalUser();
-
         return $this->events->execute(
             AuditActor::user($actor->id()),
-            function (TransactionalEventCollector $events) use ($module, $entityId, $usage, $assetId, $sourceVersion, $metadata): int {
-                $fileId = $this->files->createIdentity($module, $entityId, $usage, 'image');
-                $this->files->updateImageSource($fileId, $assetId, $sourceVersion, $metadata);
+            function (TransactionalEventCollector $events) use ($module, $entityId, $usage, $originalFilename, $extension, $uploaded, $existing): int {
+                if ($existing !== null) {
+                    $fileId = (int) $existing['id'];
+                    $this->files->updateFile($fileId, $originalFilename, $extension, $uploaded->mimeType(), $uploaded->sizeBytes(), $this->storageKey($uploaded));
+                    $this->afterCommitDelete($existing);
+                } else {
+                    $fileId = $this->files->createFile(
+                        module: $module,
+                        entityId: $entityId,
+                        usage: $usage,
+                        originalFilename: $originalFilename,
+                        extension: $extension,
+                        mimeType: $uploaded->mimeType(),
+                        fileSize: $uploaded->sizeBytes(),
+                        storagePath: $this->storageKey($uploaded),
+                    );
+                }
                 $events->record(new DomainEvent(
-                    'system.files.uploaded',
+                    $existing === null ? 'system.files.uploaded' : 'system.files.replaced',
                     $module,
                     'system_file',
                     (string) $fileId,
-                    $this->payload($fileId, $module, $entityId, $usage, 'image', $metadata, $sourceVersion, null),
+                    [
+                        'file_id' => $fileId,
+                        'module_code' => $module,
+                        'entity_id' => $entityId,
+                        'usage' => $usage,
+                        'kind' => 'file',
+                        'original_filename' => $originalFilename,
+                        'mime_type' => $uploaded->mimeType(),
+                        'file_size' => $uploaded->sizeBytes(),
+                    ],
                 ));
 
                 return $fileId;
             },
         );
-    }
-
-    /**
-     * Removes the original created before a failed metadata bind
-     */
-    public function discardImageOriginal(string $assetId, string $sourceVersion, ImageOriginalMetadata $metadata): void
-    {
-        $original = $this->paths->originalReference(
-            $assetId,
-            $sourceVersion,
-            $metadata->format(),
-            new ImageDimensions($metadata->width(), $metadata->height()),
-        );
-        $this->deleteImageAsset(new ImageAsset($assetId, $original));
     }
 
     /**
@@ -275,10 +308,17 @@ final readonly class AdminFileMutationService
         }
 
         $actor = $this->actors->requireLocalUser();
-        $this->removeOne(
-            $file,
-            AuditActor::user($actor->id()),
-            'system.media',
+        $this->files->withSingleTargetLock(
+            (string) $file['module_code'],
+            (int) $file['entity_id'],
+            (string) $file['usage'],
+            function () use ($fileId, $actor): void {
+                $current = $this->files->findForManagement($fileId);
+                if ($current === null) {
+                    throw new \RuntimeException('File not found.');
+                }
+                $this->removeOne($current, AuditActor::user($actor->id()), 'system.media');
+            },
         );
     }
 
@@ -287,13 +327,14 @@ final readonly class AdminFileMutationService
      */
     public function removeTargetFile(string $module, int $entityId, string $usage, int $fileId): void
     {
-        $file = $this->files->findForTarget($module, $entityId, $usage, $fileId);
-        if ($file === null) {
-            throw new \RuntimeException('File not found.');
-        }
-
         $actor = $this->actors->requireLocalUser();
-        $this->removeOne($file, AuditActor::user($actor->id()), $module);
+        $this->files->withSingleTargetLock($module, $entityId, $usage, function () use ($module, $entityId, $usage, $fileId, $actor): void {
+            $file = $this->files->findForTarget($module, $entityId, $usage, $fileId);
+            if ($file === null) {
+                throw new \RuntimeException('File not found.');
+            }
+            $this->removeOne($file, AuditActor::user($actor->id()), $module);
+        });
     }
 
     /**
@@ -456,12 +497,13 @@ final readonly class AdminFileMutationService
      */
     private function deleteOriginal(array $file): void
     {
+        $storagePath = $file['storage_path'] ?? null;
+        if (!is_string($storagePath)) {
+            throw new \RuntimeException('File storage reference is invalid.');
+        }
+
         if ($file['kind'] === 'file') {
-            $storagePath = $file['storage_path'] ?? null;
-            if (!is_string($storagePath) || $storagePath === '' || str_starts_with($storagePath, '/')) {
-                throw new \RuntimeException('Generic file storage reference is invalid.');
-            }
-            $this->filesystem->delete($this->context->uploadPath($storagePath));
+            $this->filesystem->delete($this->storagePaths->resolveStoragePath($storagePath));
 
             return;
         }
@@ -478,16 +520,17 @@ final readonly class AdminFileMutationService
         try {
             $format = ImageFormat::fromMimeType((string) $file['mime_type']);
             $dimensions = new ImageDimensions((int) $file['width'], (int) $file['height']);
-            $original = $this->paths->originalReference(
-                $assetId,
-                $sourceVersion,
-                $format,
-                $dimensions,
+            $original = new ImageOriginalReference(
+                relativePath: $storagePath,
+                sourceVersion: $sourceVersion,
+                format: $format,
+                dimensions: $dimensions,
             );
-            $this->deleteImageAsset(new ImageAsset($assetId, $original));
-        } catch (\InvalidArgumentException $exception) {
+        } catch (\Throwable $exception) {
             throw new \RuntimeException('Image file metadata is invalid.', previous: $exception);
         }
+
+        $this->deleteImageAsset(new ImageAsset($assetId, $original));
     }
 
     /**
@@ -540,13 +583,18 @@ final readonly class AdminFileMutationService
      */
     private function storageKey(UploadedFile $uploaded): string
     {
-        $relativePath = trim(str_replace('\\', '/', $uploaded->storedRelativePath()), '/');
-        $prefix = trim($this->context->uploadRelativePath(), '/') . '/';
-        if (!str_starts_with($relativePath, $prefix)) {
+        try {
+            $storagePath = $this->storagePaths->storagePathFromStoredRelative($uploaded->storedRelativePath());
+            $resolvedPath = $this->storagePaths->resolveStoragePath($storagePath);
+        } catch (\InvalidArgumentException $exception) {
+            throw new \RuntimeException('Finalized file storage reference is outside the upload root.', previous: $exception);
+        }
+
+        if ($resolvedPath !== $uploaded->storedPath()) {
             throw new \RuntimeException('Finalized file storage reference is outside the upload root.');
         }
 
-        return substr($relativePath, strlen($prefix));
+        return $storagePath;
     }
 
     /**

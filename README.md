@@ -16,6 +16,10 @@ applications. The host configures branding and the Admin base path.
 - Built-in modules for users, roles, languages, translations, media, modules,
   notifications and audit.
 
+Shared generic files and image originals keep one validated relative `storage_path` in the database.
+Image uploads use the Framework's final published original directly; Admin does not copy it into a
+second asset/version-derived location.
+
 ## Requirements
 
 - PHP 8.3 or newer, tested on PHP 8.3–8.6.

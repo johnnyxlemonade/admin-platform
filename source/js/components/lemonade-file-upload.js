@@ -67,11 +67,15 @@ export async function uploadFileChunks(file, target, { signal, onStarted, onProg
     while (offset < file.size) {
         const previousOffset = offset;
         const chunk = file.slice(offset, offset + chunkBytes);
+        const chunkSha256 = await sha256(chunk);
         let failure = null;
         for (let attempt = 0; attempt < 3; ++attempt) {
             try {
                 const response = await HttpHelper.post(uploadUrl(target.appendUrlTemplate, started.uploadId), undefined, {
-                    headers: { "Upload-Offset": String(offset) },
+                    headers: {
+                        "Upload-Offset": String(previousOffset),
+                        "Upload-Chunk-SHA256": chunkSha256,
+                    },
                     rawBody: chunk,
                     signal,
                 });
@@ -79,6 +83,20 @@ export async function uploadFileChunks(file, target, { signal, onStarted, onProg
                 break;
             } catch (error) {
                 failure = error;
+                if (error instanceof HttpError && error.status === 409) {
+                    const serverOffset = Number(error.response?.offset);
+                    if (
+                        error.response?.acceptedReplay === true
+                        && serverOffset === previousOffset + chunk.size
+                    ) {
+                        offset = serverOffset;
+                        failure = null;
+                        break;
+                    }
+                    if (serverOffset === previousOffset && attempt < 2) {
+                        continue;
+                    }
+                }
                 if (signal?.aborted || attempt === 2 || !isRecoverableUploadFailure(error)) {
                     throw error;
                 }
@@ -90,12 +108,31 @@ export async function uploadFileChunks(file, target, { signal, onStarted, onProg
         onProgress?.(offset, file.size);
     }
 
-    const completed = await HttpHelper.post(uploadUrl(target.completeUrlTemplate, started.uploadId), undefined, { signal });
+    let completed = null;
+    let completionFailure = null;
+    for (let attempt = 0; attempt < 3; ++attempt) {
+        try {
+            completed = await HttpHelper.post(uploadUrl(target.completeUrlTemplate, started.uploadId), undefined, { signal });
+            completionFailure = null;
+            break;
+        } catch (error) {
+            completionFailure = error;
+            if (signal?.aborted || attempt === 2 || !isRecoverableUploadFailure(error)) {
+                throw error;
+            }
+        }
+    }
     if (completed?.success !== true || !Array.isArray(completed.files)) {
-        throw new Error("Upload completion failed.");
+        throw completionFailure || new Error("Upload completion failed.");
     }
 
     return completed;
+}
+
+async function sha256(blob) {
+    const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
+
+    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 function uploadUrl(template, uploadId) {

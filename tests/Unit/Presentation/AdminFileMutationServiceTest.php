@@ -34,9 +34,10 @@ use Lemonade\Framework\Image\Value\EncodedImage;
 use Lemonade\Framework\Image\Value\ImageAsset;
 use Lemonade\Framework\Image\Value\ImageDimensions;
 use Lemonade\Framework\Image\Value\ImageFormat;
+use Lemonade\Framework\Image\Value\ImageOriginalReference;
 use Lemonade\Framework\Image\Value\ImageQuality;
 use Lemonade\Framework\Image\Value\ImageVariantDefinition;
-use Lemonade\Image\ImageOriginalMetadata;
+use Lemonade\Framework\Upload\UploadPathPolicy;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -67,7 +68,7 @@ final class AdminFileMutationServiceTest extends TestCase
     /**
      * Verifies rollback cleanup without affecting another source version
      */
-    public function testDiscardRemovesOriginalAndOnlyMatchingVariants(): void
+    public function testDeletionUsesStoredOriginalAndRemovesOnlyMatchingVariants(): void
     {
         [$service, $filesystem, $paths, $variants] = $this->service();
         $removed = $this->asset($paths, 'version-one');
@@ -91,11 +92,16 @@ final class AdminFileMutationServiceTest extends TestCase
             );
         }
 
-        $service->discardImageOriginal(
-            'asset-123',
-            'version-one',
-            new ImageOriginalMetadata('image.png', ImageFormat::Png, 12, 1, 1),
-        );
+        $method = new \ReflectionMethod($service, 'deleteOriginal');
+        $method->invoke($service, [
+            'kind' => 'image',
+            'asset_id' => 'asset-123',
+            'source_version' => 'version-one',
+            'storage_path' => $removed->original()->relativePath(),
+            'mime_type' => 'image/png',
+            'width' => 1,
+            'height' => 1,
+        ]);
 
         self::assertFileDoesNotExist($paths->originalPath($removed));
         self::assertDirectoryDoesNotExist($paths->variantDirectory($removed));
@@ -128,7 +134,7 @@ final class AdminFileMutationServiceTest extends TestCase
                 $paths,
                 $variants,
                 $filesystem,
-                $context,
+                new UploadPathPolicy($context),
                 $this->withoutConstructor(Database::class),
             ),
             $filesystem,
@@ -144,11 +150,11 @@ final class AdminFileMutationServiceTest extends TestCase
     {
         return new ImageAsset(
             'asset-123',
-            $paths->originalReference(
-                'asset-123',
-                $sourceVersion,
-                ImageFormat::Png,
-                new ImageDimensions(1, 1),
+            new ImageOriginalReference(
+                relativePath: 'images/testing/asset-123/' . $sourceVersion . '/original.png',
+                sourceVersion: $sourceVersion,
+                format: ImageFormat::Png,
+                dimensions: new ImageDimensions(1, 1),
             ),
         );
     }

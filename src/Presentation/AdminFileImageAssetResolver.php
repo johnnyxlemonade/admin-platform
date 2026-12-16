@@ -15,10 +15,11 @@ declare(strict_types=1);
 namespace Lemonade\Admin\Presentation;
 
 use Lemonade\Admin\File\FileReadModel;
-use Lemonade\Framework\Image\ImageVariantPathResolver;
+use Lemonade\Framework\Image\Exception\ImageValidationException;
 use Lemonade\Framework\Image\Value\ImageAsset;
 use Lemonade\Framework\Image\Value\ImageDimensions;
 use Lemonade\Framework\Image\Value\ImageFormat;
+use Lemonade\Framework\Image\Value\ImageOriginalReference;
 use Lemonade\Image\Contract\ImageAssetResolverInterface;
 
 /**
@@ -29,7 +30,7 @@ final readonly class AdminFileImageAssetResolver implements ImageAssetResolverIn
     /**
      * Connects shared file metadata and the canonical original path resolver
      */
-    public function __construct(private FileReadModel $files, private ImageVariantPathResolver $paths) {}
+    public function __construct(private FileReadModel $files) {}
 
     /**
      * Reads image metadata and its owner by global file ID
@@ -37,20 +38,27 @@ final readonly class AdminFileImageAssetResolver implements ImageAssetResolverIn
     public function resolve(int $fileId): ?ImageAsset
     {
         $file = $this->files->findFile($fileId, 'image');
-        if ($file === null || $file->assetId() === null || $file->sourceVersion() === null || $file->width() === null || $file->height() === null) {
+        if (
+            $file === null
+            || $file->assetId() === null
+            || $file->sourceVersion() === null
+            || $file->storagePath() === null
+            || $file->width() === null
+            || $file->height() === null
+        ) {
             return null;
         }
 
         try {
             $format = ImageFormat::fromMimeType($file->mimeType());
             $dimensions = new ImageDimensions($file->width(), $file->height());
-            $original = $this->paths->originalReference(
-                assetId: $file->assetId(),
+            $original = new ImageOriginalReference(
+                relativePath: $file->storagePath(),
                 sourceVersion: $file->sourceVersion(),
                 format: $format,
                 dimensions: $dimensions,
             );
-        } catch (\InvalidArgumentException) {
+        } catch (\InvalidArgumentException|ImageValidationException) {
             return null;
         }
 

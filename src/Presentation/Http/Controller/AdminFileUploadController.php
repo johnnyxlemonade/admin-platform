@@ -19,9 +19,7 @@ use Lemonade\Admin\Editor\EditorDispatcher;
 use Lemonade\Admin\Editor\Exception\EditorCapabilityException;
 use Lemonade\Admin\Editor\Exception\EditorEntityNotFoundException;
 use Lemonade\Admin\Http\AdminErrorCode;
-use Lemonade\Admin\Presentation\AdminFileImageOriginalWriter;
 use Lemonade\Admin\Presentation\AdminFileMutationService;
-use Lemonade\Admin\Presentation\AdminFilePhysicalCleanupException;
 use Lemonade\Admin\Presentation\AdminFileRenameModalDefinitionFactory;
 use Lemonade\Admin\Presentation\AdminFileUploadComponent;
 use Lemonade\Admin\Presentation\AdminFileUsageDefinition;
@@ -53,7 +51,6 @@ final readonly class AdminFileUploadController
     public function __construct(
         private EditorDispatcher $editors,
         private AdminFileMutationService $files,
-        private AdminFileImageOriginalWriter $originals,
         private AdminFileUploadComponent $uploads,
         private AdminFileUsageRegistry $usages,
         private AdminFileModel $fileModel,
@@ -154,7 +151,10 @@ final readonly class AdminFileUploadController
                 throw new \InvalidArgumentException('Upload offset is required.');
             }
             if ($offset !== $session->currentOffset) {
-                return $this->uploadFailure('offset_conflict', HttpStatusCode::CONFLICT);
+                return $this->offsetConflict(
+                    $session->currentOffset,
+                    $this->matchesLastChunk($session, $offset, $request),
+                );
             }
             try {
                 $updated = $this->chunks->append($uploadId, $offset, $request->getBody());
@@ -166,7 +166,10 @@ final readonly class AdminFileUploadController
                 }
 
                 if ($latest->currentOffset !== $offset) {
-                    return $this->uploadFailure('offset_conflict', HttpStatusCode::CONFLICT);
+                    return $this->offsetConflict(
+                        $latest->currentOffset,
+                        $this->matchesLastChunk($latest, $offset, $request),
+                    );
                 }
 
                 return $this->uploadError($exception);
@@ -212,12 +215,14 @@ final readonly class AdminFileUploadController
                     originalFilename: $session->originalFilename,
                     uploaded: $uploaded,
                     multiple: $definition->multiple(),
+                    retainOnFailure: true,
                 );
             } else {
                 $this->filesystem->delete($uploaded->storedPath());
 
                 throw new \RuntimeException('Chunk upload result does not match its server-owned pipeline.');
             }
+            $this->chunks->confirm($uploadId);
         } catch (\Throwable $exception) {
             return $this->uploadError($exception);
         }
@@ -567,6 +572,64 @@ final readonly class AdminFileUploadController
         ], $status->value);
     }
 
+    private function offsetConflict(int $offset, bool $acceptedReplay): ResponseInterface
+    {
+        return $this->responses->json([
+            'success' => false,
+            'offset' => $offset,
+            'acceptedReplay' => $acceptedReplay,
+            'error' => [
+                'code' => AdminErrorCode::VALIDATION_FAILED->value,
+                'reason' => 'offset_conflict',
+            ],
+            'errors' => ['file' => $this->translator->get('admin.file_upload.failed')],
+        ], HttpStatusCode::CONFLICT->value);
+    }
+
+    private function matchesLastChunk(
+        \Lemonade\Framework\Upload\Chunk\ChunkUploadSessionDescriptor $session,
+        int $offset,
+        ServerRequestInterface $request,
+    ): bool {
+        $sha256 = strtolower(trim($request->getHeaderLine('Upload-Chunk-SHA256')));
+        $body = $this->requestBodyFingerprint($request);
+
+        return $body !== null
+            && preg_match('/^[a-f0-9]{64}$/', $sha256) === 1
+            && $session->lastChunkOffset === $offset
+            && $session->lastChunkSize === $body['size']
+            && $session->currentOffset === $offset + $body['size']
+            && is_string($session->lastChunkSha256)
+            && hash_equals($session->lastChunkSha256, $sha256)
+            && hash_equals($sha256, $body['sha256']);
+    }
+
+    /** @return array{size:int,sha256:string}|null */
+    private function requestBodyFingerprint(ServerRequestInterface $request): ?array
+    {
+        $body = $request->getBody();
+        $hash = hash_init('sha256');
+        $size = 0;
+
+        try {
+            if ($body->isSeekable()) {
+                $body->rewind();
+            }
+            while (!$body->eof()) {
+                $part = $body->read(8192);
+                if ($part === '') {
+                    return null;
+                }
+                hash_update($hash, $part);
+                $size += strlen($part);
+            }
+
+            return $size > 0 ? ['size' => $size, 'sha256' => hash_final($hash)] : null;
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
     /**
      * Hides the difference between an expired and unknown session to avoid conflicts that could cause retries
      */
@@ -595,34 +658,21 @@ final readonly class AdminFileUploadController
     }
 
     /**
-     * Converts the Framework image profile output to a canonical Admin image asset and compensates for failed binding
+     * Binds the Framework image profile output directly as the canonical Admin original
      *
      * @param array{module:string,entity:int,usage:string} $target
      */
     private function finalizeImage(array $target, bool $multiple, UploadedImage $uploaded, string $originalFilename): int
     {
-        $assetId = $multiple ? bin2hex(random_bytes(16)) : $this->files->imageAssetId($target['module'], $target['entity'], $target['usage']);
-        try {
-            $written = $this->originals->write($assetId, $uploaded, $originalFilename);
-        } finally {
-            $this->filesystem->delete($uploaded->storedPath());
-        }
-
-        try {
-            return $multiple
-                ? $this->files->saveAdditionalImageUpload($target['module'], $target['entity'], $target['usage'], $assetId, $written['sourceVersion'], $written['metadata'])
-                : $this->files->saveImageUpload($target['module'], $target['entity'], $target['usage'], $assetId, $written['sourceVersion'], $written['metadata']);
-        } catch (AdminFilePhysicalCleanupException $exception) {
-            throw $exception;
-        } catch (\Throwable $exception) {
-            try {
-                $this->files->discardImageOriginal($assetId, $written['sourceVersion'], $written['metadata']);
-            } catch (\Throwable $cleanupException) {
-                throw new \RuntimeException('Image persistence failed and canonical cleanup failed.', previous: $cleanupException);
-            }
-
-            throw $exception;
-        }
+        return $this->files->saveImageUpload(
+            module: $target['module'],
+            entityId: $target['entity'],
+            usage: $target['usage'],
+            originalFilename: $originalFilename,
+            uploaded: $uploaded,
+            multiple: $multiple,
+            retainOnFailure: true,
+        );
     }
 
     /**

@@ -110,7 +110,7 @@ final readonly class FileMetadata
     }
 
     /**
-     * Returns the relative path of the generic file in the upload storage
+     * Returns the authoritative original path relative to the private upload root
      */
     public function storagePath(): ?string
     {

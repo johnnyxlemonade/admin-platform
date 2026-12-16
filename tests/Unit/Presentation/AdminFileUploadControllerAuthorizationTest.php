@@ -55,8 +55,10 @@ use Lemonade\Framework\Validation\FormValidation;
 use Lemonade\Framework\Validation\ValidationSchema;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7\ServerRequest;
+use Nyholm\Psr7\Stream;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\Http\Message\StreamInterface;
 use ReflectionClass;
 
 /**
@@ -137,6 +139,41 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
         self::assertNotNull($store->load($session->uploadId()));
     }
 
+    public function testLostAppendResponseReportsAnAuthenticatedMatchingReplay(): void
+    {
+        $store = $this->store(new ChunkUploadConfig());
+        $session = $this->session('gallery');
+        $store->create($session);
+        $store->append($session, Stream::create('data'));
+        $controller = $this->controller(true, $this->usages(true), $this->chunks($store));
+        $request = (new ServerRequest('PATCH', '/admin/file'))
+            ->withHeader('Upload-Offset', '0')
+            ->withHeader('Upload-Chunk-SHA256', hash('sha256', 'data'))
+            ->withBody(Stream::create('data'));
+
+        $response = $controller->append($session->uploadId(), $request);
+        $payload = json_decode((string) $response->getBody(), true);
+
+        self::assertSame(409, $response->getStatusCode());
+        self::assertSame(4, $payload['offset']);
+        self::assertTrue($payload['acceptedReplay']);
+        self::assertSame(4, $store->payloadSize($session->uploadId()));
+
+        $unknownSize = $this->createMock(StreamInterface::class);
+        $unknownSize->expects(self::never())->method('getSize');
+        $unknownSize->method('isSeekable')->willReturn(false);
+        $unknownSize->expects(self::exactly(2))->method('eof')->willReturnOnConsecutiveCalls(false, true);
+        $unknownSize->expects(self::once())->method('read')->with(8192)->willReturn('data');
+        $unknownSizeResponse = $controller->append($session->uploadId(), $request->withBody($unknownSize));
+        self::assertTrue(json_decode((string) $unknownSizeResponse->getBody(), true)['acceptedReplay']);
+
+        $conflict = $controller->append(
+            $session->uploadId(),
+            $request->withHeader('Upload-Chunk-SHA256', hash('sha256', 'other')),
+        );
+        self::assertFalse(json_decode((string) $conflict->getBody(), true)['acceptedReplay']);
+    }
+
     /**
      * Returns both usages, which may be independently disabled
      *
@@ -173,7 +210,8 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
         $store = $this->store(new ChunkUploadConfig());
         $session = $this->session($usage);
         $store->create($session);
-        $store->append($session, 'data');
+        $payloadPath = $store->payloadPath($session->uploadId());
+        $store->append($session, Stream::create('data'));
         $controller = $this->controller(true, new AdminFileUsageRegistry(), $this->chunks($store));
 
         self::assertSame(422, $controller->append($session->uploadId(), new ServerRequest('PATCH', '/admin/file'))->getStatusCode());
@@ -183,7 +221,7 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
 
         self::assertSame(200, $controller->abort($session->uploadId())->getStatusCode());
         self::assertNull($store->load($session->uploadId()));
-        self::assertFileDoesNotExist($store->payloadPath($session->uploadId()));
+        self::assertFileDoesNotExist($payloadPath);
     }
 
     /**
@@ -195,11 +233,12 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
         $store = $this->store($config);
         $session = $this->session('gallery', time() - 7200);
         $store->create($session);
-        $store->append($session, 'data');
+        $payloadPath = $store->payloadPath($session->uploadId());
+        $store->append($session, Stream::create('data'));
 
         self::assertSame(['removed_sessions' => 1, 'released_bytes' => 4], $this->chunks($store, $config)->cleanupExpired());
         self::assertNull($store->load($session->uploadId()));
-        self::assertFileDoesNotExist($store->payloadPath($session->uploadId()));
+        self::assertFileDoesNotExist($payloadPath);
     }
 
     /**
@@ -348,6 +387,9 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
     private function session(string $usage, ?int $createdAt = null): ChunkUploadSession
     {
         $createdAt ??= time();
+        $publicationToken = bin2hex(random_bytes(32));
+        $directory = $usage === 'gallery' ? 'images/testing' : 'files/testing';
+        mkdir($this->basePath . '/storage/uploads/' . $directory, 0700, true);
 
         return new ChunkUploadSession(
             uploadId: bin2hex(random_bytes(32)),
@@ -359,8 +401,8 @@ final class AdminFileUploadControllerAuthorizationTest extends TestCase
             currentOffset: 0,
             createdAt: $createdAt,
             expiresAt: $createdAt + 3600,
-            publicationToken: bin2hex(random_bytes(32)),
             context: ['module_code' => 'system.users', 'entity_id' => 7, 'usage' => $usage],
+            payloadStoragePath: $directory . '/' . $publicationToken . '.part',
         );
     }
 

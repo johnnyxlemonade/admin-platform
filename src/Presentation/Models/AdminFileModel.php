@@ -77,9 +77,36 @@ final class AdminFileModel extends Model
     public function withSingleTargetLock(string $module, int $entityId, string $usage, callable $mutation): mixed
     {
         $key = hash('sha256', $module . ':' . $entityId . ':' . $usage);
+
+        return $this->withNamedLock($key, $mutation, 'Single file collection is busy.');
+    }
+
+    /**
+     * Serializes idempotent binding of one finalized upload result
+     *
+     * @template T
+     * @param callable():T $mutation
+     * @return T
+     */
+    public function withStoragePathLock(string $storagePath, callable $mutation): mixed
+    {
+        return $this->withNamedLock(
+            hash('sha256', 'storage:' . $storagePath),
+            $mutation,
+            'Finalized upload binding is busy.',
+        );
+    }
+
+    /**
+     * @template T
+     * @param callable():T $mutation
+     * @return T
+     */
+    private function withNamedLock(string $key, callable $mutation, string $message): mixed
+    {
         $result = $this->db->query('SELECT GET_LOCK(?, 10) AS acquired', [$key]);
         if (!$result instanceof DatabaseResultInterface || (int) ($result->row_array()['acquired'] ?? 0) !== 1) {
-            throw new RuntimeException('Single file collection is busy.');
+            throw new RuntimeException($message);
         }
         try {
             return $mutation();
@@ -215,11 +242,16 @@ final class AdminFileModel extends Model
     /**
      * Switches the active image source to a new asset from the framework and an immutable source version
      */
-    public function updateImageSource(int $id, string $assetId, string $sourceVersion, \Lemonade\Image\ImageOriginalMetadata $metadata): void
-    {
+    public function updateImageSource(
+        int $id,
+        string $assetId,
+        string $sourceVersion,
+        string $storagePath,
+        \Lemonade\Image\ImageOriginalMetadata $metadata,
+    ): void {
         $this->update($id, [
             'kind' => 'image',
-            'storage_path' => null,
+            'storage_path' => $storagePath,
             'asset_id' => $assetId,
             'source_version' => $sourceVersion,
             'original_filename' => $metadata->originalFilename(),
@@ -230,6 +262,18 @@ final class AdminFileModel extends Model
             'width' => $metadata->width(),
             'height' => $metadata->height(),
         ]);
+    }
+
+    /**
+     * Finds a persisted original by its authoritative upload-root-relative storage key
+     *
+     * @return array<string,mixed>|null
+     */
+    public function findByStoragePath(string $storagePath): ?array
+    {
+        $row = $this->query()->where('storage_path', $storagePath)->first();
+
+        return $row === null ? null : $row;
     }
 
     /**
