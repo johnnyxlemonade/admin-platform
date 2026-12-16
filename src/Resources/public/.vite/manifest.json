@@ -1,11 +1,11 @@
 {
-  "_lemonade-auth-64a05d88c1013bb71ddf.js": {
-    "file": "assets/lemonade-auth-64a05d88c1013bb71ddf.js",
+  "_lemonade-auth-f813e5336e29b08c78ac.js": {
+    "file": "assets/lemonade-auth-f813e5336e29b08c78ac.js",
     "name": "lemonade-auth",
     "imports": [
       "_lemonade-clock-63c054d2ce4f8bcfbded.js",
       "_lemonade-theme-b6abf1e0351bb81794a7.js",
-      "_lemonade-mfa-qr-2bee8de1196047c9beb0.js",
+      "_lemonade-mfa-qr-119abcfba409e98c8245.js",
       "_lemonade-password-toggle-904a0c475513a9ef24d5.js"
     ]
   },
@@ -27,8 +27,8 @@
     "file": "assets/lemonade-loading-skeleton-9a90dcc3a8f0b36b7600.js",
     "name": "lemonade-loading-skeleton"
   },
-  "_lemonade-mfa-qr-2bee8de1196047c9beb0.js": {
-    "file": "assets/lemonade-mfa-qr-2bee8de1196047c9beb0.js",
+  "_lemonade-mfa-qr-119abcfba409e98c8245.js": {
+    "file": "assets/lemonade-mfa-qr-119abcfba409e98c8245.js",
     "name": "lemonade-mfa-qr",
     "imports": [
       "_lemonade-theme-b6abf1e0351bb81794a7.js"
@@ -78,7 +78,7 @@
     "src": "source/images/locale/en.svg"
   },
   "source/js/components/lemonade-action.js": {
-    "file": "assets/lemonade-action-dcdc3b1f734525d913fc.js",
+    "file": "assets/lemonade-action-9de13666b0131bf7f997.js",
     "name": "lemonade-action",
     "src": "source/js/components/lemonade-action.js",
     "isDynamicEntry": true,
@@ -98,7 +98,7 @@
     ]
   },
   "source/js/components/lemonade-dashboard-customize.js": {
-    "file": "assets/lemonade-dashboard-customize-c935223290d28dd29b36.js",
+    "file": "assets/lemonade-dashboard-customize-f01de718127d44c359c9.js",
     "name": "lemonade-dashboard-customize",
     "src": "source/js/components/lemonade-dashboard-customize.js",
     "isDynamicEntry": true,
@@ -110,7 +110,7 @@
     ]
   },
   "source/js/components/lemonade-dashboard-widgets.js": {
-    "file": "assets/lemonade-dashboard-widgets-b69ce352eb9150f55835.js",
+    "file": "assets/lemonade-dashboard-widgets-b7c23fb4453c79ba0798.js",
     "name": "lemonade-dashboard-widgets",
     "src": "source/js/components/lemonade-dashboard-widgets.js",
     "isDynamicEntry": true,
@@ -121,7 +121,7 @@
     ]
   },
   "source/js/components/lemonade-datagrid.js": {
-    "file": "assets/lemonade-datagrid-8c4774dc1971d3ab315d.js",
+    "file": "assets/lemonade-datagrid-d2235ddc5a06995a811d.js",
     "name": "lemonade-datagrid",
     "src": "source/js/components/lemonade-datagrid.js",
     "isDynamicEntry": true,
@@ -131,7 +131,7 @@
     ]
   },
   "source/js/components/lemonade-date-time.js": {
-    "file": "assets/lemonade-date-time-1520c1957a2e739a2efb.js",
+    "file": "assets/lemonade-date-time-170dd8e5d72ecbc79e0e.js",
     "name": "lemonade-date-time",
     "src": "source/js/components/lemonade-date-time.js",
     "isDynamicEntry": true,
@@ -152,7 +152,7 @@
     ]
   },
   "source/js/components/lemonade-editor-lock.js": {
-    "file": "assets/lemonade-editor-lock-8bd408cd68d8a9ac53a5.js",
+    "file": "assets/lemonade-editor-lock-f093ecb26a34e31c20a3.js",
     "name": "lemonade-editor-lock",
     "src": "source/js/components/lemonade-editor-lock.js",
     "isDynamicEntry": true,
@@ -162,7 +162,7 @@
     ]
   },
   "source/js/components/lemonade-field-builder.js": {
-    "file": "assets/lemonade-field-builder-ab787d3e26b39647a468.js",
+    "file": "assets/lemonade-field-builder-28315d51b65aa6b388e8.js",
     "name": "lemonade-field-builder",
     "src": "source/js/components/lemonade-field-builder.js",
     "isDynamicEntry": true,
@@ -175,7 +175,7 @@
     ]
   },
   "source/js/components/lemonade-file-upload.js": {
-    "file": "assets/lemonade-file-upload-aa111fdcf6885616fe01.js",
+    "file": "assets/lemonade-file-upload-4f608fdeed51954622a3.js",
     "name": "lemonade-file-upload",
     "src": "source/js/components/lemonade-file-upload.js",
     "isDynamicEntry": true,
@@ -186,7 +186,7 @@
     ]
   },
   "source/js/components/lemonade-form-dirty-state.js": {
-    "file": "assets/lemonade-form-dirty-state-e60e6d4b9e3fa0eb07a2.js",
+    "file": "assets/lemonade-form-dirty-state-f30f1828e50d9891c598.js",
     "name": "lemonade-form-dirty-state",
     "src": "source/js/components/lemonade-form-dirty-state.js",
     "isDynamicEntry": true,
@@ -196,7 +196,7 @@
     ]
   },
   "source/js/components/lemonade-form-editor.js": {
-    "file": "assets/lemonade-form-editor-d04c7d4523b9127524c0.js",
+    "file": "assets/lemonade-form-editor-6b7913b97161ae774fe5.js",
     "name": "lemonade-form-editor",
     "src": "source/js/components/lemonade-form-editor.js",
     "isDynamicEntry": true,
@@ -206,7 +206,7 @@
     ]
   },
   "source/js/components/lemonade-jodit-rich-text.js": {
-    "file": "assets/lemonade-jodit-rich-text-3ace6181fe3311c4e122.js",
+    "file": "assets/lemonade-jodit-rich-text-977316579b07e05ec5c6.js",
     "name": "lemonade-jodit-rich-text",
     "src": "source/js/components/lemonade-jodit-rich-text.js",
     "isDynamicEntry": true,
@@ -236,7 +236,7 @@
     ]
   },
   "source/js/components/lemonade-notifications.js": {
-    "file": "assets/lemonade-notifications-9f12758abeabaf4b8403.js",
+    "file": "assets/lemonade-notifications-ac848c061e6ede25897e.js",
     "name": "lemonade-notifications",
     "src": "source/js/components/lemonade-notifications.js",
     "isDynamicEntry": true,
@@ -248,7 +248,7 @@
     ]
   },
   "source/js/components/lemonade-permission-overrides.js": {
-    "file": "assets/lemonade-permission-overrides-4c02ff8c893e5acefaec.js",
+    "file": "assets/lemonade-permission-overrides-c9cc54f94d01fdc8c352.js",
     "name": "lemonade-permission-overrides",
     "src": "source/js/components/lemonade-permission-overrides.js",
     "isDynamicEntry": true,
@@ -258,7 +258,7 @@
     ]
   },
   "source/js/components/lemonade-repeatable-group.js": {
-    "file": "assets/lemonade-repeatable-group-6bfd3bce0bb7f408fbe4.js",
+    "file": "assets/lemonade-repeatable-group-9a3aa242faa7e5964279.js",
     "name": "lemonade-repeatable-group",
     "src": "source/js/components/lemonade-repeatable-group.js",
     "isDynamicEntry": true,
@@ -267,7 +267,7 @@
     ]
   },
   "source/js/components/lemonade-select.js": {
-    "file": "assets/lemonade-select-5a305f46676a5e296779.js",
+    "file": "assets/lemonade-select-fe08439334438bf09dd1.js",
     "name": "lemonade-select",
     "src": "source/js/components/lemonade-select.js",
     "isDynamicEntry": true,
@@ -301,7 +301,7 @@
     ]
   },
   "source/js/entries/admin.js": {
-    "file": "assets/admin-1caf01caf50324e2d3e8.js",
+    "file": "assets/admin-ff768cdbba0daa08798e.js",
     "name": "admin",
     "src": "source/js/entries/admin.js",
     "isEntry": true,
@@ -331,7 +331,7 @@
       "source/js/components/lemonade-notifications.js",
       "source/js/components/lemonade-notification-audience.js",
       "_lemonade-password-toggle-904a0c475513a9ef24d5.js",
-      "_lemonade-mfa-qr-2bee8de1196047c9beb0.js",
+      "_lemonade-mfa-qr-119abcfba409e98c8245.js",
       "source/js/components/lemonade-sortable.js",
       "source/js/components/lemonade-dashboard-widgets.js",
       "source/js/components/lemonade-dashboard-customize.js",
@@ -350,12 +350,12 @@
     ]
   },
   "source/js/entries/auth.js": {
-    "file": "assets/auth-f23ee05b22ab12917d6d.js",
+    "file": "assets/auth-eaa3e525f2e6bff5f0d3.js",
     "name": "auth",
     "src": "source/js/entries/auth.js",
     "isEntry": true,
     "imports": [
-      "_lemonade-auth-64a05d88c1013bb71ddf.js"
+      "_lemonade-auth-f813e5336e29b08c78ac.js"
     ],
     "css": [
       "assets/auth-81566eeb62ab5fda9291.css"
@@ -370,13 +370,13 @@
     ]
   },
   "source/js/entries/installer.js": {
-    "file": "assets/installer-3cd106c8bd203018d2cb.js",
+    "file": "assets/installer-8810facc9250003bbdaa.js",
     "name": "installer",
     "src": "source/js/entries/installer.js",
     "isEntry": true,
     "imports": [
       "_lemonade-install-f2baba035d03195590ed.js",
-      "_lemonade-auth-64a05d88c1013bb71ddf.js"
+      "_lemonade-auth-f813e5336e29b08c78ac.js"
     ],
     "css": [
       "assets/installer-9079d6bf7a019105b0f6.css"
