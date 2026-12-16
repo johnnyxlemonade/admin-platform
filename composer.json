@@ -1,6 +1,6 @@
 {
   "name": "johnnyxlemonade/admin-platform",
-  "description": "Reusable Lemonade administration and module platform.",
+  "description": "Administration runtime and shared UI for Lemonade applications, including authentication, permissions, modules, media, editors and data grids.",
   "type": "library",
   "license": "Apache-2.0",
   "authors": [
