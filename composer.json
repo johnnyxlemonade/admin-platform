@@ -26,7 +26,7 @@
     "ext-mbstring": "*",
     "ext-openssl": "*",
     "ext-pdo": "*",
-    "guzzlehttp/guzzle": "^7.10",
+    "guzzlehttp/guzzle": "^7.10 || ^8.0",
     "johnnyxlemonade/framework": "^2.0",
     "johnnyxlemonade/cms-core": "^2.0",
     "johnnyxlemonade/admin-image": "^2.0",
